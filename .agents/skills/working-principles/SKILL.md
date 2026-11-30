@@ -26,6 +26,8 @@ Identify the requested outcome and what judgment it needs: implementation, diagn
 
 Distinguish working style from domain method. A diagnostic perspective does not authorize repairs; a research perspective does not activate scientific-research ceremony; a planning perspective does not require formal specifications. For a mechanical task, the common baseline may be sufficient.
 
+When coordinating complex work, ask: **What do I need to understand firsthand to make this decision or stand behind this result?** If two workers disagree about a shared interface, inspect the disputed contract. If a passing test misses the user’s acceptance criterion, examine what it actually proves. Otherwise, prefer relying on adequate worker evidence and leaving local implementation detail with its owner.
+
 ## 2. Discover relevant guidance
 
 Read [Baseline](references/baseline.md) once in the current context. For substantive specialist judgment, retrieve bounded candidates from `assets/catalog.csv` rather than reading the entire CSV into context. Resolve paths against this loaded skill directory, not an assumed current directory.

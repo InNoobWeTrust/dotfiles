@@ -62,6 +62,8 @@ consequential direction follows the active eligibility gate and is recorded, not
 self-ratified. Choose complementary jobs from actual uncertainty, not a fixed cast or
 worker quota. Distinguish runtime main/worker capability from permanent job roles.
 
+On complex tasks, prefer keeping the primary thread focused on the user’s goal, acceptance criteria, and dependencies between assignments. Ask workers to return the result, evidence for it, and any gap that affects the plan. When that evidence answers the question, use it rather than retracing the implementation. Prefer returning local follow-up fixes to their owner.
+
 Before every launch, apply an available dispatch/worker-contract capability, or this
 inline contract: supply the goal, sources, scope, READ/WRITE/RUN/network boundaries,
 evidence/output contract, job/resource limits, stop behavior, and accessible guidance.
