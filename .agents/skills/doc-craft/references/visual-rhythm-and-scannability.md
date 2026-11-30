@@ -62,7 +62,7 @@ Use format-native callouts sparingly to create visual contrast for non-obvious d
 **Hard Rule**: Never stack alerts consecutively. An alert loses all visual pop if surrounded by other alerts.
 
 ### 5. Diagram Anchors for Topologies
-- **Rule**: For any document explaining a multi-component interaction, workflow, or architecture, anchor the explanation with a **diagram** BEFORE diving into text. Validate Mermaid sources, then render SVG/PNG for Typst with a caption and text alternative; do not copy the Mermaid fence as a rendered visual.
+- **Rule**: For any document explaining a multi-component interaction, workflow, or architecture, anchor the explanation with a **diagram** BEFORE diving into text. For a Mermaid figure in Typst, use the [Mermaid figure build procedure](typst-workflow.md#build-mermaid-figures-for-typst); a Mermaid fence is not a rendered Typst visual.
 - **Why**: A diagram provides an immediate mental map. The text then only needs to explain nuances rather than reconstruct geometry in prose.
 
 ### 6. Code Blocks with Explicit Language & Filenames

@@ -65,7 +65,7 @@ Preserve decision-relevant constraints, testable contracts, uncertainties and ne
 Before drafting sentences, calibrate abstraction and build the visual skeleton:
 1. **Calibrate Abstraction Level**: Ensure content targets human comprehension (what it is, why it matters, how to use it). Replace low-level implementation details with high-level architecture and concise pseudocode at appropriate abstraction levels. Eliminate jargon.
 2. **Top Metadata Block**: Anchor the document with a concise summary table (Objective/Goal, Prerequisites, Boundaries).
-3. **Diagram Anchor**: If explaining multi-component interaction or state flow, draft a diagram first. Validate Mermaid sources and render them to SVG/PNG for Typst; include a caption and text alternative.
+3. **Diagram Anchor**: If explaining multi-component interaction or state flow, draft a diagram first and use it to replace redundant prose. For Mermaid figures in Typst, prefer editable `.mmd` sources and follow [Build Mermaid figures for Typst](references/typst-workflow.md#build-mermaid-figures-for-typst).
 4. **Table Allocation**: Convert parameter lists, configuration matrices, status listings, and trade-off comparisons into native tables (`#table` in Typst; Markdown tables only for Markdown output).
 5. **Typography**: For paginated output, follow [Typography and spacing](references/typography.md) before tuning density: select the font and measure, distinguish spacing controls, and inspect rendered pages after changes.
 6. Reference: [`references/visual-rhythm-and-scannability.md`](references/visual-rhythm-and-scannability.md).

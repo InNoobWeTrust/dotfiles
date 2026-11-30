@@ -24,8 +24,10 @@ Domain skills govern work. Permitted delegation interfaces govern launches; the 
 
 ## 1. Form a real team on activation — no exception
 
-Exclude trivial single-pass work **before loading**; use its domain workflow directly.
-Once loaded, do not switch paths or unload the skill to continue the same task solo.
+Inspecting this text for suitability does not activate the workflow. Exclude trivial
+single-pass work before activation; use its domain workflow directly. Activate for
+non-trivial work in scope before substantive work. Once activated, do not switch
+paths or unload the skill to continue the same task solo.
 A real team is the primary plus at least one separate worker instance with a bounded
 assignment and observed task-relevant contribution. Personas in one context, a
 tool call, a reserved slot, or an uncompleted launch alone are not a team.
@@ -47,6 +49,9 @@ Workers can contribute sequentially. Each substantive delivery iteration needs
 current bounded contribution, not token/stale evidence. Required worker failure
 blocks affected work until permitted replacement/recovery supplies missing evidence.
 Deliberation is optional **within the real team**; it never grants implementation authority.
+For delivery, [route decisions by consequence](references/intent-assurance.md#route-decisions-before-work)
+before dependent work. Use the existing independent checks; do not convene a panel
+for each routine choice.
 
 ## 2. Establish roles and a proportionate contract
 
@@ -162,7 +167,7 @@ the consolidator with the primary silently.
 
 | Request | Route |
 |---|---|
-| “Rename this config key” | Do not load this skill; if explicitly activated, form a real team anyway |
+| “Rename this internal config key,” with consumers and acceptance settled | No team activation for a trivial edit; existing approvals still apply |
 | “Work until this is ready; don't ask about implementation details” | Team delivery with current worker evidence; honor human-reserved approvals |
 | “Compare rollout designs with security and recovery trade-offs” | Bounded deliberation with relevant independent lenses, if permitted |
 | “Fix a failure spanning auth, storage, and retries” | Form complementary diagnostic/check roles; keep integration with primary |
@@ -187,7 +192,7 @@ the consolidator with the primary silently.
 | Temptation | Correct path |
 |---|---|
 | Wait for explicit team tags on difficult work | Activate proactively, then form the required real team |
-| Load the skill but choose solo or simulated execution | No exception; form the team or report the blocker |
+| Activate the workflow but choose solo or simulated execution | No exception; form the team or report the blocker |
 | Treat skill selection as permission to spawn | Preserve runtime restrictions; stop rather than bypass them |
 | Count one context's personas or a token launch as workers | Require separate instances and actual criterion-linked contribution |
 | Reuse a coder's bound session as tester/consolidator | Assign a fresh role and session |

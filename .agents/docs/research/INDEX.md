@@ -16,6 +16,7 @@ docs/research/INDEX.md        ← you are here
 
 | Topic | What it covers | Read when |
 |---|---|---|
+| [Solo-builder operations](./solo-builder-operations/solo-builder-operations.md) | Decision routing by consequence, safeguards against misclassification, and an untested pilot | Testing whether agents can reduce founder review and repair without changing authority |
 | [Phase-aware engineering judgment](./phase-aware-guidance/phase-aware-guidance.md) | Principles, templates, phased rigor and specialist advice; source evidence, counterexamples and untested hypotheses | Investigating proportionate design/review without adopting new governance |
 | [Cordis and spatiotemporal composability](./cordis-spatiotemporal-composability/cordis-spatiotemporal-composability.md) | Lifecycle/dependency composition versus FBP, reversibility limits, source/version corrections and conditional questions; research-phase, not battle-tested | Investigating modular design/materialization without runtime adoption or promotion to accepted guidance |
 | [Elephant–Goldfish Model](./elephant-goldfish-model/elephant-goldfish-model.md) | Source-grounded comparison, cold-review isolation, handoff comprehension and approved-contract drift experiments | Improving review evidence without duplicating existing gates or adopting the plugin |

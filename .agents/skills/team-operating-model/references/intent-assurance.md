@@ -25,13 +25,36 @@ impact/options and a recommendation immediately on discovery; stop only affected
 work. Explicit approved supersession is not a new question. Reconcile affected
 links/indexes/owned outputs with the change, preserving unrelated/user work.
 
+## Route decisions before work
+
+| Decision | Who acts |
+|---|---|
+| **Settled and bounded.** A governing source settles the goal, target, behavior and acceptance; there is no unresolved material inference, and the effects are authorized and bounded. | One work owner makes local choices, checks the result and fixes in-scope defects without an owner question. Record the governing source in the existing work record. |
+| **Material but in scope.** A live trade-off can change the outcome, obligations or risk. | An eligible specialist proposes and names what evidence would disconfirm the recommendation. A separate checker validates against the original sources; the applicable decision authority settles it. The primary records and executes, never self-ratifies. Use a wider panel only when distinct perspectives can resolve a material disagreement or blind spot; votes are not proof. |
+| **Reserved or blocked.** Required approval, eligible authority or critical proof is missing. | Stop only the affected work. Use permitted internal recovery or decision routes where they can resolve it. For an owner-held decision or intervention, send one brief: exact ask, recommendation, meaningful alternative, consequences and missing proof. If no eligible route can act, report the blocker; do not treat it as local discretion. |
+
+Keep all existing approvals and stops. This method does not transfer the owner's
+stack or custom-exception approval, scope, acceptance or other reserved decisions.
+Before relying on a routine label, look for changes to requirements or acceptance,
+public contracts (including opted-in compatibility), architectural boundaries,
+persistent data, privacy/security or permissions, cost, and shared, external or
+hard-to-reverse effects. These signals call for checking actual consequences and
+routing to the applicable review or authority; they do not automatically call for
+a founder decision or replace any existing gate. A rollback that restores code
+cannot unsend a customer message.
+
 ## Allocate assurance, not more ceremony
 
 - **Delivery:** Build and run genuine checks within settled bounds. Report
   deviations and missing proof; do not redefine success to match an implementation.
 - **Independent intent conformance:** The existing dedicated checker reconciles
   every cumulative original requirement with the current plan/result, including
-  audience/style/format and constraints—not just the builder's summary.
+  audience/style/format and constraints—not just the builder's summary. Use the
+  original requests and current plan, change and evidence to challenge suspect
+  routing labels as well as the result. Surface boundary crossings or missing
+  critical proof to the affected work owner and primary; stop the affected step
+  until the required route or check resolves it. Preserve unresolved dissent in
+  the handoff, even if the primary reported green.
 - **Behavior verification:** Assign responsibility for critical positive, failure
   and distinguishing-case proof. Use a separate verifier where required by the
   contract or consequences; the builder's assertion alone is not independent proof.
@@ -91,10 +114,17 @@ If unavailable, disclose the gap and do not relax established scrutiny. Product
 failures and false reviewer findings should inform authorized future evaluations;
 do not automatically capture private incidents, expand access or schedule jobs.
 
-Pilot a capability, not report volume. Observe owner review + repair time, intent
-misunderstandings caught before delivery, later rework/escaped failures and reviewer
-noise. Preserve null results and confounders; stop any unsafe relaxation. Implemented
-guidance and synthetic exercises do not demonstrate production benefit.
+Pilot a capability, not report volume. In the first one or two real deliveries,
+use the existing work record to tag owner interruptions: required approval, missing
+eligible route, unresolved material evidence/risk, or avoidable routing error.
+Have the existing independent checker spot-check a small sample of choices labeled
+routine against the original sources and actual effects. Sampling is a pilot
+check, never a substitute for full conformance or required reviews. Agents record
+what they can observe: owner review + repair time, late material misses, cycle time
+and cost. Use comparable work where available; leave unobserved measures unknown.
+Preserve null results and confounders. Fewer asks with more hidden defects or owner
+rework is not a win. Implemented guidance and synthetic exercises do not demonstrate
+production benefit.
 
 No new service,
 continuous surveillance, risk-tier policy or automatic approval is supplied here.

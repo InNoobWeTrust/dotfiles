@@ -25,7 +25,7 @@ Use for human-facing documents selected by [Document format selection](document-
 
 ## 2. Author Once, Compile Directly
 
-From the document project directory, check the available compiler and build:
+Check the available compiler and build from the document project directory. If the document uses Mermaid figures, make sure the referenced SVGs are present and current before compiling; see [Build Mermaid figures for Typst](#build-mermaid-figures-for-typst).
 
 ```sh
 typst --version
@@ -38,7 +38,7 @@ For interactive local editing, Typst can rebuild on changes:
 typst watch report.typ
 ```
 
-Agent-managed watchers still follow the existing process-management rules. Prefer the repository's existing build command where one exists; do not add a converter service, custom wrapper, or second maintained prose format for a single document.
+Typst watch does not regenerate Mermaid figures. Agent-managed watchers still follow the existing process-management rules. Prefer the repository's existing build command where one exists; do not add a converter service, custom wrapper, or second maintained prose format for a single document.
 
 **Dependency-light starter (`report.typ`):** replace the example reader contract and content, and set the language for the actual audience.
 
@@ -85,6 +85,9 @@ Keep the GitHub reading path short: **Markdown entry → full PDF → contents, 
   details/
     foundations.typ
     applications.typ
+  figures/           # optional Mermaid figure directory
+    flow.mmd         # editable diagram source
+    flow.svg         # generated image; may be kept locally
   references.bib     # preferred source records when citing works; assets/ is optional
 ```
 
@@ -101,7 +104,7 @@ Audience, purpose, scope, and key limitations go here.
 #include "details/applications.typ"
 ```
 
-**Build:** from this topic directory, use `typst compile main.typ main.pdf`. The Markdown entry links `[Read the complete guide (PDF)](./main.pdf)` and may link `main.typ` for maintainers; neither a full Markdown mirror nor separate PDFs for each chapter is needed.
+**Build:** from this topic directory, use `typst compile main.typ main.pdf` once the [required Mermaid SVGs](#build-mermaid-figures-for-typst) are present and current. The Markdown entry links `[Read the complete guide (PDF)](./main.pdf)` and may link `main.typ` for maintainers; neither a full Markdown mirror nor separate PDFs for each chapter is needed.
 
 **Reader checks:** include supporting chapters and appendices in the compiled book, with navigable headings, references and consistent page numbering. Check the entry's repository-relative PDF link locally, and test GitHub viewing/download when published access is available; do not imply a live GitHub check from a local build alone.
 
@@ -110,18 +113,25 @@ Audience, purpose, scope, and key limitations go here.
 - **Bibliography first:** Prefer `.bib` (BibLaTeX/BibTeX-compatible records supported by Typst) for authors, titles, dates, URLs/DOIs, access dates and representable source notes. Cite keys with `@key` or `#cite(<key>)` and generate the reference list with `#bibliography("references.bib")`; keep source metadata in one place, not a parallel `.typ` catalog.
 - **Narrow fallback:** Use `.typ` for source-reference information only when `.bib` is unsuitable or cannot represent the information adequately, such as a claim-specific explanation of conflicting evidence that needs prose or a comparison figure. Keep the bibliographic records in `.bib` when possible; an unusual record or missing metadata alone is not a reason to abandon it. Preserve consequential authority/retrieval caveats near affected claims even when also recorded in bibliography notes; do not invent missing fields or imply an inaccessible source was read.
 - **Tables and code:** Use native `#table` and raw/code blocks. Markdown tables, GFM alerts, and Mermaid fences are not Typst rendering instructions; check code copyability in the PDF.
-- **Diagrams:** Use an available Mermaid syntax-validation capability on the source before embedding, then use an authorized renderer to export static SVG or PNG. The input is the exact diagram source; retain parse/error output and the rendered asset as separate evidence. Syntax validation alone does not render an image. If validation is unavailable, use only an explicitly permitted manual syntax check and label that limitation; if rendering is unavailable, block the requested embedded visual rather than presenting diagram code as an image.
-- **Embedding:** Keep editable visual source, the local exported asset, a caption, and meaningful alt text. Typst supports SVG/PNG images, for example:
+- **Embedding:** Include a caption and meaningful alt text. Reference SVG/PNG assets using ordinary Typst paths. For example, from `main.typ`:
 
 ```typst
 #figure(
-  image("assets/flow.svg", width: 100%, alt: "Input passes through validation to the report."),
+  image("figures/flow.svg", width: 100%, alt: "Input passes through validation to the report."),
   caption: [Document processing flow.],
 )
 ```
 
 - **Navigation:** Use internal labels/references for included sections. For external material, use stable accessible URLs or a tested bundle; relative repository `.md` links are not automatically usable in a detached PDF.
 - **Repository entry points:** Keep Markdown README/index/topic entries with useful main points, key caveats and links to the full PDF and editable source. Do not turn the entry into a second authored report.
+
+### Build Mermaid figures for Typst
+
+1. **Pair sources and outputs.** Keep `.mmd` as the canonical editable source, preferably one diagram per file. Put the source and generated SVG together with the same basename, such as `figures/flow.mmd` and `figures/flow.svg`, and keep any renderer configuration nearby. Follow established repository layout when it differs.
+2. **Reference SVGs directly.** Use ordinary Typst paths relative to the referencing file, such as `figures/flow.svg` from `main.typ` or `../figures/flow.svg` from `details/overview.typ`. Generated SVGs may stay beside their sources; the repository owner decides whether to track or ignore them. If a clean checkout does not include them, document the render step and generate them before compiling.
+3. **Validate and render.** Record the approved renderer, version and configuration. Validate the exact `.mmd` with an available syntax check; if none is available, label any permitted manual check. Regenerate missing or stale SVGs at the referenced paths when diagram sources or renderer settings change, without overwriting authored assets. If regeneration is required and cannot run, report the blocker rather than installing tooling silently or using stale output. Scratch builds are optional; preserve the relative layout and Typst input root if using one.
+4. **Compile and inspect.** Compile the entry point with Typst and inspect the new PDF for legible figures, captions, meaningful text alternatives and layout. Parser or compiler success is not visual proof. If labels disappear or Typst warns about SVG foreign objects, configure the renderer to emit SVG text (for example, top-level `"htmlLabels": false` in the Mermaid CLI 12.2.0 JSON config), then regenerate and inspect again.
+5. **Deliver.** Keep the checked PDF, editable sources, renderer configuration and required authored assets. Leave SVG retention to the repository's choice. Clean up only scratch owned by the build; never ship an older PDF as current after a failed build.
 
 ## 4. Verify the Final Revision and Deliver
 
@@ -133,7 +143,7 @@ Audience, purpose, scope, and key limitations go here.
 | Reader workflow | Primary task, code copyability, navigation, and links work in the intended distribution context |
 | Accessibility | Correct language, semantic headings/tables, figure alternatives, contrast, and reading order reviewed |
 | Privacy | PDF metadata, links, attachments, and visible content contain only intended information |
-| Rebuildability | Required source/assets and compiler/font/package assumptions are available to the intended maintainer |
+| Rebuildability | Required source/assets and compiler/font/package assumptions are available to the intended maintainer; for Mermaid figures, the `.mmd` sources and recorded renderer/configuration and paths allow SVG regeneration |
 
 PDF tagging is enabled by default, but successful compilation/tagging is not proof of accessibility. Use PDF/UA checks when required and supported by the installed version, plus appropriate manual review; do not disable tags by default.
 
