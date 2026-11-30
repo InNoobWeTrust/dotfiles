@@ -22,9 +22,12 @@ never establish coverage or readiness to commit.
 
 ## Evidence and persistence
 
-- Retain without extra approval only meaningful end-to-end behavior tests and
-  important unit tests for critical logic: authorization, financial calculations,
-  integrity invariants and state transitions.
+- Reuse existing coverage first. Before writing or delegating a new retained
+  scenario, name the prior user instruction or confirmed contract, the critical
+  invariant or user-visible end-to-end journey, and the regression not already
+  covered. If any is missing, omit the scenario rather than queue it for user
+  review. A failed exploratory check of unspecified behavior does not define a
+  requirement, justify changing the product, or block delivery.
 - Other leaf-unit checks, exploratory assertions and one-off harnesses remain
   outside the repository in approved scratch and are cleaned up before handoff.
   Implementation or commit approval does not authorize retaining extra tests.
@@ -36,6 +39,9 @@ never establish coverage or readiness to commit.
 
 ## Real-first execution
 
+- Real-first selects a method, not a target. An E2E label does not authorize a
+  shared engine or host service. If live integration cannot run within scope,
+  report that limit and continue the authorized checks.
 - Default to exercising the actual implementation with real dependencies and
   observing relevant effects. Direct pure-function calls and deterministic input
   fixtures are real execution, not dependency substitution.

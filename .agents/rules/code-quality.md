@@ -78,11 +78,20 @@ trigger: always_on
   user work, deduplicate blindly or clean unrelated areas.
 - Honor an existing glossary and resolve conflicting critical business meanings;
   routine names need no user approval or unsolicited glossary bootstrap.
-- Select meaningful verification and persistence before writing checks. Without
-  extra approval retain only end-to-end behavior tests and important unit tests
-  for critical authorization, financial, integrity or state-transition logic.
-  Other checks stay in approved external scratch and are cleaned up before
-  handoff. Build/commit approval is not permission to retain extra tests.
+- Before writing or assigning a new retained scenario (including in an existing
+  test file), use existing coverage first. Without additional user approval,
+  retain it only if you can name the prior user instruction or confirmed contract,
+  the critical invariant or user-visible end-to-end journey it establishes, and
+  the regression existing checks would miss. One sentence suffices; no new
+  artifact or user review queue. Otherwise omit it. A test, agent plan or worker
+  consensus is not its own authority. A failed exploratory assertion about
+  unspecified behavior is not a defect or release gate.
+- Temporary checks stay in approved scratch and are cleaned up before handoff.
+  For all checks, verify the code within the authorized execution boundary.
+  Relaxing one constraint changes only that constraint: container network access,
+  for example, does not authorize a host service, socket, store or runtime.
+  Without an authorized target, report the relevant integration unverified;
+  do not substitute a shared instance or block unrelated work.
 - **Ownership decides test doubles:** Exercise standalone code and interfaces
   owned by the current system with actual execution and real dependencies.
   Use a mock, stub, fake or contract fixture first only for an external service
