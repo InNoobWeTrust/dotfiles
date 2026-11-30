@@ -46,7 +46,7 @@ For maintainers and agents adding, removing, renaming, or changing profiles. The
 - **Description:** helps the caller choose; it is not proof the worker received instructions.
 - **Worker prompt:** OpenCode uses the Markdown body as system prompt. Do not assume frontmatter reaches workers, require self-reading, or put worker instructions only in descriptions. Profiles do not replace discovery/bounded handoffs.
 - **Configuration:** verify keys/permissions against the consuming harness and provider schema/configuration. Never invent fields or copy reasoning variants/options/permission shapes from an unrelated route.
-- **Authority:** task fit grants no permissions/decision rights. Preserve local direction policy and [governing instructions](../AGENTS.md): GPT/Codex and unidentified routes remain atomic-execution/factual-verification only unless the user explicitly changes policy; benchmarks cannot override it.
+- **Authority:** task fit does not grant permissions or decision rights. Apply the [direction gate](../AGENTS.md) to the specific assignment, using demonstrated capability rather than model family or benchmark rank.
 - **Direction changes:** need an eligible proposal, separate original-source validation, and decision authority. The primary records/executes; configuration is not access. Assess aliases/hidden fallbacks by the serving model.
 
 ## 6. Verify and hand off

@@ -8,14 +8,6 @@
       "api": "openai-responses",
       "models": [
         {
-          "id": "forbiddengun/gemini",
-          "name": "CKey Gemini",
-          "reasoning": true,
-          "input": ["text", "image"],
-          "contextWindow": 1048576,
-          "maxTokens": 65536
-        },
-        {
           "id": "forbiddengun/glm",
           "name": "CKey GLM",
           "reasoning": true,

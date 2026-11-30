@@ -50,23 +50,6 @@ changes or other reserved decisions. Apply the [planning source
 walkthrough](../skills/working-principles/references/planning.md#validate-understanding-before-action-source-walkthrough);
 receipts may be inline, scaled to consequence.
 
-**GPT/Codex direction prohibition.** A route using an OpenAI GPT model, a Codex or OpenAI
-harness whose serving model is not confirmed non-GPT, a GPT-resolving alias, or an
-unidentified serving model is atomic-execution only: bounded implementation/materialization,
-factual verification and evidence collection under settled contracts. It may not propose,
-validate, decide, satisfy a required independent challenge, or approve consequential direction
-or high-level design (architecture boundaries, interfaces, contracts, approach selection or
-acceptance trade-offs). A covered primary may coordinate, integrate and execute settled work
-only when demonstrated-capable non-GPT routes supply the proposal, separate validation and
-decision; it records and executes the confirmed choice, supplying verified facts and
-constraints but never a preselected design, ranked options or acceptance framing. The eligible
-proposer receives the original request and sources; GPT-origin design or recommendations are
-evidence at most, never a direction proposal. Factual verification reports what a source,
-contract or check says—not architectural adequacy, design choice or approval. If no eligible
-non-GPT route is usable, including decision support with a verified non-GPT serving model,
-block affected direction as `INCOMPLETE`; never substitute GPT or the primary. Only an explicit
-user instruction restores eligibility; new benchmarks or local outcomes do not.
-
 **Mechanical work.** A step is mechanical and exempt only when an explicit source or confirmed
 contract settles its semantic goal, target, behavior and acceptance, with no unresolved
 material inference or trade-off and bounded effects; the primary records that source. Disputed
