@@ -1,0 +1,44 @@
+# How the Grok team steers agent-built work
+
+**Research note for a solo builder, not operating policy.** The relevant product is **Grok Bot**, not the `@grok` account on X. Three accounts from its builders describe different parts of the same problem: how a person gives direction, how agents carry it across a project, and how people judge the result without reading every patch. A separate account from the Grok model team shows where this division of labor also applies outside UI work.
+
+## One feature, from intention to evidence
+
+In [YC’s interview with Lauren Tan and Roman Ugarte, feature walkthrough at 22:35](https://www.youtube.com/watch?v=y1-9yeYLJUo&t=1355s), Tan describes working in a Slack thread with her colleague Samantha and her bot, Potato. The human input was a **reference video** and a question about what it would take to support something like it. Potato launched a **Cursor Cloud Agent**. The agent ran the application and brought screenshots and videos of the prototype back to the thread. The people could respond to what the feature actually did without reconstructing it from a diff. At [26:00, on review](https://www.youtube.com/watch?v=y1-9yeYLJUo&t=1560s), Tan explains why she did not need to open Cursor for that project. This was a particular feature in a codebase the team had already invested in constraining, not a claim that every change can be reviewed visually.
+
+The distinction is easy to miss: a reference video communicates direction better than an abstract request, but **it is not a complete specification**. The second artifact—the working prototype—gave the humans a cheap opportunity to catch where the analogy stopped working. Neither artifact required them to prescribe the implementation.
+
+## What humans decide, and when
+
+| Kind of decision | What the builders report | What it does *not* establish |
+|---|---|---|
+| Product direction | In [Roman Ugarte’s interview with Lenny Rachitsky](https://www.lennysnewsletter.com/p/how-we-built-grok-bot-in-a-month), the team chose a standalone product rather than another entry point in Cursor and personally onboarded nearly 300 early users. About four weeks got them to an internal product; public launch followed roughly three weeks later. | Speed to launch is not a quality measure. The account describes people deliberately obtaining user context, not agents autonomously identifying the right product. |
+| Design language | In [Peter Yang’s interview with design lead Peng Zheng and engineering lead Lauren Tan](https://creatoreconomy.so/p/grok-bot-team-14-best-bots-peng-zheng-lauren-tan), Zheng describes creating the design system and one keyframe himself. The design bot uses those conventions to extend it into the rest of the flow. | “The first 5%” is Zheng’s description, not a transferable percentage or license to invent new states. The useful unit is a representative human-authored example plus constraints. |
+| Work decomposition | In the same interview Tan describes Matcha, her engineering lead bot: it breaks a project down for engineering bots; those bots launch coding agents in the cloud. The lead does not itself implement the work. | Specialization can keep context relevant. It does not turn a planner’s assumption into human authorization. Episode chapters distinguish pre-merge testing (14:16) from PRs sometimes landing before Tan reads them (25:22). |
+| Model-development work | In the [joint Grok 4.5 release account, “Reinforcement learning on difficult problems”](https://cursor.com/blog/grok-4-5), engineers specify the problem **and how a solution is verified**; agents construct, test and refine the training environments. The team also reports excluding a benchmark result because an earlier snapshot of the benchmark codebase entered training. | This describes building training environments, not Grok Bot’s software release process. Specifying the verifier need not mean writing every test: it means deciding what counts as evidence, and when evidence is invalid. |
+
+## What makes less manual review plausible
+
+Tan’s [AI Engineer talk, *All Code Is Slop (Except Mine)*](https://www.ai.engineer/talks/O_zcc6Xl12g-all-code-is-slop-except-mine.md), gives the missing technical detail. Her **inverse trust pyramid** puts codebase design and static analysis ahead of prose and repeated human review. Two examples explain the ordering:
+
+- **Make a class of wrong choices unavailable.** Their Dune framework allows React effects in selected framework APIs but not arbitrary product code. Electron renderer and main-process code live in named directories; dependency analysis enforces the boundary. Names give agents context; enforcement still works when agents ignore it. Tan contrasts this with a workaround whose explanatory comment made later agents more likely to copy it.
+- **Review intended behavior in its own terms.** A feature map tells an agent how to reach a feature in a running app. A screenshot or video shows the resulting interaction. For behavior with multiple possible paths, Tan describes using a statechart from the user’s perspective: a person can dispute a transition before arguing about the code. In a [separate desktop QA example at 50:33](https://www.youtube.com/watch?v=maSdsTLaMuU&t=3033s), Ugarte describes giving a QA bot ten workflows and comparing results with prior client versions. This is a bounded set chosen for a purpose, not a request to generate every plausible test.
+
+At [16:21 in the talk](https://www.youtube.com/watch?v=O_zcc6Xl12g&t=981s), Tan describes release automation that exercises a running build, opens repair PRs and automerges fixes. **Order matters:** automation came *after* framework constraints and the ability to observe behavior. Nothing here demonstrates that automerge caused better quality, that a visual demo proves isolation, or that every recurring disagreement deserves another lint rule. The sources are firsthand accounts, not an independent defect-rate study.
+
+## Solo-builder adaptation: choose the handback before delegating
+
+The adaptation below is a hypothesis, not an xAI practice claim. Choose the point where you want control **at assignment time**. Give the agent room to work up to that point; do not rely on it to notice when your judgment is missing. The handback is the result you want to inspect, not a request to review the agent’s entire process.
+
+| If the unresolved decision is… | Supply this context | Ask for this handback; keep this decision |
+|---|---|---|
+| What should the product feel like? | One representative interaction or keyframe, plus the constraint that matters | A runnable slice or short recording. You choose whether the interaction is right before it is extended across the product. |
+| Which behavior is correct in an ambiguous case? | An example with two plausible outcomes, such as whether cancel means “discard edits” or “keep a draft” | A small transition sketch showing both consequences. You select the behavior; agents choose implementation details. No new test decides this on your behalf. |
+| How should an already-settled change be implemented? | The confirmed outcome, affected interface and allowed workspace | The finished change and the smallest existing evidence that distinguishes success from failure. **No intermediate checkpoint** if there is no unresolved material choice. |
+| Is a different execution target necessary? | The allowed target and effect, named positively | Code-level evidence from that target, or an explicit unverified claim. Moving to a shared runtime is a **new assignment**, not the next step of the old one. |
+
+**Replay of the Podman case, without running anything.** “Relax networking inside the build container” changes one property of an existing target. It does not set a new goal of verifying the host engine. A useful handback would be: *what changed in the adapter; what the permitted check established; what remains unverified*. Even if the agent never asks, the assignment ends there. A real safety boundary requires the agent’s environment not to expose the host manager, store, or runtime; a sentence in a brief is not that control. Conversely, a routine adapter change that stays inside the granted environment does not need a founder meeting.
+
+## What to evaluate before adopting this
+
+For one existing capability, compare the proposed handback with what the builder actually had to inspect or repair. Did it expose the first material fork while both options were still cheap? Could routine work finish without interruption? Did it catch a wrong result that a green check or attractive demo would miss? Count founder review **and** repair time, missed decisions, and any newly retained tests. Do not use PR throughput as the outcome: it measures neither fidelity to intent nor quality. No pilot or enforcement change has been performed.

@@ -8,6 +8,8 @@ scope: Public operating analogies, prior agent panel synthesis, and an untested 
 
 **Status: provisional research, not operating policy.** The question is whether one founder can spend less time reviewing and repairing agent work without missing consequential errors. The pilot would use existing Markdown and agents, with no new dependencies or changes to decision authority.
 
+[How the Grok team steers agent-built work](grok-team-working-process.md) follows a feature from a human reference video to a running prototype and examines which review decisions the team moved into its framework. It asks an earlier question than routing: how can the builder choose where work comes back **before** an agent makes an assumption?
+
 ## What the sources support
 
 | Source | What it says | Analogy worth testing |

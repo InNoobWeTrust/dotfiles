@@ -82,9 +82,12 @@ trigger: always_on
   test file), use existing coverage first. Without additional user approval,
   retain it only if you can name the prior user instruction or confirmed contract,
   the critical invariant or user-visible end-to-end journey it establishes, and
-  the regression existing checks would miss. One sentence suffices; no new
-  artifact or user review queue. Otherwise omit it. A test, agent plan or worker
-  consensus is not its own authority. A failed exploratory assertion about
+  the regression existing checks would miss. Record that chain in the owning
+  README's [test map](../skills/code-craft/references/testing.md#readme-test-map)
+  before writing or delegating the scenario; no unmapped retained tests.
+  A map entry, agent plan or worker consensus grants no authority. A new
+  expected behavior, acceptance condition or execution target needs the user's
+  decision first; omit unsupported optional coverage rather than queue it. A failed exploratory assertion about
   unspecified behavior is not a defect or release gate.
 - Temporary checks stay in approved scratch and are cleaned up before handoff.
   For all checks, verify the code within the authorized execution boundary.

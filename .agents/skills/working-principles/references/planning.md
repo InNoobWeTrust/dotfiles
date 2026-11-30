@@ -5,6 +5,22 @@ activate formal specifications, a delivery workflow or a real team. Scale effort
 to uncertainty and consequence, not file count. Exploration and planning do not
 authorize implementation; scientific exploration needs no software contract freeze.
 
+## Start with a reverse interview
+
+The builder should not have to anticipate every field in a brief. Start with what
+they already decided. If a consequential choice remains open, give the concrete
+alternatives and ask the smallest question that separates them. Use their answer
+to choose the next question; do not make them fill in an intake form.
+
+For example: “Cancelling could discard the edits or keep a draft for next time.
+Which should the user see on reopening?” If the interaction itself is uncertain,
+offer a choice of return point: “Would you like one working flow to try before I
+extend it to the other screens?” For an execution boundary, name the target and
+effects, not just the tool. A container network change does not change the host
+access boundary. Close with a short readback: what is fixed, what the agent can
+vary, where it may act, and what comes back. Do not reopen settled choices; if
+there is no material gap, proceed to the agreed endpoint.
+
 ## Validate understanding before action (source walkthrough)
 
 Before substantial implementation or a consequential choice, reconcile the

@@ -29,7 +29,7 @@ After necessary instruction/safety bootstrap and before task work—even small t
 | Staging, committing, pushing or destructive Git actions | `rules/git-safety.md` |
 | Creating or substantially revising human-facing documents | `rules/document-formats.md` |
 
-Establish outcome, scope and observable success before substantial implementation. Authorized delivery defaults to autonomous execution within settled direction and bounds; honor collaborative/HITL requests. Exploration is not implementation permission. Explain material choices before asking for a decision; do not manufacture agreement or verification. No default aggregate task cap waives bounded jobs or safety stops.
+At intake, the main agent owns the reverse interview: recover what is settled, then ask about missing user decisions before substantial work. Work autonomously only up to the agreed return point (`rules/authority.md`); for routine settled work that is the finished change. Exploration is not implementation permission. Explain material choices before asking for a decision; do not manufacture agreement or verification. No default aggregate task cap waives bounded jobs or safety stops.
 
 **Human stack gate:** before any design or implementation, research and present the task-specific tools/libraries/dependencies and custom exceptions, then wait for the user's explicit approval. A concise native-tool/standard-library or Markdown-only proposal is sufficient when appropriate; small tasks and AFK do not bypass approval. Reuse a current unchanged same-task approval; changed stacks or custom substitutions need reapproval. See `rules/authority.md` and the [stack approval method](skills/working-principles/references/stack-approval.md).
 

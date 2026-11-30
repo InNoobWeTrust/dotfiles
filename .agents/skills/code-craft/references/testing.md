@@ -20,6 +20,40 @@ evidence. Exercise checks only within authorization. No mandatory traceability
 matrix, status-symbol parser or extra commit gate is needed. Status labels alone
 never establish coverage or readiness to commit.
 
+## README test map
+
+Before writing or assigning a new or substantively changed retained scenario,
+place it in the README hierarchy: **original requirement → observable behavior
+or critical invariant → scenario and why it matters → test location**. Link
+the requirement by stable ID or source link. A proposed map entry is not a
+requirement: get the user's decision before adopting a new expected behavior,
+acceptance condition or execution target. Within a settled leaf, fixtures and
+assertions are implementation details.
+
+Use a navigable Markdown tree. The project README links behavior areas to the
+owning module READMEs; each README expands only its own branch. At the level
+nearest the tests, record the regression the scenario catches and its path or
+named inline test. For example, **if R-12 already requires this outcome**, a
+Rust module README could contain:
+
+- R-12 — Cancel a draft (link to the original requirement)
+  - Cancelling leaves the saved version unchanged.
+    - Cancel after editing — catches accidental persistence of draft edits.
+      Location: `src/draft.rs` → `tests::cancel_preserves_saved_version`.
+
+The ID and path above illustrate the shape; use the project's actual sources.
+Organize test directories by the same feature/module responsibilities and depth
+as source code, splitting branches when responsibilities split. Respect native
+test discovery and inline layouts such as Rust's `#[cfg(test)]`; map them in
+the corresponding README rather than moving or duplicating the tests. Do not
+create empty levels or repeat a full tree in each README.
+
+Show only the changed branch at handoff. For a behavior-preserving move, update
+the locator; no new decision is needed. Apply the map when scenarios are added
+or changed, not as a mandate to migrate, delete or inventory untouched suites.
+Temporary probes need not become map leaves, but cannot become acceptance gates,
+change product behavior or expand the permitted execution target.
+
 ## Evidence and persistence
 
 - Reuse existing coverage first. Before writing or delegating a new retained

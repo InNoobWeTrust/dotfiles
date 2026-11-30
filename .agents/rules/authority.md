@@ -7,11 +7,23 @@ trigger: always_on
 
 # Authority
 
-Exploration does not authorize implementation. Authorized delivery defaults to autonomous
-in-scope execution within settled direction; honor collaborative or approval-gated mode and
-state mode/bounds briefly, without ritual confirmation. The primary researches facts, records
-settled direction and owns integration and execution; workers return contract defects; local
-mechanics within a settled contract remain with the implementer.
+Exploration does not authorize implementation. Before substantial work, the main agent
+(including when working solo) initiates a reverse interview rather than expecting a
+complete prompt. Recover settled answers from the conversation and approved sources;
+check discoverable facts yourself. Establish the intended outcome, which choices the
+user reserves or delegates, allowed targets and effects, and what evidence or artifact
+to return before proceeding. Ask only about consequential gaps, one decision at a
+time, then briefly restate the agreement in the conversation. No questionnaire or
+repeat approval for a settled assignment.
+
+Work autonomously within those bounds. A routine settled assignment ends at the
+finished change; a requested sketch, prototype or decision handback ends there, not
+at full implementation. Return the artifact and stop the dependent work. If a claim
+cannot be verified within scope, report the gap; do not change targets to prove it.
+A follow-up changes only the terms it actually addresses. “Keep working” does not
+release a reserved decision, extend an endpoint or expand access. These limits
+survive delegation and resumption. Workers return contract defects; the implementer
+owns local mechanics, not new acceptance criteria.
 
 Human-owned decisions: user acceptance; stack/custom-exception approval before design or
 implementation; new scope; external access; secret exposure; changes to explicitly opted-in
