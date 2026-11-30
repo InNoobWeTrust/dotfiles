@@ -24,7 +24,7 @@ For non-trivial work, load `team-operating-model` before substantive work: activ
 | `web-qa-audit` | medium | Executable terminal-browser-first QA: grooming, spot checks/audits, release scenarios, durable E2E/a11y/regressions, stakeholder packs | Heuristic-only review with no executable QA need |
 | `data-storytelling` | medium | Evidence-backed data narratives, metric interpretation, chart selection and Mermaid support | No dataset or narrative goal |
 | `illustration-craft` | medium | Bespoke infographics, posters, figures and visual composition beyond standard charts/Mermaid/C4 | Routine charts, analytical narrative, UI systems, ordinary architecture diagrams |
-| `video-production` | medium | Video, animation and motion-production workflows | Non-video tasks |
+| `video-production` | medium | Explainer, learning, map/timeline, technical walkthrough, product promo, motion-graphics and cinematic AI video pipelines | Static charts/diagrams, bespoke static illustrations or audio-only editing |
 | `talent-screening` | medium | CVs, candidate verification, role/JD-based hiring and talent-market screening | General positioning/OSINT, private investigation, non-hiring intelligence |
 | `strategic-osint` | medium | Public signals for positioning, messaging, targeting, next actions and long-term direction | Candidate vetting; invasive/private investigation; lookup without strategic use |
 | `investment-assessment` | medium | Multi-asset allocation/sizing, risk/gain, opportunity/product diligence, portfolios, cycles, inflation/FX/gold; includes bonds/credit | Software security; OSINT without capital decisions; day-trading spam; licensed-advice engagement |
