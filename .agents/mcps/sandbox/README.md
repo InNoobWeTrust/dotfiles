@@ -25,13 +25,16 @@ bun --no-env-file src/server.ts
 
 ## Choose: host tools or container
 
-**Host tools** (`sandbox_ro`, `sandbox_pure`, `sandbox_rw`) execute commands in a sandboxed shell with your
-existing host files readable. Use for inspections, workspace builds, and bounded file writes.
+**Host tools** (`sandbox_ro`, `sandbox_pure`, `sandbox_rw`) suit bounded commands with known host runtime
+and access needs, such as an offline Git inspection with `sandbox_pure`. Host files and inherited
+environment remain readable; `sandbox_rw` also enables workspace writes and network access.
 
-**Container tools** give a clean isolated Linux environment without forwarding host environment or mounting
-host files or the container engine socket by default. Host files are exposed only through an explicit
-`workspace` bind. Use for test execution, deliverable builds, or a different local Linux distro image; one
-session owns each handle.
+**Container tools** suit builds and tests that need a coherent runtime, dependencies and writable scratch
+without piecing together host mounts and cache paths. For example, use a suitable local Bun image for a
+Bun project build or test rather than trying the host sandbox first when its environment is a known
+mismatch. An offline check with Bun and its dependencies already available in the host sandbox can stay
+there. Containers do not forward the host environment or mount the engine socket by default. Host files
+are exposed only through an explicit `workspace` bind (read-only by default); one session owns each handle.
 
 ## Container engine selection (startup snapshot)
 
@@ -124,8 +127,11 @@ their paths. Internal engine-CLI calls keep a wider preview allowance so their r
 workload output uses the fixed combined preview. Budgets cover CPU, memory, PIDs, scratch, wall time and file
 size only — never output volume.
 
-**No unsandboxed fallback.** On restriction or backend failure, report the failure and investigate.
-Obtain explicit approval before raising budgets, enabling bridge networking, or requesting `access: "rw"`.
+**On failure**, distinguish an environment mismatch from a restriction. For a mismatch, choose another
+compatible authorized sandbox if available; do not bypass required isolation or retry a known mismatch.
+If pulls are not authorized, acquire only with an image known to be local: `network: "none"` does not
+prevent an image pull. Obtain explicit approval before raising budgets, enabling bridge networking, or
+requesting `access: "rw"`.
 
 See [design and limits](docs/design.md) and [verification / acceptance](docs/acceptance.md).
 

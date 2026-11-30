@@ -14,12 +14,12 @@ import {
 import type { ContainerManager } from "../manager.ts"
 
 export const CONTAINER_INSTRUCTIONS =
-  "For a clean Linux environment or another local Linux image, use " +
-  "container_acquire, container_exec, container_release. Acquire without workspace mounts no host files. " +
+  "Use container_acquire, container_exec, and container_release directly when a suitable Linux image can provide a build or test runtime, its dependencies, and writable scratch without ad hoc host-sandbox workarounds. Do not try the host sandbox first when it is a known mismatch. " +
+  "Acquire without workspace mounts no host files; an explicit workspace bind is read-only by default. " +
   "Pass the returned container handle to exec/release. Each exec automatically refreshes inactivity expiry. " +
   "Expired or missing container? Simply acquire a new one. No renew/status/attach workflow. " +
-  "Containers default to no network and non-root execution with bounded writable scratch. " +
-  "Obtain human permission before increasing budgets or exposing writable host files/network. " +
+  "Containers default to no workload network and non-root execution with bounded writable scratch. Missing images are pulled using the host network even when workload networking is off. If pulls are not authorized, acquire only with an image known to be local. " +
+  "Obtain human permission before increasing budgets or exposing writable host files or workload networking. " +
   "Output volume has no limit: complete stdout/stderr are always retained in the private cache and bounded previews point to those files. " +
   "A command timeout or an output-cache failure destroys only its container; workspace writes are not rolled back."
 
@@ -79,10 +79,10 @@ export function registerContainerTools(
     "container_acquire",
     {
       description:
-        `Start a lightweight isolated Linux sandbox. Default: clean writable /workspace scratch, no host mounts/network. ` +
+        `Start an isolated Linux sandbox for builds or tests that need a self-contained runtime and scratch. Default: writable /workspace scratch, no host mounts or workload network. ` +
         `Default image ${DEFAULT_IMAGE}; missing images are pulled automatically from the registry using normal engine credentials before container creation — ` +
         `image fetch uses the host network, separate from the container workload network which remains none by default. ` +
-        `Optional image selects another Linux distribution; optional workspace explicitly binds host files (ro by default). ` +
+        `If pulls are not authorized, acquire only with an image known to be local. Optional image selects the runtime; optional workspace binds host files (ro by default). ` +
         `Returns data.container for exec/release. Inactivity expiry and cleanup are automatic.`,
       inputSchema: acquireSchema.shape,
       outputSchema,

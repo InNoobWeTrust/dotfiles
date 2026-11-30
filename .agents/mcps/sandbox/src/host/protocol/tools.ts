@@ -22,12 +22,13 @@ import {
 } from "./contracts.ts"
 
 export const hostInstructions =
-  "Use sandbox_ro for read-only commands needing network, sandbox_pure for offline checks, and sandbox_rw only for intentional, authorized workspace writes. " +
+  "Use host tools for bounded commands whose runtime and access needs are understood. Choose the mode after choosing the backend: " +
+  "sandbox_pure for offline read-only checks, sandbox_ro for authorized networked reads, and sandbox_rw only for authorized workspace writes with network access. " +
   "Tools accept command and optional absolute workdir; shells never load login profiles. " +
   "Without workdir, use one client-provided MCP directory root, or the server launch directory when roots are unsupported or empty. " +
   "Multiple or unusable roots require explicit workdir. Results report the chosen directory and source; launch-directory inference is not verified agent context. " +
   "Specify workdir whenever the default is uncertain, especially for sandbox_rw. Use $TMPDIR for scratch/cache writes. " +
-  "On a restriction or unavailable backend, inspect and report the failure; do not retry unsandboxed or escalate to rw just to make a read-only command pass. " +
+  "On failure, distinguish an environment mismatch from a safety or permission denial. For a mismatch, switch to a compatible authorized sandbox if available; do not bypass isolation, widen access, or retry a known mismatch. " +
   "Resource budgets apply to every invocation. Investigate boundary failures before retrying; obtain human permission before raising budgets, then pass explicit limits for that invocation. " +
   "The MCP applies requested budgets; human approval belongs to the calling harness and conversation, not an MCP approval flag. " +
   "Host files and inherited environment remain readable: never dump secrets or treat this as hostile-code isolation. Native read/edit tools do not need wrapping. " +
@@ -50,7 +51,7 @@ const tools: { name: string; mode: SandboxMode; description: string }[] = [
     name: "sandbox_rw",
     mode: "rw",
     description:
-      "Authorized workspace writes with network access: builds, edits, and bounded side effects. The resolved workdir becomes writable; specify it if uncertain.",
+      "Bounded commands with known host requirements and authorized workspace writes and network access. The resolved workdir becomes writable; specify it if uncertain.",
   },
 ]
 
