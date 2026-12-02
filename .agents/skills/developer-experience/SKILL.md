@@ -1,6 +1,6 @@
 ---
 name: developer-experience
-description: "Improve developer experience (DX/DevX): discoverable typed configuration and generated defaults, common-task commands, project/module dependency and dataflow views, optional diagnostics, reproducible runs/checkpoints, and consistent contribution paths. Use for workflow friction, configuration discoverability, task entry points, or codebase navigability. Not a replacement for root-cause investigation, architecture decisions, UI design, automatic refactoring, or project/platform bootstrap."
+description: "Improve developer workflows: discoverable configuration, common commands, diagnostics, reproducible runs, project navigation and contribution paths."
 metadata:
   lifecycle: "prototype"
   created: "2026-10-23"

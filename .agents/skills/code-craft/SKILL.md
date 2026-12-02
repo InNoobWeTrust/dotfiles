@@ -1,6 +1,6 @@
 ---
 name: code-craft
-description: "Use for non-trivial implementation, fixes, approved refactoring, cleanup passes and behavior/acceptance specifications. Settles structure before code, delivers an early working slice for the user to test-fly, then cleans up the task's own structural findings once behavior is locked. Not for formatting, config-only changes, or maintainability-only assessment."
+description: "Implement non-trivial changes, fixes, approved refactors and post-lock cleanup, or specify behavior and acceptance. Includes OpenSpec-style requirement deltas and spec sync. Excludes formatting and config-only edits."
 metadata:
   structure-revision: "2026-10-30: structure-first plan, structure standard with global defaults/project override, test-flight → lock → mandatory cleanup; replaced report-only deferral of structural findings."
 ---
@@ -15,6 +15,10 @@ Avoid designs for hypothetical needs; discard an unhelpful approach early.
 the human stack-approval receipt, the governing structure standard and authorized
 checks. **Outputs:** working change, gate and check evidence, change map, and the
 cleanup result or pending status.
+
+## Specifications
+
+For a proposal to change specified behavior, a requirement delta, or a request to sync or archive that change, use [Spec-driven changes](references/spec-changes.md). For acceptance criteria and BDD examples, use [Behavior and acceptance](references/testing.md#behavior-and-acceptance). Stop at the requested spec unless implementation is authorized.
 
 ## Tool-assisted understanding and edits
 
@@ -80,8 +84,6 @@ work; an unavailable approved tool is not authority for a custom or mock fallbac
   approved deletions and update in-scope references without shims or pointer-only
   remnants. Report known outside consumers as consequences; mark unknown required
   outside contracts UNVERIFIED and pause only dependent work.
-- **Specification-only** requests use [Behavior and acceptance](references/testing.md#behavior-and-acceptance)
-  and stop at the specification.
 
 ## 2. Implement the test-flight slice and verify
 
@@ -105,24 +107,9 @@ work; an unavailable approved tool is not authority for a custom or mock fallbac
 
 ## 3. Lock, assess, clean up
 
-Follow [Test flight, lock, clean up](references/cleanup-pass.md):
+After the user confirms the test-flight behavior, follow [lock, assessment and cleanup](references/cleanup-pass.md#2-lock). Protect the observable behavior before cleanup. The primary sends a separate assessor the working outcome, revision/files, evidence, shortcuts, stack receipt and authorized record destination. If the assessor is unavailable, report the assessment pending. Report library-free flags and reuse-policy deductions to the user immediately.
 
-1. When the user confirms the behavior, protect it with lock checks.
-2. The primary dispatches a **separate assessor** (independent of the implementer);
-   if none is available, report the assessment pending rather than simulating it.
-   Provide what works, revision/files, evidence, shortcuts, the stack receipt and an
-   authorized record destination. Library-free flags and reuse-policy deductions are
-   reported to the user immediately.
-3. **Structural findings inside the task footprint are mandatory cleanup**, authorized
-   by the lock and performed behavior-preserving in budgeted steps with gates and lock
-   checks green after each. Optional findings are recorded and need explicit approval.
-   Defects go through normal repair.
-4. Debt outside the footprint follows the legacy remediation batches; the touched-unit
-   rule still forbids making any touched file worse.
-
-A worker implementer returns handoffs to the primary; it does not recursively dispatch.
-A cleanup step ends with fresh checks and a record update, not another automatic
-assessment; new boundaries or broader scope return to the primary.
+The lock authorizes behavior-preserving structural cleanup inside the footprint. Apply optional findings only with explicit approval, route defects to repair, and record outside debt for [bounded legacy batches](references/cleanup-pass.md#6-legacy-remediation-existing-projects). Workers return to the primary. Close each step with passing structure gates and lock checks and update the record. A new boundary or scope expansion returns to the primary; a completed step alone does not trigger reassessment.
 
 ## Stops and delivery
 

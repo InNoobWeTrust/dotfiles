@@ -40,14 +40,12 @@ The project's `.agents/` directory follows this structure:
 │   ├── INDEX                 # Routing table: which skill fits which task
 │   ├── WIRING               # How skills compose for complex tasks
 │   ├── code-craft/           # Smallest verified working implementation
-│   ├── code-maintainability/ # Separate assessment now; approved refinement later
-│   ├── systematic-investigation/ # Debugging and root cause analysis
-│   ├── reviewer/             # Multi-lens code/spec review
+│   ├── investigation/        # Explore unfamiliar code or diagnose a failure
+│   ├── reviewer/             # Artifact review and post-lock maintainability
 │   ├── working-principles/   # Lightweight discovery and planning principles
 │   ├── architecture-design/ # Technical constraints, trade-offs, optional specification
-│   ├── codebase-exploration/ # Navigating unfamiliar codebases
 │   ├── memory-techniques/    # Short-term + long-term memory with dream-cycle
-│   ├── brainstorming/        # Creative ideation and problem framing
+│   ├── research-discovery/   # Ideation, domain playbooks and public-source strategy
 │   └── <project-specific>/   # Skills unique to this project's stack
 │
 └── memory/                   # short-term/, long-term/, archive/ — see skills/memory-techniques
@@ -57,21 +55,21 @@ Keep policies short and load them through `rules/INDEX`. Detailed methods (testi
 
 ### Key Files Explained
 
-**INDEX.md** — A routing table consulted before loading any skill. It has four columns:
+**INDEX** lists installed skills, their cost, and when each one applies.
 
-| Skill | When to Use | When NOT to Use | Cost |
+| Skill | Cost | Use When | Do Not Use When |
 |---|---|---|---|
-| `code-craft` | Any non-trivial code write, feature, or refactor | Typos, formatting, config changes, renames | Medium |
+| `code-craft` | Low | Implementation, fixes or approved refactoring | Formatting, config-only edits or maintainability-only assessment |
 
-The "When NOT to Use" column is what prevents skill overload — the AI must not load a 500-line workflow for a one-line edit.
+The "Do Not Use When" column is what prevents skill overload — the AI must not load a 500-line workflow for a one-line edit.
 
-**WIRING.md** — Defines how skills compose for complex tasks. Example pathway:
+**WIRING** — Defines how skills compose for complex tasks. Example pathway:
 
 ```
-Debugging: codebase-exploration → systematic-investigation → code-craft → reviewer
+Debugging: investigation (diagnosis) → code-craft → reviewer
 ```
 
-This prevents the AI from trying to debug without first understanding the codebase, or fixing without verifying the root cause was addressed.
+Use the code exploration branch when the relevant path is unknown. Diagnosis tests a candidate cause before the fix goes to implementation and review.
 
 **Rules** are always active — the AI must follow them on every task without being told. **Skills** are loaded on demand — the AI loads them only when the task matches the skill's trigger phrases, and activating one binds its workflow steps and stops.
 
@@ -86,8 +84,8 @@ The governance model described in this guide assumes a full-featured harness. In
 | Capability | Full-featured harness | Minimal harness |
 |---|---|---|
 | Rules from separate `rules/*.md` files | ✅ Automatic, always active | ❌ Not supported |
-| Skill index (INDEX.md) consulted for routing | ✅ Agent consults index before picking skill | ❌ Skills selected only by matching their `description` field |
-| Composition pathways (WIRING.md) | ✅ Used for multi-skill chains | ❌ Agent must infer from skill body or instructions file |
+| Skill index (INDEX) consulted for routing | ✅ Agent consults index before picking skill | ❌ Skills selected only by matching their `description` field |
+| Composition pathways (WIRING) | ✅ Used for multi-skill chains | ❌ Agent must infer from skill body or instructions file |
 | Single instructions file (AGENTS.md) injected as context | ✅ Full file injected | ✅ Full file injected |
 
 #### General Principle: Embed What the Harness Can't Load
@@ -113,10 +111,6 @@ When `rules/` files are not auto-loaded, embed the essential rule content direct
 - Detailed failure pattern catalogs
 - Skill design methodology
 - Audit and maintenance processes
-
-**Example — embedded rules in AGENTS.md:**
-
-```
 
 ---
 

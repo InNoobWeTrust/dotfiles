@@ -46,47 +46,46 @@ Skills are the AI's training manuals — complete workflows for specific task ty
 **Activating a skill is a binding contract.** Reading a catalog entry, description, or `SKILL.md` body to judge suitability costs nothing. Once the agent explicitly invokes a skill, selects a workflow track, or begins its first workflow action, it commits to that track — every phase, checkpoint, and deliverable in it. It cannot selectively skip steps of an activated workflow. This is enforced by the `rules/skill-use.md` policy.
 
 **Skill routing works like this:**
-1. The AI checks `INDEX.md` to find which skill matches the current task
-2. It loads that skill's `SKILL.md` and follows the workflow exactly
-3. For complex tasks, it consults `WIRING.md` for the correct composition pathway
+1. The AI checks `skills/INDEX` to find which skill matches the current task
+2. It opens the selected `SKILL.md`, chooses the branch that matches the requested outcome, and follows that branch
+3. For complex tasks, it consults `skills/WIRING` for the correct composition pathway
 
 **When to use a skill vs when to skip:**
 
 | Task Type | Load This | Why |
 |---|---|---|
 | Implement or make an approved code change | `code-craft` | Smallest verified working solution; no upfront SOLID ceremony |
-| Assess working code or apply approved maintenance | `code-maintainability` | Record suggestions now; refine only after usefulness and explicit approval |
-| Debug a bug | `systematic-investigation` | Structured root cause analysis protocol |
-| Define product intent or outcomes | `brainstorming` | Clarify the goal, including an already-settled direction |
+| Assess working code | `reviewer` maintainability route | A separate assessor classifies findings. The implementer handles mandatory cleanup within the locked footprint and obtains approval for optional changes. |
+| Debug a bug | `investigation` (diagnosis) | Structured root cause analysis protocol |
+| Define product intent or outcomes | `research-discovery` (ideation) | Clarify the goal, including an already-settled direction |
 | Resolve technical constraints or trade-offs | `architecture-design` | Technical decisions and optional technical specification |
 | Define acceptance behavior, including spec-only examples | `code-craft` | Observable outcomes and evidence without requiring implementation |
 | Review code or specs | `reviewer` | Multi-lens review with bias-prevention gate |
 | Build CI/CD pipeline | Project-specific CI/CD skill | Infrastructure templates and conventions |
 | Write E2E tests | Project-specific testing skill | Page object models and data seeding patterns |
 | Design UI | `ui-ux` | Design system compliance, accessibility |
-| Brainstorm | `brainstorming` | Structured creative ideation |
+| Brainstorm | `research-discovery` (ideation) | Structured creative ideation |
 
 **When to use NO skill:** Formatting fixes, renaming variables, config value changes, typo corrections. The skill system is for non-trivial work — don't load a 500-line workflow for a one-line edit.
 
 ### Skill Composition
 
-For complex tasks, the AI combines multiple skills in sequence. The canonical pathways are defined in WIRING.md:
+For complex tasks, the AI combines multiple skills in sequence. The canonical pathways are defined in `skills/WIRING`:
 
 ```
 Debugging a bug:
-1. codebase-exploration    → Navigate unfamiliar code boundaries
-2. systematic-investigation → Root cause analysis and diagnosis
-3. code-craft              → Disciplined fix implementation
-4. reviewer                → Verify the fix addressed the root cause
+1. investigation           → Diagnose the cause, tracing unfamiliar code when needed
+2. code-craft              → Disciplined fix implementation
+3. reviewer                → Verify the fix addressed the root cause
 
 Implementing a new feature:
 1. working-principles      → Clarify consequential unknowns using references/planning.md
-2. codebase-exploration    → Map the target frontend views and backend domains
+2. investigation           → Use code exploration to map target views and backend domains
 3. code-craft              → Disciplined implementation
 4. reviewer                → Post-implementation review
 ```
 
-Use `brainstorming` for product intent, `architecture-design` for technical constraints, and `code-craft` for acceptance behavior. Use `ui-ux` for journeys and `doc-craft` for presentation when needed; a PRD → TRD → BDD chain is not required.
+Use `research-discovery` (ideation) for product intent, `architecture-design` for technical constraints, and `code-craft` for acceptance behavior. Use `ui-ux` for journeys and `technical-communication` (documentation) for presentation when needed; a PRD → TRD → BDD chain is not required.
 
 ### The Clarification Interview (Reverse Interview)
 

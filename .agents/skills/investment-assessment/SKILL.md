@@ -1,6 +1,6 @@
 ---
 name: investment-assessment
-description: "Use this skill for personal or portfolio investment decisions across asset classes — equities, funds/ETFs, deposits/cash, government and corporate bonds, gold/commodities, crypto, private credit, and multi-asset allocation. Activate for assess this investment, how should I allocate, portfolio review, risk/gain of an opportunity, size a position, compare assets, market cycle fit, macro/micro overlay, inflation/FX/gold, prospectus or product diligence, or what fits my risk budget. Do not use for software security review, pure OSINT positioning with no capital decision, day-trading signal spam, or packaging licensed financial advice."
+description: "Assess investments, size positions, allocate across asset classes or review a portfolio. Covers product diligence, market regimes, liquidity, risk and return."
 ---
 
 # Investment Assessment
@@ -13,31 +13,7 @@ Decision-grade evaluation of **what to own, how much, and why now** for an inves
 
 Separates **Observed / Inferred / Recommended**. Not a licensed advisor.
 
-Deep playbooks: `references/phases.md`, `references/regime-and-cycle.md`, `references/portfolio-construction.md`, `references/asset-classes/` (lazy-load by class), `references/anti-patterns.md`.
-
-## Activation (generic — not bond-only)
-
-| User intent examples | Load this skill |
-|---|---|
-| Assess / diligence any product or ticker | Yes |
-| How much can I put in X? | Yes |
-| Allocate 1B across gold / funds / stocks / crypto / bonds | Yes |
-| Does this fit the cycle / my macro view? | Yes |
-| Compare A vs B (deposit vs fund vs gold vs credit) | Yes |
-| Review my portfolio risk | Yes |
-| Pure company PR OSINT, no money decision | No → public-signal intelligence workflow |
-| Code / security review | No → software quality or security evaluation |
-
-Credit/bond diligence is one **asset-class module** under `references/asset-classes/`, not a separate skill.
-
-## When this skill owns the thread
-
-| Use | Skip |
-|---|---|
-| Multi-asset allocation & position sizing | Software engineering tasks |
-| Opportunity diligence (any liquid/illiquid class) | Candidate hiring OSINT |
-| Macro/micro + market-cycle fit of a sleeve | Guaranteed-return / “can’t lose” framing without challenge |
-| Tax-net and role-correct comparisons | Formal RIA engagement letters |
+Use this workflow for opportunity diligence, portfolio risk, position sizing and after-tax comparisons across assets. For company positioning or candidate screening alone, use the appropriate public-research workflow. Challenge guaranteed-return assumptions. Formal advisory engagements, software reviews and day-trading signals fall outside this skill.
 
 ## Compose (do not reinvent)
 
@@ -81,20 +57,7 @@ Use each named persona as an analytical role and perspective. Apply each as an e
 8. **Decision card** — GO / HOLD / TRIM / SKIP + triggers.  
 9. **Optional challenge** — deliberation or `investment-memo` review lens.
 
-Detail: `references/phases.md`.
-
-## Asset-class modules (load on demand)
-
-| Class | Reference |
-|---|---|
-| Cash / deposits / T-bills | `references/asset-classes/cash-liquidity.md` |
-| Bonds / credit / private credit | `references/asset-classes/credit-fixed-income.md` |
-| VN (or similar) public bond packs | `references/asset-classes/vn-public-bond-pack.md` |
-| Public equities / single stocks | `references/asset-classes/public-equity.md` |
-| Funds / ETFs | `references/asset-classes/funds-etfs.md` |
-| Gold / commodities | `references/asset-classes/gold-commodities.md` |
-| Crypto | `references/asset-classes/crypto.md` |
-| Multi-asset / allocation | `references/portfolio-construction.md` |
+For the detailed sequence, see the [assessment phases](references/phases.md). For asset-specific diligence, load only the relevant [asset-class modules](references/phases.md#phase-5--asset-class-modules).
 
 ## Hard rules
 
@@ -113,16 +76,7 @@ Detail: `references/phases.md`.
 
 ## Default deliverable
 
-1. Rails table  
-2. Decision type + scope  
-3. Regime/cycle snapshot (base + alt)  
-4. Opportunity or portfolio map (sources)  
-5. Class-specific diligence (modules used)  
-6. Cross-asset role & net comparison  
-7. Scenarios (base / soft stress / hard stress)  
-8. Sizing / target weights + ceilings  
-9. GO/HOLD/TRIM/SKIP + checklist + watch triggers  
-10. Open items, confidence, one-page card  
+Use the [investment memo template](references/phases.md#memo-template) and [decision card](references/phases.md#phase-8--decision-card). Include the rail limits, source evidence, scenario results, net comparisons, sizing ceiling, verdict and review triggers.
 
 ## Stop conditions
 
@@ -144,23 +98,4 @@ Detail: `references/phases.md`.
 - [ ] Triggers for review/exit  
 - [ ] Sources listed  
 
-## Anti-patterns (summary)
-
-Full table: `references/anti-patterns.md`.
-
-| Temptation | Correct path |
-|---|---|
-| Yield/return shopping without role | Assign job of money first |
-| One macro headline → all-in one asset | Barbell roles; size tails |
-| Treat unlike assets as same IRR race | Compare jobs, then net outcomes |
-| Ignore cycle | Explicit regime + opposite stress |
-| Bond-only checklist on equities/crypto | Load the right class module |
-
-## References
-
-- `references/phases.md`  
-- `references/regime-and-cycle.md`  
-- `references/portfolio-construction.md`  
-- `references/asset-classes/*`  
-- `references/anti-patterns.md`  
-- Related: public-signal intelligence workflow, ideation workflow, independent review (investment-memo lens), multi-perspective deliberation with finance personas
+For recurring mistakes, use [anti-patterns](references/anti-patterns.md). See [regime and cycle](references/regime-and-cycle.md) for base and stress assumptions, and [portfolio construction](references/portfolio-construction.md) for allocation across sleeves.

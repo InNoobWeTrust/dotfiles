@@ -60,42 +60,18 @@ During conversation, when you spot review-worthy concerns, **flag without being 
 
 ## Examples
 
-See `references/examples/delegation-scenarios.md` for worked examples:
-1. Audit review (must delegate)
-2. Multi-stakeholder panel (PO + SRE + Security)
-3. Specialized domain (performance + accessibility)
-4. Pure technical (code quality, no delegation)
-5. Mixed approach (technical direct + stakeholder delegated)
-6. Fallback (no independent delegated reviewers available)
-
----
+See the [worked delegation scenarios](examples/delegation-scenarios.md) for independent audits, stakeholder panels, specialized reviews, direct and mixed reviews, and unavailable reviewers.
 
 ## References
 
-**Delegation framework** (progressive discovery):
-- `references/delegation/framework.md` — When to delegate, reviewer/worker detection, prompt patterns, synthesis protocol
-- `references/delegation/personas.md` — Pre-built stakeholder and domain expert persona prompts
-
-**Technical sub-reviewers** (lazy-loaded by artifact type):
-- `references/sub-reviewers/black-box-qa.md` — User-visible behavior, journeys, responsive/a11y/browser QA
-- `references/sub-reviewers/code-quality.md` — Architecture, SOLID, code smells, AI laziness
-- `references/sub-reviewers/design-rigor.md` — Design discipline, investigation process
-- `references/sub-reviewers/adversarial.md` — Challenge decisions, assumptions, reasoning
-- `references/sub-reviewers/security.md` — Threats, vulnerabilities, secrets, auth, injection
-- `references/sub-reviewers/edge-case-hunter.md` — Control-flow, boundary conditions, null handling
-- `references/sub-reviewers/editorial.md` — Prose clarity, document structure
-
-**Examples** (worked scenarios):
-- `references/examples/delegation-scenarios.md` — 6 complete delegation scenarios with prompts and synthesis
-
----
+Use the [delegation framework](delegation/framework.md) for reviewer selection and synthesis, [personas](delegation/personas.md) for role-specific prompts, and the [artifact-to-lens table](artifact-review.md#direct-mode--routing-load-only-matching-lenses) for direct reviews.
 
 ## Quick Start
 
 **FIRST**: Check if you (main agent) created/edited the artifacts. If YES → Skip to delegation mode below.
 
 ### For Code Review (when NOT the author)
-1. Check routing table → Load: code-quality, design-rigor, adversarial, security, edge-case
+1. Select the code review row in the [artifact-to-lens table](artifact-review.md#direct-mode--routing-load-only-matching-lenses) and apply the requested review depth.
 2. If multi-perspective needed (stakeholder sign-off) → Delegate with persona templates
 3. Aggregate findings by severity
 
@@ -106,7 +82,7 @@ See `references/examples/delegation-scenarios.md` for worked examples:
 
 ### For Architecture Review (when NOT the author)
 1. Check delegation framework → Is this audit-level? → Delegate if yes
-2. If not audit → Load: code-quality, design-rigor, adversarial, security
+2. For direct review, use the Architecture row of the artifact-to-lens table above.
 3. Consider SRE perspective for operational concerns → Delegate if needed
 
 ### For Architecture Review (when you ARE the author)
@@ -115,7 +91,7 @@ See `references/examples/delegation-scenarios.md` for worked examples:
 3. Request adversarial challenge and design rigor lenses
 
 ### For Spec Review (when NOT the author)
-1. Load: adversarial (challenge reasoning), editorial (clarity)
+1. Use the Specs / PRD / TRD row of the artifact-to-lens table above.
 2. Consider stakeholder perspectives (PO, PM, BA) → Delegate if multi-perspective needed
 3. Aggregate findings
 

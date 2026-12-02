@@ -148,128 +148,22 @@ Return findings with severity: CRITICAL / HIGH / MEDIUM / LOW.
 
 ### Pattern 2: Multi-Perspective (Stakeholder Panel)
 
-Delegate separate reviewers for each perspective, then synthesize:
+Assign a separate reviewer to each selected perspective. Use the role's prompt and output format from [stakeholder and domain personas](personas.md). For example:
 
-**Product Owner perspective:**
-```
-Review [artifact] from a Product Owner perspective.
-
-You are the Product Owner responsible for:
-- Feature acceptance criteria
-- User story alignment
-- Value delivery to end users
-- Scope vs timeline trade-offs
-
-Evaluate:
-- Does this meet acceptance criteria?
-- Will end users benefit?
-- Are there missing user scenarios?
-- Is scope appropriate for the goal?
-
-Return findings as: ACCEPT / CONDITIONAL / REJECT with reasoning.
-```
-
-**Ops/SRE perspective:**
-```
-Review [artifact] from an SRE/Operations perspective.
-
-You are an SRE reviewing the declared phase, exposure and operational obligations. If the artifact has no production/operational obligation, say so and limit findings to the declared scope; do not import a production on-call model.
-
-Evaluate:
-- Observability: only to the extent a declared operational obligation requires it
-- Resilience: against the declared workload/failure model, not an invented production load
-- Operational burden: How hard to deploy/maintain?
-- Failure modes: What are the blast radius risks?
-
-Return findings as operational risks with mitigation suggestions.
-```
-
-**Security Analyst perspective:**
-```
-Review [artifact] from a Security Analyst perspective.
-
-You are the security analyst responsible for:
-- Threat modeling
-- Vulnerability assessment
-- Compliance verification
-- Attack surface analysis
-
-Evaluate using references/sub-reviewers/security.md attack vectors.
-Return findings with threat severity and exploitability ratings.
-```
+- [Product owner](personas.md#product-owner-po) reports acceptance gaps, user impact and an advisory verdict.
+- [SRE](personas.md#site-reliability-engineer-sre) reports risks and mitigations against the declared workload, failure model and operational obligations.
+- [Security analyst](personas.md#security-analyst) reports severity, supporting evidence, exploitability and mitigations.
 
 ### Pattern 3: Specialized Domain Review
 
-**Browser automation / QA audit:**
+Select the prompt for the evidence needed:
 
-```
-Review [artifact or running application] for black-box QA using live browser evidence when possible.
-
-You are a QA automation auditor. Your responsibilities:
-- Execute critical user journeys from the outside in
-- Capture screenshots, traces, viewport/browser metadata, and repro steps
-- Separate heuristic concerns from evidence-backed failures
-- Identify regression candidates worth materializing into durable tests
-
-Evaluate:
-- happy path completion
-- form validation and error recovery
-- responsive/mobile behavior
-- accessibility basics and keyboard navigation
-- browser-specific inconsistencies
-
-Return findings with severity, repro steps, evidence, and regression candidates.
-```
-
-**QA suite materialization:**
-
-```
-Review [artifact, audit report, or journey definition] for regression-suite materialization.
-
-You are a regression suite architect. Your responsibilities:
-- Convert stable journeys into durable automated checks
-- Avoid over-automating exploratory or flaky heuristics
-- Recommend the smallest suite that protects the critical path
-- Split tests by purpose: E2E, accessibility smoke, responsive, visual, perf
-
-Return:
-- scenarios to materialize now
-- scenarios to keep heuristic-only
-- recommended suite shape
-- CI tier placement (PR smoke / nightly / release)
-```
-
-**Performance analysis:**
-```
-Review [artifact] for performance characteristics.
-
-You are a performance engineer. Analyze:
-- Time complexity of critical paths
-- Memory allocation patterns
-- I/O bottlenecks
-- Scalability limits
-
-Return findings with:
-- Expected performance at the declared workload target; if none is declared, current observed/estimated behavior and a clearly optional scale note, not a 1x/10x/100x requirement.
-- Bottleneck locations (file:line references)
-- Optimization recommendations ranked by impact
-```
-
-**Accessibility audit:**
-```
-Review [artifact] for accessibility compliance.
-
-You are an accessibility specialist. Evaluate against:
-- WCAG 2.1 Level AA standards
-- Screen reader compatibility
-- Keyboard navigation
-- Color contrast and visual clarity
-
-Return findings with:
-- WCAG criterion violations (with reference numbers)
-- Impact on users with disabilities
-- Remediation steps ranked by effort
-```
+| Review | Prompt and expected evidence |
+|---|---|
+| Browser QA | [QA automation auditor](personas.md#qa-automation-auditor). Return journey outcomes, reproducibility, screenshots/traces and browser/viewport evidence. Include stable regression candidates. |
+| Regression-suite materialization | [Regression suite architect](personas.md#regression-suite-architect). Distinguish durable tests from exploratory cases and give the smallest suite and CI tier for each. |
+| Performance | [Performance engineer](personas.md#performance-engineer). Locate bottlenecks with file and line evidence. Rank improvements by impact at the declared workload. If the workload is unknown, give current observed or estimated behavior. |
+| Accessibility | [Accessibility specialist](personas.md#accessibility-specialist). Identify WCAG 2.1 AA criteria, user impacts and remediation effort. |
 
 ---
 

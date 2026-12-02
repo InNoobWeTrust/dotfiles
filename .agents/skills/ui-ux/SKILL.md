@@ -1,6 +1,6 @@
 ---
 name: ui-ux
-description: "Use this skill when building or polishing user interfaces, including generative UI: model responses rendered as live components, agent interfaces, adaptive dashboards, OpenUI Lang and @openuidev packages. Covers journeys, layout, states, visual design, DESIGN.md tokens and frontend implementation with design-code drift prevention. Enforces design-before-code using UX-SPEC.md and the 10-State UI Matrix. Generative UI is a branch of this workflow, not a replacement for UX design; ordinary static UI does not need its runtime-generation references."
+description: "Design, implement or polish user interfaces and their journeys, states and visual design. Covers UX-SPEC.md, DESIGN.md, frontend behavior and generative interfaces such as OpenUI."
 ---
 
 # UI-UX Design Skill
@@ -225,14 +225,6 @@ For Deep track: use a capable browser-QA executor for the agreed journeys, brows
 
 ---
 
-## References
+## Optional handoffs
 
-- `references/discovery-questions.md` — Stakeholder question bank (6 categories, 25 questions)
-- `references/state-matrix.md` — 10-State UI Matrix with applicability guide and motion tokens
-- `references/ux-spec-template.md` — UX-SPEC.md template with section completion rules
-- `references/scaling-and-composition.md` — Quick/Standard/Deep tracks and skill composition
-- `references/design-md-spec.md` — Full DESIGN.md format specification (Google Labs)
-- `references/generative-ui.md` — Runtime-generated UI contracts, streaming, actions and verification
-- `references/openui.md` — OpenUI integration, source discovery and package boundaries
-- `references/carbon.md` — IBM Carbon default: White theme, packages, compatibility gating, phase routing
-- Optional handoffs: an implementation capability receives the approved `UX-SPEC.md`, project scope, acceptance criteria and write limits; an independent design evaluator receives the original intent, specification and changed artifact and returns evidence-linked findings; a browser-QA executor receives the sanctioned target, journeys, browser/viewports and required evidence. A visual-asset capability may receive an approved empty-state storyboard, destination, formats and accessibility needs. A design-system bootstrap capability may supply existing `DESIGN.md` tokens or a requested initial token set. These are optional when the current agent can perform the work within authority; if a required owner, source, permission or evidence capability is absent, stop or mark only the affected output blocked/unverified. No handoff changes the written-design gates or approval authority.
+An implementation capability receives the approved `UX-SPEC.md`, project scope, acceptance criteria and write limits; an independent design evaluator receives the original intent, specification and changed artifact and returns evidence-linked findings; a browser-QA executor receives the sanctioned target, journeys, browser/viewports and required evidence. A visual-asset capability may receive an approved empty-state storyboard, destination, formats and accessibility needs. A design-system bootstrap capability may supply existing `DESIGN.md` tokens or a requested initial token set. These are optional when the current agent can perform the work within authority; if a required owner, source, permission or evidence capability is absent, stop or mark only the affected output blocked/unverified. No handoff changes the written-design gates or approval authority.

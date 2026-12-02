@@ -1,6 +1,6 @@
 ---
 name: team-operating-model
-description: "Use proactively for non-trivial delivery, ambiguous planning, architecture trade-offs, cross-cutting implementation, difficult diagnosis, high-stakes decisions, independent review, second opinions, swarm/party mode, cross-validation, and team-based 'work until done' or implement-verify-correct loops. Activation REQUIRES a real team: a primary plus at least one separately executed worker with task-relevant evidence. Never run this skill solo or simulate workers; if permitted delegation cannot form or maintain the team, stop and report the blocker. Trivial single-pass tasks stay outside this skill. Unifies team delivery/release evaluation, multi-perspective deliberation, and persistent roles/plans/checkpoints. Autonomous delivery has no default aggregate turn/time cap; jobs, resources, authority, and spending remain bounded. Supports collaborative/HITL and AFK only with verified isolation and resumable state. Does not grant implementation, launch, or billing authority."
+description: "Coordinate a real team for non-trivial delivery, design, diagnosis, independent review or deliberation. Requires a primary and a contributing worker. Exclude trivial single-pass work."
 metadata:
   lifecycle: "merged prototype"
   merged: "2026-10-11"
@@ -24,34 +24,9 @@ Domain skills govern work. Permitted delegation interfaces govern launches; the 
 
 ## 1. Form a real team on activation — no exception
 
-Inspecting this text for suitability does not activate the workflow. Exclude trivial
-single-pass work before activation; use its domain workflow directly. Activate for
-non-trivial work in scope before substantive work. Once activated, do not switch
-paths or unload the skill to continue the same task solo.
-A real team is the primary plus at least one separate worker instance with a bounded
-assignment and observed task-relevant contribution. Personas in one context, a
-tool call, a reserved slot, or an uncompleted launch alone are not a team.
+Exclude trivial single-pass work before activation. Before substantive work, verify launch permission, establish the session records below and dispatch a bounded assignment to a separate worker. Independent work can then proceed in parallel. Each substantive delivery iteration requires current, task-relevant worker evidence before its outcomes can count as verified. If no permitted route supplies it, stop the affected work. Simulated roles and solo continuation cannot satisfy this gate.
 
-Check actual capability **and permission**, establish records, and dispatch through
-an available permitted delegation interface under the bounded handoff contract in §2
-before substantive work. Preparatory guidance, role/plan setup,
-and bounded capability checks are allowed; implementation is not preflight.
-If delegation is unavailable/denied or cannot produce required worker evidence,
-stop with a blocker. Never continue solo, simulate workers, or broaden authority.
-
-| Team path | Choose when | Required next step |
-|---|---|---|
-| Bounded team | One coherent delivery, investigation, or decision | Primary plus real worker(s); apply coordination guards even for one-off teams |
-| Continuing team | Roles continue, hand off, or are replaced | Restore [Persistent coordination](references/persistent-coordination.md) before role task-source reads |
-
-The minimum is not a review quorum; add complementary roles as risk requires.
-Workers can contribute sequentially. Each substantive delivery iteration needs
-current bounded contribution, not token/stale evidence. Required worker failure
-blocks affected work until permitted replacement/recovery supplies missing evidence.
-Deliberation is optional **within the real team**; it never grants implementation authority.
-For delivery, [route decisions by consequence](references/intent-assurance.md#route-decisions-before-work)
-before dependent work. Use the existing independent checks; do not convene a panel
-for each routine choice.
+Choose complementary jobs for the actual uncertainty. A bounded team may contribute sequentially. For continuing roles, read [Persistent coordination](references/persistent-coordination.md) before role task-source reads. For delivery, [route decisions by consequence](references/intent-assurance.md#route-decisions-before-work) before dependent work.
 
 ## 2. Establish roles and a proportionate contract
 
@@ -71,31 +46,15 @@ An absent dispatch capability blocks the affected launch; do not emulate a worke
 in the primary context. Parallelize only
 independent work with disjoint write ownership; sequence dependencies.
 
-Work across multiple sessions or contributors requires immutable `task_id` +
-`role_id` bindings, single active ownership, role-first restoration, approved scope, and
-append-only checkpoints. A new review/test/consolidation job needs a fresh role
-and session, not re-scoping a bound coder. Apply the persistent reference in full.
-An assigned worker joins the existing primary/worker team; it must not recursively
-spawn another team unless its bounded handoff separately authorizes delegation.
+For multi-session or multi-contributor work, apply [binding and restoration](references/persistent-coordination.md#roles-and-session-binding) in full. Use immutable task and role IDs, single active ownership, approved scope and append-only checkpoints. Assign distinct jobs fresh sessions. Workers may delegate further only with separate authorization in their bounded handoff.
 
 Assign a **dedicated user-requirement conformance subagent**, separate from the primary and artifact authors. Follow this conformance contract: independently reconcile original user instructions with a cumulative baseline and check every active point, including audience, assumed knowledge, writing style, format, and constraints. One stable checker job covers all points; an existing goal-alignment reviewer qualifies only with this contract. Preserve its role/binding across repeated checks under the persistent rules.
 
 ## 3. Deliberate and synthesize when needed
 
-Load [Deliberation](references/deliberation.md) for panel setup, engineering/finance
-lenses, persona discovery, dialogue rounds, and the synthesis shape. Use separate
-permitted workers for the chosen perspectives; no single-context fallback.
-One worker instance supplies one perspective; independence requirements still apply.
+For deliberation, use [Deliberation](references/deliberation.md) and a separate permitted worker per perspective. Have workers challenge assumptions and answer disagreements. Summarize evidence, dissent and unknowns. When viable branches conflict, use [Branch-graft synthesis](references/branch-graft-synthesis.md).
 
-Challenge assumptions and have perspectives respond to each other's concerns.
-Keep concise evidence summaries, not raw transcripts or internal reasoning.
-Preserve meaningful disagreement; load [Branch-graft synthesis](references/branch-graft-synthesis.md)
-when multiple viable branches conflict. A vote is not proof.
-
-The primary owns the final synthesis and records choices settled through the
-eligible proposal/validation/authority path; it does not resolve consequential direction. Distinguish
-facts, inferences, and unknowns; return unresolved user-owned decisions with plain
-context and consequences. Required independent challenge gates still apply.
+The primary synthesizes the results and records choices settled by the eligible proposal, independent validation and applicable authority. Take unresolved human-owned decisions to the user with their consequences.
 
 After eligible proposal/validation, use an available decision-support capability
 (a configured evaluation service or an explicitly delegated decision role) for
@@ -140,17 +99,9 @@ When new information or revised artifacts arrive, preserve earlier compatible re
 
 Before handoff, reconcile every session request ID with its owning board and linked task evidence, including closed requests. Update derived Kanban views from recorded events; keep partial completion in Review and never infer user acceptance.
 
-When periodic monitoring is requested, assign one owner and record the target, interval, endpoint, last observation, outstanding timer identifier, and next check due in the existing task checkpoint. Apply this periodic-check contract: arm the wait or supported background timer **before** returning to other work, consume each result, and rearm while monitoring remains in scope. Bounded sleeps/simple shell checks use native background execution with completion notifications; substantive check reasoning may use a permitted worker, but waiting stays in a command. Do not assume another teammate is checking, or claim monitoring continues after losing its wake-up mechanism.
+For periodic monitoring, assign one owner and [arm and rearm the next check](references/persistent-coordination.md#periodic-monitoring). For persistent work, [append a checkpoint](references/persistent-coordination.md#role-checkpoints-append-only) after each completed or interrupted slice. Failed capture blocks substantive continuation.
 
-Persistent contributors append a checkpoint after every completed/interrupted
-slice under the persistent reference; do not rewrite earlier captures. Missing or
-failed capture blocks substantive continuation pending authorized recovery.
-
-Only **recorded user acceptance** enables accepted-task consolidation: a fresh
-dedicated consolidator's pass is report-only. It cannot write long-term knowledge,
-flip markers, archive/evict, run Git, or cause external effects. Apply proposals
-only after subsequent explicit human approval through the selected memory capability's approval gate; do not replace
-the consolidator with the primary silently.
+[Consolidation](references/persistent-coordination.md#accepted-task-consolidation) requires recorded user acceptance and a fresh, report-only consolidator. Applying any proposal requires subsequent explicit human approval.
 
 ## Stop conditions
 
@@ -165,45 +116,7 @@ the consolidator with the primary silently.
 - Cross-task reuse or coder-to-tester re-scoping → fresh role/session required.
 - Consolidation would apply/archive/evict without later human approval → stop.
 
-## Examples
-
-| Request | Route |
-|---|---|
-| “Rename this internal config key,” with consumers and acceptance settled | No team activation for a trivial edit; existing approvals still apply |
-| “Work until this is ready; don't ask about implementation details” | Team delivery with current worker evidence; honor human-reserved approvals |
-| “Compare rollout designs with security and recovery trade-offs” | Bounded deliberation with relevant independent lenses, if permitted |
-| “Fix a failure spanning auth, storage, and retries” | Form complementary diagnostic/check roles; keep integration with primary |
-| “Resume the implementation team with a replacement tester” | Persistent route; restore tester role/task/plan before task sources |
-| “Challenge this allocation memo” | Deliberation using finance lenses after the investment domain skill |
-
-## Deliverable check
-
-- [ ] Consequential direction has an eligible proposal, current original-source validation receipt and applicable authority; the primary only recorded and executed the settled choice.
-- [ ] Real team formed and current worker contribution recorded; launch permission verified.
-- [ ] Assignments, ownership, limits, dependencies, and evidence are explicit.
-- [ ] Dedicated conformance subagent checked original-source baseline completeness and every active user requirement against the current revision, including earlier audience/style constraints after adaptation; no FAIL/UNVERIFIED rows hidden by technical success.
-- [ ] Software plans and implementer handoffs retain human-approved materialization choices/exception rationale; current call-site and behavior evidence confirms actual reuse.
-- [ ] Material cross-component design has a revision-linked independent challenge receipt; integration checks actual dependency direction and consumer wiring, not runtime success alone.
-- [ ] Synthesis preserves dissent and separates evidence from assumptions.
-- [ ] Applicable persistent guards, plan revision, and checkpoints are intact.
-- [ ] Authorized delivery has current required proof/reviews, usable guides, observed cleanup, and an honest readiness or blocker handoff.
-- [ ] Acceptance and consolidation approval boundaries remain human-owned.
-
-## Anti-patterns
-
-| Temptation | Correct path |
-|---|---|
-| Wait for explicit team tags on difficult work | Activate proactively, then form the required real team |
-| Activate the workflow but choose solo or simulated execution | No exception; form the team or report the blocker |
-| Treat skill selection as permission to spawn | Preserve runtime restrictions; stop rather than bypass them |
-| Count one context's personas or a token launch as workers | Require separate instances and actual criterion-linked contribution |
-| Reuse a coder's bound session as tester/consolidator | Assign a fresh role and session |
-| Manufacture consensus or acceptance from green checks | Preserve dissent; wait for recorded user acceptance |
-| Adapt to new facts and forget earlier audience or writing style | Keep cumulative source-linked requirements; obtain the dedicated checker's point-by-point current receipt |
-
-## Evidence boundary
-
-Distinguish source/worker checks from runtime behavior.
+At handoff, distinguish evidence from source inspection, worker reports and runtime checks. Return verified outcomes, required independent reviews, usable guides, cleanup evidence and any blockers. User acceptance and subsequent consolidation approval are separate decisions.
 
 ## References
 

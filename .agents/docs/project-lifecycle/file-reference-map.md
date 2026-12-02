@@ -14,9 +14,9 @@
 | `.agents/rules/document-formats.md` | Typst/PDF default, Markdown exceptions | Engineering lead |
 | `.agents/skills/code-craft/references/testing.md` | Acceptance behavior (including spec-only examples), evidence, testing strategies, context isolation | Engineering lead |
 | `.agents/skills/code-craft/references/implementation-essentials.md` | Implementation contracts, errors, types and verification | Implementer |
-| `.agents/skills/code-maintainability/SKILL.md` and local `references/` | Report-only assessment; later approved refinement | Separate assessor or approved refiner |
+| [Reviewer maintainability route](../../skills/reviewer/references/maintainability.md) | Classify structural findings, optional improvements, defects and legacy debt | Independent assessor |
 | `.agents/skills/working-principles/references/planning.md` | Lightweight discovery, primary planning and tactical planning | Engineering lead |
-| `.agents/skills/brainstorming/SKILL.md` | Product intent, outcomes and product briefs, including settled direction | Engineering lead |
+| `.agents/skills/research-discovery/references/ideation.md` | Product intent, outcomes and product briefs, including settled direction | Engineering lead |
 | `.agents/skills/architecture-design/SKILL.md` | Technical constraints, trade-offs and optional technical specification | Engineering lead |
 | `.agents/skills/team-operating-model/references/phased-delivery.md` | Proportionate phased delivery, usable directly for solo work | Engineering lead |
 | `.agents/skills/team-operating-model/references/slicing.md` | Vertical slicing, usable directly for solo work | Engineering lead |

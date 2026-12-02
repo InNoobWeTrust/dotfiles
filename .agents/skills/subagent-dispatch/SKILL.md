@@ -1,6 +1,6 @@
 ---
 name: subagent-dispatch
-description: "Use this skill before launching any delegated agent (built-in subagent, external harness through a delegation tool, or self via CLI), background worker, or parallel task, or when asked to check periodically, monitor a long-running job, or remind the agent to check later. It routes delegation and periodic checks with bounded actions, output contracts, and explicit stop behavior. Do not use it to delegate sequential discovery whose intermediate work must remain in the main thread."
+description: "Use before every worker launch, fallback or parallel handoff, and for scheduled progress checks or reminders. Use a native wait for a simple timed check."
 ---
 
 # Subagent Dispatch
@@ -11,13 +11,11 @@ Use this router before **every** delegated launch: named workers, model-route fa
 
 Choose workers by task fit and available capability evidence, with selection effort proportionate to the assignment.
 
-For provider retries, repeated tool failures, stalled workers, or model-route recovery, load [Worker Health Supervision](references/worker-health.md). Establish health bounds before launch; a foreground call that blocks the primary needs an independent runtime deadline or guard, not a promise to check later.
+Bound each job before launching it. For blocking or long jobs, retries, stalls and route recovery, use [Worker Health Supervision](references/worker-health.md). A blocking call needs an independently enforced deadline or guard.
 
-For periodic progress checks or delayed reminders, load [Periodic Progress Checks](references/periodic-checks.md). Prefer native background commands with completion notifications for bounded sleeps and simple shell checks; do not delegate merely to wait, execute supplied commands, or relay output. Assign an owner and arm a real wait or supported background wake-up before continuing other work; intent to remember is not monitoring. Neither synchronous nor native background checks require a subagent.
+For timed checks and reminders, use [Periodic Progress Checks](references/periodic-checks.md). Use native waits for simple checks, assign one owner and arm the wake-up before other work.
 
-The primary owns intent, integration, execution, and acceptance—not every operation; consequential direction follows the active direction-eligibility policy. Proactively compare direct work, targeted queries, and bounded handoffs by context cost, latency, evidence quality, and coordination cost. Delegate when an independently checkable result is sufficient and the handoff helps; stay direct when intermediate interpretations are inseparable from current decisions or handoff overhead dominates. Later work needing a result does not require the primary to collect all its intermediate details.
-
-Good candidates include bounded exploration, complementary research questions, approved implementation units, execution/verification, and independent review. Keep live user dialogue and cross-task judgment in the primary thread; workers may reason and synthesize within their assigned boundary. Choose parallelism by actual dependencies and ownership, not a quota. Named fallbacks express preferences, not mandatory retry chains; a failed attempt permits another suitable agent or direct work where allowed. For deeper guidance, fallback selection, or execution receipts, read [Context Stewardship](references/context-stewardship.md).
+Keep user dialogue, integration, execution and acceptance with the primary. Delegate independently checkable work when its evidence justifies the cost. Keep inseparable decisions direct, sequence dependencies and give parallel workers disjoint ownership. For allocation, fallbacks and execution receipts, see [Context Stewardship](references/context-stewardship.md).
 
 For substantive role selection or reuse after a quality incident, use targeted [Assignment outcomes](references/assignment-outcomes.md) recall from authorized existing memory. Capture a compact evidence-linked outcome when accepting, correcting, rejecting or interrupting an assignment; completion labels alone are not acceptance. Keep solution quality separate from provider health and primary-owned design choices.
 
@@ -26,7 +24,7 @@ For a requested cold-reader / “Goldfish” review, apply [fresh-context review
 ## Four prompt pillars
 
 1. **Precise scope**: carry the original intent or source, reserved decisions, and agreed return point into every assignment and resumed handoff. For changed behavior, point to the owning README branch and identify which outcomes are agreed and which remain open. Workers may illustrate alternatives, not implement or test an unresolved outcome. Label proposed methods as proposals. The worker’s endpoint may be narrower, never broader; returning a result is not permission for the primary to advance past the builder’s endpoint.
-2. **Structured output**: a task-appropriate result with observed evidence, obstacles, uncertainty, and completion state; the five-section report below is the default, not mandatory headings for a compact execution receipt.
+2. **Structured output**: a task-appropriate result with observed evidence, obstacles, uncertainty, and completion state; the linked five-section report is the default, not mandatory headings for a compact execution receipt.
 3. **Obstacle reporting**: workarounds, environment quirks, and failed dependencies, or `NONE`.
 4. **Allowed actions**: explicit READ, WRITE, RUN, forbidden-action, and network boundaries, including the allowed targets and effects inherited from the parent assignment. This is a soft prompt contract; use environment permissions for hard isolation.
 
@@ -34,23 +32,13 @@ Read `references/pillars-and-templates.md` when wording a pillar or selecting a 
 
 ## Delegation interfaces are equivalent
 
-**Canonical definition (applies to every file in this skill and its references):** a **subagent** (also "worker" or "child") is any delegated agent session run under a bounded contract, reached by **any** interface. The interface is a transport detail, never a different kind of agent. Terms such as "native child", "external worker" or "external harness instance" name the transport only and carry no different rules, priority or eligibility.
-
-These routes are equivalent for every rule here (scope, contract, health, challenge, conformance, receipts):
-
-- the harness's built-in subagent/task facility;
-- an external harness reached through a delegation tool exposed by the environment (for example an MCP server);
-- an external harness's CLI, or the same harness invoked as a CLI process (self-delegation), run through the bounded-command/background facility.
-
-A harness without built-in subagents is therefore **not** a Worker-only runtime and not a blocker: if any of these routes is available, permitted and passes a readiness check (status call, `--version`/help, or a trivial bounded read-only turn), it can host delegation. Pick the route by task fit, capability, cost and observed availability, not by whether it is built in. Route differences are only operational: pass the full contract in the prompt (no inherited context, skills or approvals), set the wall-time limit explicitly (an interface default may be shorter than the task needs; size it generously as a ceiling, about 3–10× the expected duration), capture returned output as the receipt, and keep a CLI self-delegate non-recursive (child gets no further delegation) unless recursion controls are verified. Block only when **no** route is available, never merely because the built-in one is absent.
+A worker is a separate agent session with a bounded assignment. Built-in workers, delegation tools and harness CLIs (including self-invocation) follow the same authority, evidence and review requirements. Supply the full contract, capture the receipt and set an explicit wall-time limit. Keep CLI children non-recursive unless authorized with verified controls.
 
 ### Route choice and fair load distribution
 
-- **Do not default to the built-in facility.** Built-in, tool-based and CLI routes are peers; the built-in one is not the preferred or "real" subagent. Discover all available routes (the tool catalog, any readiness/status tool, installed harness CLIs) before a task's first launch, not only after a failure.
-- **Spread work across providers.** Distribute independent units, parallel fan-out, reviews and challenges over the available routes and provider families, favoring those with spare quota. Concentrating everything on the primary's own provider/route while other configured harnesses sit idle is a routing defect, unless a stated capability, privacy or permission constraint requires it.
-- **Recover from quota or outage using [Worker Health Supervision](references/worker-health.md#stop-reconcile-then-recover).** Apply its canonical recovery rule: cool down the affected model/quota pool or harness as evidence warrants, and select a suitable available alternative without changing authority or automatically replaying side effects.
-- **Unfamiliar is not unavailable.** Never having used a tool-based or CLI route, or its tools not being named "subagent", is not evidence it is unusable. Check the tool catalog and run any readiness check it offers.
-- Direct primary work is right only when handoff overhead dominates or no route is ready, not because the built-in route is exhausted.
+Discover available native, tool-based and CLI routes before the first launch. Check readiness using the available status interface. Follow the environment's routing policy and choose by capability, task fit, cost and availability. Distribute independent jobs and challenges across available provider families with spare quota, subject to capability, privacy and permission constraints. One unavailable route leaves other permitted routes eligible. If none can supply required evidence, block the affected work.
+
+For a failed route or exhausted quota, [stop, reconcile, then recover](references/worker-health.md#stop-reconcile-then-recover) before a replacement. A named fallback is a preference. Direct work remains an option when the task permits and delegation adds more cost than value.
 
 ## Dispatch routing and gates
 
@@ -76,32 +64,7 @@ For phased work, use an available team-delivery contract or supply an inline pha
 
 ## Progress at handoff boundaries
 
-Before redispatch and on each return, carry and update the existing task record's
-per-outcome approach, attempt counts, recurring blocker, verified progress and next
-discriminating check. Include primary self-revisions and prior workers' attempts;
-one substantive correction plus evaluation is one attempt, not each tool call.
-Unevaluated substantive design revisions also count, without counting their later
-evaluation twice. Track consecutive no-progress attempts and cumulative rounds.
-Progress needs outcome-linked evidence: working required behavior, a resolved
-blocker without reopening another, or a check eliminating a relevant hypothesis.
-Patches, prose changes, agreement and new sessions alone are not progress.
-
-Pause affected patches/redispatches at three consecutive no-progress attempts,
-five correction/review rounds on the same unresolved outcome, or a correction
-reopening a resolved blocker/returning to a rejected state. Reconcile original
-requirements and failures; consider architectural assumptions, evaluator defects,
-conflicting requirements, missing evidence and environment failures. Resume only
-with recorded evidence, a falsifiable explanation and discriminating check, an
-authorized correction or revised approach, and a bounded next attempt with an
-expected result. No supported path → `STOP_OSCILLATION` with evidence and the
-decision needed. Workers return the trigger and history to the parent rather than
-silently redesigning or recruiting replacements.
-
-Preserve history through replacement, compaction, renamed findings and recovery;
-unknown history is not zero. A failed recovery does not grant a fresh retry cycle.
-These are reassessment heuristics, not architecture verdicts or total task caps;
-honor earlier evidence-based stops. This contract needs only existing task context
-and evidence, not a runtime monitor or another installed skill.
+On each return or redispatch, record the outcome, approach, attempt history, verified progress and next discriminating check. Pause at three consecutive attempts without progress, five rounds on the same unresolved outcome, or a reopened blocker or rejected state. Before another revision or retry, apply the [counting and recovery procedure](references/worker-health.md#progress-at-handoff-boundaries). Preserve the history across replacement and resumption. With no supported recovery, return `STOP_OSCILLATION`.
 
 ## Cumulative requirement conformance
 
@@ -125,29 +88,6 @@ Missing required conformance capability, original requirement evidence, or a cur
 
 ## Default report shape
 
-For short execution-only work, a receipt may replace these headings if it preserves the same decision-relevant scope, evidence, obstacles, caveats, and completion state. Never reduce a failed run to an unexplained pass/fail label.
+Use the [report template](references/pillars-and-templates.md#pillar-2--structured-output-contract) or a compact execution receipt covering scope, findings, obstacles, uncertainty and completion state. Include material failure details. Use `TASK_COMPLETE` for the assigned unit. For `INCOMPLETE`, identify completed and remaining work, current location, evidence, blockers and next safe action. For `INCOMPLETE: CONTRACT_DEFECT`, identify the flawed signature and proposed fix. Redispatch only when the next decision lacks required evidence or the output contract was materially violated.
 
-```markdown
-## 1. Objective Recap
-## 2. Findings
-## 3. Obstacles Encountered (or NONE)
-## 4. Confidence & Caveats
-## 5. Done Signal
-TASK_COMPLETE | INCOMPLETE + continuation/resumption state
-```
-
-`TASK_COMPLETE` means the assigned work is complete. `INCOMPLETE` must state completed work, current location, remaining steps, evidence, blockers, and the next safe action (for contract defects: use `INCOMPLETE: CONTRACT_DEFECT` with the flawed signature and proposed fix). Re-delegate only when missing evidence blocks the next decision or the output contract was materially violated.
-
-## References
-
-| Reference | Read when |
-|---|---|
-| `references/worker-health.md` | Before long/blocking delegation, or when provider retries, repeated tool calls, or fallback routes threaten productivity. |
-| `references/periodic-checks.md` | Periodic checks, delayed reminders, or monitoring multiplexer/queue jobs while other work continues. |
-| `references/worker-contract.md` | Before every named, fallback, or dynamic launch: establish task authority and guidance discovery; style direction is optional. |
-| `references/worker-contract.md#dedicated-user-requirement-conformance` | Assigning the dedicated checker, preserving cumulative audience/style constraints, or rechecking after adaptation. |
-| `references/planning-payload-and-preflight.md` | Preparing or validating an L0/L1/L2 planning dispatch. |
-| `references/implementation-payload-and-preflight.md` | Preparing or validating an implementation dispatch, including rewrites. |
-| `references/prompt-template-and-anti-patterns.md` | Assembling a full prompt, preflighting it, receiving results, or checking delegation anti-patterns. |
-| `references/pillars-and-templates.md` | Writing pillar language or choosing domain-specific findings sections. |
-| `references/context-stewardship.md` | Allocating context/work, parallel ownership, or compact evidence-preserving execution receipts. |
+For full prompt assembly, preflight and receiving results, use [Prompt template and anti-patterns](references/prompt-template-and-anti-patterns.md).

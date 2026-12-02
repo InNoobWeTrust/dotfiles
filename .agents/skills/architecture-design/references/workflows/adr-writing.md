@@ -47,32 +47,13 @@ graph TD
 
 ## Phase 3 — Drafting & Formatting
 
-Choose template format:
-- **Minimal**: Nygard format (`../adr-templates.md` Template A) for quick internal decisions
-- **Detailed**: MADR format (`../adr-templates.md` Template B) for major architectural shifts
-
-**Mandatory sections:**
-1. Title + Status (Proposed / Accepted)
-2. Context and Problem Statement
-3. Decision Outcome + Rationale
-4. Positive and Negative Consequences (explicit tradeoffs)
+Use [the Nygard template](../adr-templates.md#template-a--nygard-minimal) for a quick internal decision or [the MADR template](../adr-templates.md#template-b--madr-detailed) for a major architectural shift. Record title, status, context, rationale, and both positive and negative consequences.
 
 ---
 
 ## Phase 4 — Review & Commit
 
-```mermaid
-stateDiagram-v2
-    Draft --> PullRequest: Submit PR
-    PullRequest --> Discussion: Peer Feedback
-    Discussion --> Accepted: Merge to main
-    Discussion --> Rejected: Close PR with rationale
-```
-
-**Do:**
-- Submit ADR as a Pull Request in `docs/architecture/decisions/` or `docs/adr/`
-- Use kebab-case sequential numbering: `NNNN-short-title.md` (e.g. `0003-adopt-kafka-event-bus.md`)
-- Update the ADR `INDEX.md` list
+Follow the [ADR lifecycle and file conventions](../adr-templates.md#adr-lifecycle). Submit the draft for peer review as a pull request within the approved Git scope. Record acceptance on merge or rejection with rationale, and update the decision index.
 
 ---
 
@@ -90,7 +71,7 @@ stateDiagram-v2
 |---|---|
 | Writing ADRs post-facto to justify past hacks | Write ADRs *during* the decision process, before implementation |
 | Omitting negative consequences | Every architectural choice has trade-offs — document them honestly |
-| Treating obsolete ADR paths as compatibility contracts | Retain substantive history when needed, but honor approved deletion and update live references without pointer-only remnants; explicit audit/retention requirements still apply |
+| Deleting or superseding an ADR | Apply the [history, retention and index conventions](../adr-templates.md#file-conventions). |
 
 ## Approvers
 

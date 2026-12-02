@@ -2,7 +2,7 @@
 
 ### Document Map
 
-A newcomer should understand the documentation landscape by end of week 1. Structure should follow a clear purpose:
+A newcomer should be able to find the current spec by the end of week one. One project might organize its documentation like this.
 
 ```
 docs/
@@ -24,7 +24,7 @@ docs/
 └── requirements/                   ← Raw notes, feedback, source material
 ```
 
-Key principle: **keep raw notes and source material in `requirements/`.** Keep refined, canonical specs in `docs/`. Nothing in `docs/` should be a "draft" — if it's there, it's the team's agreed-upon truth.
+In this example, `requirements/` holds source material and `docs/delivery/specs/` holds agreed behavior. A project can also keep its authoritative spec in an owning README, tracked project memory, or designated external repository memory. Follow that convention and keep proposed changes distinguishable from the current agreement.
 
 ### Understanding the Architecture
 

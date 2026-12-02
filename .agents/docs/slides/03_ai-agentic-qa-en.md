@@ -488,9 +488,9 @@ Illustrative mapping only:
 | Concept | Example slice |
 |---|---|
 | Evaluative review | `reviewer` + black-box lens |
-| QA orchestration | `web-qa-audit` |
-| Browser mechanics | browser automation skill |
-| Stakeholder projection | reporting path in `web-qa-audit` |
+| QA orchestration | QA orchestration route in `browser-qa` |
+| Browser mechanics | Interaction route in `browser-qa` |
+| Stakeholder projection | reporting path in `browser-qa` |
 
 **Useful experiments, not battle-tested industry standard.**
 

@@ -103,17 +103,17 @@ AI agent = một lập trình viên junior:
 
 ```
 <dự-án>/.agents/
-├── rules/              ← Bắt buộc, luôn hoạt động
+├── rules/              ← Chọn quy tắc theo công việc
+│   ├── INDEX
+│   ├── authority.md
 │   ├── code-quality.md
-│   ├── tdd.md
-│   ├── grooming.md
-│   ├── ubiquitous-language.md
-│   ├── slicing.md
-│   ├── skill-compliance.md
-│   └── self-grounded-verification.md
+│   ├── evidence.md
+│   ├── execution-safety.md
+│   ├── skill-use.md
+│   └── ...
 ├── skills/             ← Tải theo task, khi cần
-│   ├── INDEX.md        ← Bảng định tuyến
-│   ├── WIRING.md       ← Lộ trình kết hợp
+│   ├── INDEX           ← Bảng định tuyến
+│   ├── WIRING          ← Lộ trình kết hợp
 │   ├── code-craft/
 │   ├── reviewer/
 │   └── ...
@@ -273,9 +273,9 @@ QUAN SÁT → Chẩn đoán → Mã hóa → Kiểm tra → Tinh chỉnh → T�
 Skills là **sổ tay huấn luyện** của AI — workflow hoàn chỉnh cho từng loại task.
 
 **Cách định tuyến skill:**
-1. AI kiểm tra `INDEX.md` để tìm skill phù hợp
-2. Tải `SKILL.md` của skill đó và làm theo từng bước
-3. Với task phức tạp, tham khảo `WIRING.md` để biết lộ trình kết hợp
+1. AI kiểm tra `skills/INDEX` để tìm skill phù hợp
+2. Mở `SKILL.md` và làm theo nhánh phù hợp với công việc
+3. Với task phức tạp, tham khảo `skills/WIRING` để biết lộ trình kết hợp
 
 ---
 
@@ -284,14 +284,14 @@ Skills là **sổ tay huấn luyện** của AI — workflow hoàn chỉnh cho t
 | Loại Task | Dùng Skill Này |
 |---|---|
 | Viết hoặc refactor code | `code-craft` |
-| Debug lỗi | `systematic-investigation` |
-| Xác định mục tiêu/kết quả sản phẩm | `brainstorming` |
+| Debug lỗi | `investigation` (nhánh chẩn đoán) |
+| Xác định mục tiêu/kết quả sản phẩm | `research-discovery` (nhánh hình thành ý tưởng) |
 | Quyết định ràng buộc/đánh đổi kỹ thuật | `architecture-design` |
 | Đặc tả hành vi nghiệm thu (kể cả không triển khai) | `code-craft` |
 | Review code hoặc specs | `reviewer` |
-| Khám phá codebase lạ | `codebase-exploration` |
+| Khám phá codebase lạ | `investigation` (nhánh khám phá mã) |
 | Thiết kế UI | `ui-ux` |
-| Brainstorm ý tưởng | `brainstorming` |
+| Brainstorm ý tưởng | `research-discovery` (nhánh hình thành ý tưởng) |
 
 **Bỏ qua skill khi**: sửa lỗi chính tả, format, đổi config, rename không đổi logic.
 
@@ -306,9 +306,9 @@ skills/<tên-skill>/
 └── assets/            ← File dữ liệu, CSV, ảnh (tùy chọn)
 ```
 
-**SKILL.md có 6 phần:**
+**Các thành phần thường gặp của một skill:**
 1. YAML frontmatter (harness matching)
-2. Workflow phases (có thứ tự, bắt buộc)
+2. Các bước của nhánh đã chọn
 3. Stop conditions (hard-stop gates)
 4. Deliverable checklist (tiêu chí hoàn thành)
 5. Anti-pattern table (đường tắt AI sẽ cố đi)
@@ -316,19 +316,18 @@ skills/<tên-skill>/
 
 ---
 
-# Skill Composition: WIRING.md
+# Kết hợp skill qua WIRING
 
 Task phức tạp kết hợp nhiều skill theo chuỗi:
 
 **Debug Một Lỗi**
-1. `codebase-exploration` → khám phá ranh giới code lạ
-2. `systematic-investigation` → phân tích nguyên nhân gốc
-3. `code-craft` → triển khai sửa lỗi có kỷ luật
-4. `reviewer` → xác minh sửa lỗi đã giải quyết nguyên nhân gốc
+1. `investigation` → chẩn đoán lỗi, lần theo luồng mã nếu chưa quen
+2. `code-craft` → triển khai bản sửa
+3. `reviewer` → xác minh bản sửa đã xử lý nguyên nhân gốc
 
 **Triển Khai Một Feature**
 1. Tài liệu planning của `working-principles` → làm rõ điểm chưa biết có ảnh hưởng
-2. `codebase-exploration` → vẽ bản đồ khu vực mục tiêu
+2. `investigation` (nhánh khám phá mã) → vẽ bản đồ khu vực mục tiêu
 3. `code-craft` → triển khai có kỷ luật
 4. `reviewer` → review sau triển khai
 

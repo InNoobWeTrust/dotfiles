@@ -7,10 +7,12 @@ weaken or bypass them without explicit user authorization.
 ## Behavior and acceptance
 
 Use the owning README as the working agreement for new or changed behavior.
-Link to the requirement and show the relevant actor, event and observable
-outcome. Use a statechart for lifecycle transitions, a decision table for
-combinations of conditions, or a sequence for ordering across owners. A simple
-invariant can be a sentence. At each level show only the decisions it owns;
+When a separate spec owns the requirement, reference it by an audience-safe ID or link.
+For private requirements, keep the full behavior and test map with the spec.
+If even its existence is private, omit the public entry. Use a statechart for
+lifecycle transitions, a decision table for combinations of conditions, or a
+sequence for ordering across owners. A simple invariant can be a sentence.
+At each level show only the decisions it owns;
 link to the next level for detail rather than duplicating the map.
 
 Mark unresolved outcomes as questions, not expected results. After agreement,
@@ -39,7 +41,7 @@ never establish coverage or readiness to commit.
 ## README test map
 
 Before writing or assigning a new or substantively changed retained scenario,
-place it in the README hierarchy: **original requirement → observable behavior
+place it in the owning map described above: **original requirement → observable behavior
 or critical invariant → scenario and why it matters → test location**. Link
 the requirement by stable ID or source link. A proposed map entry is not a
 requirement: get the user's decision before adopting a new expected behavior,

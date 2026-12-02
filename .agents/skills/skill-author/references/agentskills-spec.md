@@ -15,7 +15,7 @@ Agent Skills use progressive disclosure to manage context efficiently:
 
 2. **Tier 2: Instructions (< 5,000 tokens recommended)**
    - Full `SKILL.md` body loaded only when the skill is explicitly activated.
-   - Contains core workflow, phases, stop conditions, and checklist.
+   - Contains the core instructions. Choose the body format that best supports the task.
    - Recommended to be kept under 500 lines.
 
 3. **Tier 3: Deep Resources (On-Demand)**
@@ -26,7 +26,7 @@ Agent Skills use progressive disclosure to manage context efficiently:
 
 Allowed frontmatter fields:
 - `name` (required): 1-64 chars, lowercase alphanumeric and single hyphens (`a-z`, `0-9`, `-`). Must match parent directory name.
-- `description` (required): 1-1024 chars. Imperative phrasing ("Use this skill when..."). Describes user intent and trigger conditions.
+- `description` (required): 1-1024 chars. Describe what the skill does and when it applies.
 - `license` (optional)
 - `compatibility` (optional): max 500 chars.
 - `metadata` (optional): key-value map.

@@ -1,6 +1,6 @@
 ---
 name: architecture-design
-description: "Use this skill for software architecture and technical specifications (including spec-only TRDs), system design, architecture documentation, pattern selection (Modular Monolith default), modular component design (C4 L1-L3), DDD bounded contexts, ADR writing, architecture audits, API/data/security architecture, MCP/tool-server architecture, parallel/distributed compute selection (workers, Hadoop, HPC), storage/sync/ledger integrity, and fitness functions. It defines technical boundaries and trade-offs; implementation and schema work remain separately scoped."
+description: "Design or audit software architecture, system boundaries, ADRs and technical specifications (TRDs). Covers API, data, security, MCP servers, distributed compute and storage choices."
 metadata:
   phase-guidance-status: 'Prototype; source-level calibration, not runtime-validated.'
   phase-guidance-aci: 'Phase/exposure inputs and missing-context behavior are explicit; copied-bundle and live behavior remain to be checked.'
@@ -226,10 +226,6 @@ Use one focused interaction, sequence, data-flow, or boundary diagram only when 
 
 ## References
 
-- `references/INDEX.md` — Master index of architecture references
-- `references/pattern-catalog.md` — Architecture pattern catalog, decision trees, and anti-pattern traps CLI
-- `references/patterns/modular-architecture.md` — Modular Monoliths, Bounded Contexts, Ports & Adapters
-- `references/visualization/c4-mermaid-templates.md` — C4 L1-L3 templates
-- `references/adr-templates.md` — ADR templates
-- `references/mcp-server-architecture.md` — MCP/JSON-RPC tool servers as ordinary servers: bootstrap, router, endpoints, middleware, contracts and streaming
+[Reference index](references/INDEX.md)
+
 - Handoffs: schema design receives workload, consumers and migration constraints; implementation receives settled boundaries and observable behavior/acceptance contracts; independent review receives source evidence, decision criteria and unresolved risks. Missing owners/capabilities leave relevant work unverified, not waived.

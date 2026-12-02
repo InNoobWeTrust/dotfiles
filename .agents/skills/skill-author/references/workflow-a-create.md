@@ -7,103 +7,55 @@ repeat new-skill justification or registration unless scope/routing changes.
 
 ### Phase A1 — Validate Need for a New Skill
 
-1. **Does an existing skill already cover this?** Check `skills/INDEX` — could this be handled by extending an existing skill with a new `references/` file?
+Check the destination skill catalog for a workflow that already covers the task.
+Extend it when appropriate. Create a skill for a recurring task where specific
+knowledge, a reliable procedure or a consequential failure justifies reuse.
+Handle one-off tasks directly.
 
-2. **Does this task type repeat frequently?** A skill is warranted when:
-   - The task type repeats 3+ times per sprint
-   - The task has multiple phases that must be executed in order
-   - Doing the task well requires methodology not obvious from the codebase alone
-   - The cost of doing the task poorly is high
-
-3. **Is this NOT a one-off?** Do NOT create a skill for one-off tasks, tasks describable in a single sentence, or tasks already covered by an existing skill.
-
-**STOP CONDITION**: If any answer is "no," propose extending an existing skill or using a general-purpose approach.
+When two entries attract the same requests, compare the deliverables and the authority each needs. If one entry can distinguish the cases, route by requested result in `SKILL.md`, link each case to its own method, and keep shared checks in one place. Test a request for each branch and a nearby request that belongs elsewhere. When retiring a name, check installation manifests, direct links and actual discovery.
 
 ### Phase A2 — Define Skill Scope
 
-Write the contract before the body:
-
-1. **Name**: Lowercase, kebab-case, unique.
-2. **Purpose**: One sentence — what does this skill do?
-3. **Trigger phrases**: 5-8 phrases users might say (in quotes).
-4. **Exclusion criteria**: When should this skill NOT be loaded?
-5. **Inputs**: What does the skill need to start?
-6. **Outputs**: What does the skill produce?
-7. **Estimated phases**: 3-10 is typical.
-8. **Reader and capability contract**: Who acts, what context/resources can they access, and what happens if a capability is missing? Apply `portability-and-reader-contract.md`; declare product-specific requirements rather than assuming a local setup. Cross-domain handoffs name capabilities, inputs, evidence and stops, never a sibling skill dependency.
-
-**Deliverable**:
-```
-SKILL SCOPE
-===========
-Name              : [kebab-case]
-Purpose           : [one sentence]
-Triggers          : ["trigger 1", "trigger 2", ...]
-Exclusions        : [when NOT to load]
-Inputs            : [what's needed]
-Outputs           : [what's produced]
-Estimated phases  : [N]
-```
+Choose a unique lowercase kebab-case name. Identify the reader, the task that
+should trigger the skill, its inputs and its observable outcome. Identify nearby
+requests that should take another route when the distinction matters. Declare
+required capabilities, authority, evidence and what to do if a prerequisite is
+missing. Use the [reader contract](portability-and-reader-contract.md) for
+product-specific requirements and cross-domain handoffs.
 
 ### Phase A3 — Design the Workflow
 
-Design each phase before writing prose:
+Specify the steps whose order affects the outcome, where work must stop, and
+how the reader can verify completion. Include an example or corrective action
+when it helps prevent a concrete mistake. If another agent uses the interface,
+apply the [ACI checklist](aci-checklist.md). Record the ACI evidence in the
+design outline or handoff if work pauses.
 
-1. **Phase list**: Name + one-sentence purpose per phase. Sequential order.
-2. **Stop conditions**: 2-5 gates where execution must halt.
-3. **Deliverable checklist**: 5-10 completion criteria.
-4. **Anti-patterns**: 5-10 shortcuts the AI will try, with why wrong + correct path.
-5. **ACI pass**: if the skill/command/tool exposes an interface another agent must use, run `references/aci-checklist.md`, note any guardrails or examples that belong in the interface contract, and leave the `ACI Pass` evidence block in the workflow/design outline or in the short-term handoff/checkpoint entry if work pauses.
-
-For choice comparisons, apply [searchable choice catalogs](portability-and-reader-contract.md#searchable-choice-catalogs): put capability-based alternatives in an existing suitable CSV catalog, and keep only the retrieval instructions and essential constraints in the workflow.
-
-**Format**:
-```
-WORKFLOW OUTLINE
-================
-Phase 1 — [Name]: [Purpose. Steps. Artifacts.]
-...
-STOP CONDITIONS:
-- [condition] → [action]
-DELIVERABLES:
-- [ ] [criterion]
-ANTI-PATTERNS:
-| Shortcut | Why Wrong | Correct Path |
-|---|---|---|
-```
+For comparisons, reuse a suitable [searchable choice catalog](portability-and-reader-contract.md#searchable-choice-catalogs).
+Keep retrieval instructions and essential constraints in the workflow.
 
 ### Phase A4 — Write SKILL.md
 
-Write the file following the documented template:
+Start with YAML `name` and `description`. Lead the description with the
+deciding trigger and include a nearby exclusion if it improves routing. Put the
+inputs, reader assumptions, authority, procedure, output and missing-capability
+behavior where the reader needs them. Choose headings, examples or checklists
+to suit the task.
 
-Carry the A2 inputs, reader assumptions, authority and capability/absence contract
-into the body or an explicit reachable resource; do not leave it only in a design outline.
+Put artifact-maintenance records—not only their dates—in the frontmatter
+`metadata` map: lifecycle/status, creation/revision, source-inspection snapshots,
+retrospective ACI/test results and their limits, review triggers, owners and
+follow-up tasks. Preserve existing fields and distinct event associations. Use
+string values: quoted scalars or indented YAML literal blocks (`|-`) for longer
+notes. Classify statements individually: operational instructions, safety
+limits, substantive citations, historical records and teaching examples remain
+in the body; do not bury required reader contracts in metadata. Remove empty
+maintenance headings and align authoring templates with this convention.
 
-1. **YAML frontmatter**: `name`, `description` (2-5 sentences with trigger phrases AND exclusion criteria). Use `\"` to escape internal quotes. Do NOT duplicate description content in the skill body.
-
-   Put artifact-maintenance records—not only their dates—in the frontmatter
-   `metadata` map: lifecycle/status, creation/revision, source-inspection snapshots,
-   retrospective ACI/test results and their limits, review triggers, owners and
-   follow-up tasks. Preserve existing fields and distinct event associations. Use
-   string values: quoted scalars or indented YAML literal blocks (`|-`) for longer
-   notes. Classify statements individually: operational instructions, safety
-   limits, substantive citations, historical records and teaching examples remain
-   in the body; do not bury required reader contracts in metadata. Remove empty
-   maintenance headings and align authoring templates with this convention.
-
-2. **Intro paragraph**: 1-2 sentences expanding the frontmatter with post-loading context.
-
-3. **Workflow phases**: One section per phase. Purpose, exact steps, artifacts. Mark mandatory explicitly.
-
-4. **Stop conditions section**: Every condition that halts execution.
-
-5. **Deliverable checklist**: Markdown checkboxes.
-
-6. **Anti-pattern table**: 5-10 rows (Temptation, Why Wrong, Correct Path).
-
-7. **ACI details when applicable**: examples, explicit path roots/file shapes, failure modes, and misuse-resistant wording. Resolve absolute tool paths at runtime; do not publish host-specific paths as reusable prerequisites.
-
-8. **References section**: Bundled resources and upstream sources that exist and resolve from an explicit root. Required methods may not escape into sibling skills or pack docs. A planned reference is unfinished work, not a usable resource. Deployment records do not become reusable methodology merely by moving them to `references/`.
+For agent-facing interfaces, give usable path roots, input/output shapes and
+failure behavior. Resolve host-specific paths at runtime. Link bundled resources
+from an explicit root and use upstream citations where needed. Keep deployment
+records separate from portable operational guidance.
 
 **Length guideline**: Aim for a router under ~150 lines; 500 lines is the upper guideline, not a target. Move relevant deep methods and variants to `references/`, not unrelated deployment details. Before delivery, check the native-capability, configured-integration and unavailable-capability scenarios and read the workflow without its author chat. Report walkthroughs separately from executed behavior.
 

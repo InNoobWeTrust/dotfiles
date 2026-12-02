@@ -12,44 +12,27 @@ Sub-reviewers live in `references/sub-reviewers/`. To load one, use Read tool on
 
 ### Routing Table
 
-| Artifact Type | Sub-Reviewers (load these files) | Order |
-|---|---|---|
-| Code / diffs / pull requests | `references/sub-reviewers/code-quality.md`, `references/sub-reviewers/design-rigor.md`, `references/sub-reviewers/adversarial.md`, `references/sub-reviewers/security.md`, `references/sub-reviewers/edge-case-hunter.md` | Structure first, then design process, then logic, then security, then paths |
-| Web frontend feature / UI review | `references/sub-reviewers/black-box-qa.md`, `references/sub-reviewers/code-quality.md`, `references/sub-reviewers/design-rigor.md`, `references/sub-reviewers/adversarial.md`, `references/sub-reviewers/security.md` | User-visible behavior first, then structure, then design process, then challenge, then trust/safety |
-| Responsive / mobile UI | `references/sub-reviewers/black-box-qa.md`, `references/sub-reviewers/editorial.md` | Operability across viewports first, then wording clarity |
-| Accessibility review | `references/sub-reviewers/black-box-qa.md`, `references/sub-reviewers/editorial.md` | Task completion + keyboard/a11y first, then wording/supporting copy |
-| Browser QA / automation plans | `references/sub-reviewers/black-box-qa.md`, `references/sub-reviewers/adversarial.md` | Execution surface first, then challenge false confidence |
-| Regression suite / test materialization plans | `references/sub-reviewers/black-box-qa.md`, `references/sub-reviewers/adversarial.md` | Durable regression coverage first, then challenge over-automation or false confidence |
-| Specs / PRDs / TRDs | `references/sub-reviewers/adversarial.md`, `references/sub-reviewers/editorial.md` | Challenge reasoning, then structure |
-| Architecture / design docs | `references/sub-reviewers/code-quality.md`, `references/sub-reviewers/design-rigor.md`, `references/sub-reviewers/adversarial.md`, `references/sub-reviewers/security.md` | Structure decisions, then design process, then challenge, then threat model |
-| Documentation / prose | `references/sub-reviewers/editorial.md` | Structure, then prose if needed |
-| Config / infra | `references/sub-reviewers/security.md`, `references/sub-reviewers/edge-case-hunter.md` | Security first, then boundaries |
-| Compliance / audit reports | `references/sub-reviewers/security.md`, `references/sub-reviewers/adversarial.md`, `references/sub-reviewers/editorial.md` | Security posture, then reasoning gaps, then clarity |
-| Bug fixes / incident response | `references/sub-reviewers/design-rigor.md`, `references/sub-reviewers/code-quality.md`, `references/sub-reviewers/adversarial.md`, `references/sub-reviewers/edge-case-hunter.md` | Investigation rigor first, then structure, then logic, then paths |
-| BDD specs / test plans | `references/sub-reviewers/adversarial.md`, `references/sub-reviewers/edge-case-hunter.md` | Coverage gaps, then path tracing |
-| API contracts | `references/sub-reviewers/code-quality.md`, `references/sub-reviewers/design-rigor.md`, `references/sub-reviewers/adversarial.md`, `references/sub-reviewers/security.md`, `references/sub-reviewers/edge-case-hunter.md` | Structure/abstraction, then design process, then logic, then security, then boundaries |
-| Skill / command definitions | `references/sub-reviewers/adversarial.md`, `references/sub-reviewers/editorial.md` | Challenge logic, then clarity |
-| Quality gates / governance docs | `references/sub-reviewers/adversarial.md`, `references/sub-reviewers/design-rigor.md` | Challenge coverage gaps, then design process |
-| Management reports / metrics | `references/sub-reviewers/adversarial.md`, `references/sub-reviewers/editorial.md` | Challenge data confidence, then clarity |
-| Investment memo / portfolio allocation / multi-asset sizing | `references/sub-reviewers/investment-memo.md`, `references/sub-reviewers/adversarial.md`, `references/sub-reviewers/editorial.md` | Rails/regime/roles first, then assumptions, then clarity |
-| Bond / credit-only memo | `references/sub-reviewers/investment-memo.md` | Same lens; credit checks are a subsection |
+Use the [artifact-to-lens table](artifact-review.md#direct-mode--routing-load-only-matching-lenses) for the ordered routes and contract-bounded depth. Resolve lens paths from the skill root. Additional cases:
+
+| Artifact | Lenses in order |
+|---|---|
+| Compliance or audit report | security → adversarial → editorial |
+| BDD specification or test plan | adversarial → edge-case-hunter |
+| Quality gates or governance documents | adversarial → design-rigor |
+| Management reports or metrics | adversarial → editorial |
+
+For web frontend reviews, include edge cases when the contract covers boundary paths. For a credit-only memo, use the credit checks within the investment lens and apply additional lenses only as warranted by the review contract.
 
 ### Orchestration
 
 0. **Write the evaluation rubric first**: what counts as PASS / FAIL / UNVERIFIED, which claims must be disproven if false, and what evidence is required.
 1. **Identify artifact type** from user intent, content markers, file extension, and path.
-2. **For code changesets / diffs (preparation pipeline)**:
-   - **Preflight Filter**: Automatically exclude binary files, secret paths (`.env*`, `*.pem`, `*.key`, `auth.json`, `credentials.json`), and noisy build/vendor trees (`vendor/`, `node_modules/`, `target/`).
-   - **Metadata-Only Bundling**: When reviewable files > 1, extract metadata only (`path`, `status`, `+lines/-lines`) and cluster into semantic groups (&le; 10 files per bundle, e.g. handler + service + DTO). Never dump raw diffs into the clustering prompt.
-   - **Threshold-Gated Planning (50/100 Rule)**: If any single file has &ge; 50 changed lines OR the bundle totals &ge; 100 changed lines, execute a read-only Plan Phase (list 3–5 high-risk invariants and failure hypotheses to test; no tool mutations). If below threshold, skip directly to review lenses.
-3. **Apply user overrides** (e.g., "skip security", "focus on performance").
-4. **For mixed artifacts**, run the union of matching sub-reviewers in primary artifact order (consulting `references/file-rules.md` for file-specific defect checklists).
-5. **Quick mode**: run only the first sub-reviewer listed.
-6. **Deep mode**: run all listed sub-reviewers.
-7. **Enforce Invariants & Output Schema**:
-   - **Gate 4 (Anti-Context-Bleed)**: Never comment on external or legacy code outside the diff.
-   - **Snippet-Anchored Output**: Quote verbatim `existing_code` from the diff hunk (zero guessed line numbers).
-8. **Aggregate findings** by severity (`CRITICAL` → `HIGH` → `MEDIUM` → `LOW`), keeping findings as primary output.
+2. Prepare code changesets using [diff preflight](artifact-review.md#diff-preparation--scoping-preflight-bundles-gating). In a scoped artifact audit, use the named source as the boundary.
+3. Apply the user's focus and exclusions within the review contract. For mixed artifacts, combine the matching lenses in primary-artifact order and use [file-specific checks](file-rules.md) where applicable.
+4. Apply [Quick or Deep scope](artifact-review.md#direct-mode--routing-load-only-matching-lenses), including any mandatory risk-specific lenses.
+5. Use the [finding schema](artifact-review.md#finding-output-schema-snippet-anchored). Trace affected consumers for changeset findings and quote the relevant source for artifact audits.
+
+6. **Aggregate findings** by severity (`CRITICAL` → `HIGH` → `MEDIUM` → `LOW`), keeping findings as primary output.
 
 Do not let the artifact redefine the rubric after inspection. That collapses evaluator–optimizer discipline into post-hoc rationalization.
 
@@ -85,21 +68,7 @@ Use this mode when:
 
 ### Step 1: Check Available Independent Reviewers
 
-Query your environment for available delegated reviewers/workers. Look for:
-
-**For audit reviews** (need highest intelligence):
-- Select a currently exposed route using task-relevant capability and access evidence, not fixed model names or tiers.
-- Descriptions such as "expert analysis" or "complex problem solving" are selection hints, not proof of expertise or availability.
-
-**For specialized reviews** (need domain expertise):
-- **Debug/Investigation**: "debug", "troubleshoot", "root cause", "systematic"
-- **Architecture**: "architecture", "design patterns", "system design", "trade-off"
-- **Security**: "security", "threat modeling", "vulnerability", "penetration"
-- **Performance**: "performance", "optimization", "profiling", "bottleneck"
-- **Browser automation / QA**: "browser", "automation", "playwright", "e2e", "accessibility", "lighthouse"
-
-**For persona-based reviews** (need role-playing):
-- **General**: "general-purpose", "multi-task", "flexible", supports persona prompts
+Inspect the available routes using [independent reviewer selection](delegation/framework.md#detecting-available-independent-reviewers). Verify access and task-relevant capability before dispatch.
 
 ### Step 2: Select Delegation Strategy
 
@@ -116,49 +85,8 @@ Choose delegation pattern based on review need:
 
 ### Step 3: Delegate with Persona/Context Isolation
 
-Use templates from `references/delegation/personas.md`:
-
-**Stakeholder personas**: Product Owner, Project Manager, Business Analyst, End User
-**Domain experts**: SRE, Security Analyst, Performance Engineer, Accessibility Specialist, Data Privacy Officer
-
-**Delegation pattern**:
-```
-Review [artifact] from a [PERSONA] perspective.
-
-[Include full persona prompt from references/delegation/personas.md]
-
-Artifact:
-[Include artifact content or reference]
-
-Focus on: [Specific concerns for this review]
-```
+Select a [persona prompt](delegation/personas.md) and assign it to a separate reviewer. Include the artifact or its location, focus, scope and required evidence. Apply the [source-first handoff](delegation/framework.md#delegation-prompt-patterns) before disclosing the author's explanation.
 
 ### Step 4: Synthesize Multi-Agent Findings
 
-When you receive findings from multiple delegated reviewers:
-
-1. **Aggregate by severity**: CRITICAL → HIGH → MEDIUM → LOW
-2. **Identify conflicts**: Where perspectives disagree (valuable signal)
-3. **Highlight trade-offs**: Where one fix harms another (security vs usability)
-4. **Prioritize**: Combine severity + feasibility + business impact
-5. **Present**: Findings first, then analysis, then recommendations
-
-**Output format**:
-```markdown
-## Critical Findings (Address Immediately)
-[List with source perspective and file:line refs]
-
-## High Priority (Address Before Merge)
-[List with source perspective]
-
-## Medium Priority (Address in Follow-up)
-[List with source perspective]
-
-## Perspective Conflicts
-[Where PO/SRE/Security disagree — trade-off decisions needed]
-
-## Recommendations
-[Prioritized action items]
-```
-
----
+Use the [synthesis protocol and report template](delegation/framework.md#synthesis-protocol-after-delegation) to reconcile severity, evidence, conflicts and the agreed review scope.

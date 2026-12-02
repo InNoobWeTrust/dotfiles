@@ -8,8 +8,9 @@ scope: Scoped external-memory resolution plus read-only BM25 index/search; no fi
 
 Scoped external-memory resolver and read-only search. `resolve_root` returns the absolute path of one
 external memory scope so the agent reads, edits and manages Markdown/YAML there directly; this server
-never writes memory files (only its own scope metadata on creation). Project knowledge stays direct at
-`<git-root>/.agents/memories`; this server handles the four external scope kinds only.
+never writes memory files (only its own scope metadata on creation). Tracked project knowledge is read directly at
+`<git-root>/.agents/memories`. A project that keeps its specs in external memory uses the existing
+`repository` scope. Task plans and checkpoints use the `task` scope.
 
 ```text
 agent → resolve_root(scope, identities) → absolute path (+ .scope.md on create)

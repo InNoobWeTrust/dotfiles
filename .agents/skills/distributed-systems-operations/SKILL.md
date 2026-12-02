@@ -1,6 +1,6 @@
 ---
 name: distributed-systems-operations
-description: 'Integrate and operate already-chosen parallel runtimes, workers, HPC/Slurm/MPI, Hadoop/Spark, and distributed storage/sync/consensus systems. Use for "parallelize this workload", distributed map-reduce or early-terminating reductions, "integrate workers", "bound concurrency", "make retries safe", "resume distributed jobs", "sync replicas safely", or "operate a ledger network". Covers data placement, resource accounting, duplicate effects, backpressure, observation and recovery. Not ordinary local filtering, tool selection, AI-subagent dispatch, model-specific training methodology, cryptographic protocol invention, or permission to deploy, spend or mutate live clusters.'
+description: "Integrate, operate or recover an already-chosen parallel runtime, distributed job, storage or sync system. Covers HPC, Spark, bounded concurrency, retries and replicas. Excludes runtime selection and AI-agent dispatch."
 metadata:
   created: "2026-10-15"
   review-after: "1–2 real uses or 2027-01-15"
@@ -70,13 +70,7 @@ Return observed status, output/commit identities, measurements, incomplete units
 
 ## Completion receipt
 
-- [ ] Target, versions, ownership and allowed actions verified or explicitly missing.
-- [ ] Unit/invariant, partition coverage, side effects and commit/retry semantics recorded.
-- [ ] Data placement and running/pending/resource/cost limits explicit.
-- [ ] Correctness and performance evidence separated from source/desk claims.
-- [ ] Duplicate, cancellation and recovery coverage stated, including untested branches.
-- [ ] Outputs reconciled; only owned temporary work cleaned up under retention policy.
-- [ ] Resume/cancel/recovery handoff works without this chat; no unsupported success claim.
+Use the [completion receipt](references/run-contract.md#example-completion-receipt) to reconcile the run against its agreed contract. Leave enough evidence and recovery instructions for another operator to resume without the chat.
 
 ## Anti-patterns
 

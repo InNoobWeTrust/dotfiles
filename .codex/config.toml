@@ -5,6 +5,8 @@
 sandbox_mode = "workspace-write"
 approval_policy = "on-request"
 allow_login_shell = true
+model = "gpt-6.2-astra"
+model_reasoning_effort = "xhigh"
 
 [sandbox_workspace_write]
 network_access = true
@@ -22,6 +24,7 @@ network_access = true
 screen_reader_detection_done = true
 theme = "gruvbox-dark"
 fullscreen_transcript = false
+agents_overview_grouping = "project"
 
 [mcp_servers.ui-studio]
 command = "mcp-ui-studio"

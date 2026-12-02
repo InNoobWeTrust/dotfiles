@@ -103,17 +103,17 @@ AI agent = a junior engineer who is:
 
 ```
 <project>/.agents/
-├── rules/              ← Non-negotiable, always active
+├── rules/              ← Load applicable rules via INDEX
+│   ├── INDEX
+│   ├── authority.md
 │   ├── code-quality.md
-│   ├── tdd.md
-│   ├── grooming.md
-│   ├── ubiquitous-language.md
-│   ├── slicing.md
-│   ├── skill-compliance.md
-│   └── self-grounded-verification.md
+│   ├── evidence.md
+│   ├── execution-safety.md
+│   ├── skill-use.md
+│   └── ...
 ├── skills/             ← Loaded per-task, on demand
-│   ├── INDEX.md        ← Routing table
-│   ├── WIRING.md       ← Composition pathways
+│   ├── INDEX           ← Routing table
+│   ├── WIRING          ← Composition pathways
 │   ├── code-craft/
 │   ├── reviewer/
 │   └── ...
@@ -290,9 +290,9 @@ OBSERVE → Diagnose → Encode → Test → Refine → Generalize
 Skills are the AI's **training manuals** — complete workflows for specific task types.
 
 **Skill routing:**
-1. AI checks `INDEX.md` to find the right skill
-2. Loads that skill's `SKILL.md` and follows every step
-3. For complex tasks, consults `WIRING.md` for composition pathways
+1. AI checks `skills/INDEX` to find the right skill
+2. Opens `SKILL.md` and follows the branch that matches the task
+3. For complex tasks, consults `skills/WIRING` for composition pathways
 
 ---
 
@@ -301,14 +301,14 @@ Skills are the AI's **training manuals** — complete workflows for specific tas
 | Task Type | Load This |
 |---|---|
 | Write or refactor code | `code-craft` |
-| Debug a bug | `systematic-investigation` |
-| Define product intent/outcomes | `brainstorming` |
+| Debug a bug | `investigation` (diagnosis) |
+| Define product intent/outcomes | `research-discovery` (ideation) |
 | Decide technical constraints/trade-offs | `architecture-design` |
 | Specify acceptance behavior (even spec-only) | `code-craft` |
 | Review code or specs | `reviewer` |
-| Navigate unknown code | `codebase-exploration` |
+| Navigate unknown code | `investigation` (code exploration) |
 | Design UI | `ui-ux` |
-| Brainstorm ideas | `brainstorming` |
+| Brainstorm ideas | `research-discovery` (ideation) |
 
 **Skip skills for**: typos, formatting, config changes, renaming (no logic changes).
 
@@ -323,9 +323,9 @@ skills/<skill-name>/
 └── assets/            ← Data files, CSVs, images (optional)
 ```
 
-**SKILL.md has 6 sections:**
+**Common elements of a skill:**
 1. YAML frontmatter (harness matching)
-2. Workflow phases (ordered, mandatory)
+2. Workflow steps for the selected branch
 3. Stop conditions (hard-stop gates)
 4. Deliverable checklist (completion criteria)
 5. Anti-pattern table (shortcuts the AI will try)
@@ -333,19 +333,18 @@ skills/<skill-name>/
 
 ---
 
-# Skill Composition: WIRING.md
+# Skill Composition with WIRING
 
 Complex tasks chain multiple skills in sequence:
 
 **Debugging a Bug**
-1. `codebase-exploration` → navigate unfamiliar boundaries
-2. `systematic-investigation` → root cause analysis
-3. `code-craft` → disciplined fix implementation
-4. `reviewer` → verify fix addressed root cause
+1. `investigation` → diagnose the failure, tracing unfamiliar code when needed
+2. `code-craft` → implement the fix
+3. `reviewer` → verify the fix addressed the root cause
 
 **Implementing a Feature**
 1. `working-principles` planning reference → clarify consequential unknowns
-2. `codebase-exploration` → map target areas
+2. `investigation` (code exploration) → map target areas
 3. `code-craft` → disciplined implementation
 4. `reviewer` → post-implementation review
 

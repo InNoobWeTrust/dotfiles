@@ -1,6 +1,6 @@
 ---
 name: project-foundation
-description: "Use this skill to bootstrap, audit, or evolve an AI-augmented foundation for a repository, module, package, or sub-project — AGENTS.md, GLOSSARY.md, rules, skills core pack, Makefile or package commands, architecture docs, quality gates, linting/formatting/typechecking wiring, and harness-specific MCP configuration management. Activate for new project or sub-project setup, module-level foundation or tooling gaps (linters, formatters, type checks, quality commands), foundation drift detection, syncing .agents from global, syncing MCP configurations, or when INDEX.md points at missing skills. Skip when editing a single existing rule or skill body with no pack-level change."
+description: "Set up or repair a repository or module’s agent foundation. Use for pack-level changes, missing indexed skills, project tooling or harness config sync. Excludes edits confined to one skill or rule."
 ---
 
 # Project Foundation
@@ -128,7 +128,7 @@ tools can check routing hygiene; link reachability does not establish input inte
 
 ### Proactive trigger (when this skill is not yet loaded)
 
-If, during normal work, you detect a **critical** drift signal from `references/drift-checks.md` §E / auto-trigger list (e.g. INDEX points at a missing skill), **load this skill in Mode B** or tell the user the foundation is broken and offer Mode B. Do not silently continue with a half pack.
+If an indexed skill is missing, use Mode B to report the broken path. When a repair is authorized, restore the affected skill and its bundled files from the approved source. Ask for the source if it is unavailable. Use Mode C when the core pack needs materialization. For other [critical drift signals](references/drift-checks.md), use Mode B or report the gap and offer an audit.
 
 ---
 

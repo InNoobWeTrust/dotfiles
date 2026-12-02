@@ -8,7 +8,7 @@ Installation boundary: this map intentionally binds capabilities to concrete ski
 
 - Code-logic work defaults to `code-craft` unless a narrower skill owns the design dimension; it can support another primary as a design lens. Simple formatting/config/rename edits need no skill; otherwise prefer the narrowest owner.
 - Non-trivial work requires `team-operating-model` alongside the domain owner before substantive execution; activation means a real primary plus separate worker with current evidence. Exclude trivial tasks first; unavailable permission/capability/evidence blocks affected work, never solo/simulated fallback.
-- Specifications use only the needed owner: `brainstorming` product, `architecture-design` technical, `code-craft` behavior, `ui-ux` journeys/states; `doc-craft` presents established meaning. Start with [lightweight planning](working-principles/references/planning.md) when useful, not a PRD→TRD→BDD ladder. Research/specification does not authorize implementation.
+- Specifications use only the needed owner: `research-discovery` product, `architecture-design` technical, `code-craft` behavior, `ui-ux` journeys/states; `technical-communication` presents established meaning. Start with [lightweight planning](working-principles/references/planning.md) when useful, not a PRD→TRD→BDD ladder. Research/specification does not authorize implementation.
 - Preserve domain ownership on every handoff. Deep references are on demand; paths resolve from this skills directory. Project indexes retain core + used skills only. Management reporting uses `../docs/ai-augmented-project-setup-and-evolution.md` §9 for topics and an audience-appropriate ad-hoc template, not a dedicated skill.
 
 ## Cross-Cutting Contracts
@@ -21,15 +21,19 @@ The architect decision job is bounded/read-only and receives originals, proposal
 
 ### Decision Consultation (Cross-Cutting)
 
-Use `decision-support` for meaningful autonomous next steps, recommendations before asking or worker continue/return uncertainty: gather evidence, consult an existing authorized capability through its actual harness contract, then return through the applicable authority. Skip trivial deterministic choices. Consultation is not fact gathering, delegation, independent review or hard-stop bypass; absence does not waive gates.
+Use the consultation route in `decision-methods` for meaningful autonomous next steps, recommendations before asking or worker continue/return uncertainty: gather evidence, consult an existing authorized capability through its actual harness contract, then return through the applicable authority. Skip trivial deterministic choices. Consultation is not fact gathering, delegation, independent review or hard-stop bypass; absence does not waive gates.
 
 ### Authorized Delivery and Persistent Work
 
-`team-operating-model` owns delivery, deliberation and aggregate acceptance; matching domain skills own substance. Honor collaborative/HITL requests; authorized autonomous iteration stays within settled direction, resources and per-job bounds, with no default aggregate task cap. Machine/E2E checks and warranted independent review supply current proof; final acceptance stays human-owned. Diagnose repeated/broken verification through `systematic-investigation` before resuming with a changed, supported approach. AFK requires verified isolation, resumable state, bounds, cancellation and cleanup.
+`team-operating-model` owns delivery, deliberation and aggregate acceptance; matching domain skills own substance. Honor collaborative/HITL requests; authorized autonomous iteration stays within settled direction, resources and per-job bounds, with no default aggregate task cap. Machine/E2E checks and warranted independent review supply current proof; final acceptance stays human-owned. Diagnose repeated/broken verification through `investigation` before resuming with a changed, supported approach. AFK requires verified isolation, resumable state, bounds, cancellation and cleanup.
 
 For multiple contributors/sessions, restore [persistent coordination](team-operating-model/references/persistent-coordination.md) before role task sources: immutable task/role + session binding → scoped `memory-techniques` records/approved plan → bounded `subagent-dispatch` → direction-settled joint plan/authorized execution → append checkpoints after every completed/interrupted slice. Deliberation is optional within a real team; never simulated. [Phased delivery](team-operating-model/references/phased-delivery.md) is independently usable without team activation; use its milestone packet/feedback decisions only for phased work. Roadmaps are for multiple milestones, not every task.
 
 For cumulative request continuity, `memory-techniques` resolves the originating session root first → `board.md` Kanban/source history → linked canonical task/team roots → within each task own role, task/roster, approved plan → bounded dispatch/checkpoints. `team-operating-model` retains its local continuity contract. In this installation, [remote-memory](../mcps/remote-memory/README.md#session-first-request-tracking) supplies existing session/task `resolve_root` calls; ordinary file tools manage boards. No new team scope or automatic link traversal. Portable bundles also support the same authorized direct-file store without this MCP.
+
+### Spec-driven changes
+
+`code-craft` owns [change proposals, requirement deltas and sync](code-craft/references/spec-changes.md). Use the project’s existing spec location. For tracked project memory, follow the project entry directly. For a designated external spec, use [remote-memory](../mcps/remote-memory/README.md#tools) with `resolve_root({scope: "repository", repo_id, create: false})` and authorized file tools under `structuredContent.path`. Task-scoped plans and checkpoints stay with `memory-techniques`.
 
 ### Intent and Input Assurance
 
@@ -58,74 +62,72 @@ Delegated reviewer/auditor/scanner findings are claims, not facts: independent d
 
 ### Strategic Human Interaction (Cross-Cutting)
 
-`systematic-investigation`, `brainstorming` or any domain owner → `game-theory` **only when interdependent human responses materially affect the outcome**. Supply observations/rival causes or candidate changes; use its short path before optional deep patterns. It owns choice/information/incentive reconstruction, response traces and rule comparisons; return evidence-labelled hypotheses, options, distributional effects, disconfirmers and unknowns **to the same owner**, which retains workflow, values, evidence gates and authority. No automatic panel, recursion, outreach or implementation. Decision consultation is not strategic analysis. `working-principles` selects this method via its catalog; its incentives-and-constraints reference remains the physical/contingent/value-context bridge, not a competing operational method.
+`investigation`, `research-discovery` or any domain owner → the strategic interaction route in `decision-methods` **only when interdependent human responses materially affect the outcome**. Supply observations/rival causes or candidate changes; use its short path before optional deep patterns. It owns choice/information/incentive reconstruction, response traces and rule comparisons; return evidence-labelled hypotheses, options, distributional effects, disconfirmers and unknowns **to the same owner**, which retains workflow, values, evidence gates and authority. No automatic panel, recursion, outreach or implementation. Decision consultation is not strategic analysis. `working-principles` selects this method via its catalog; its incentives-and-constraints reference remains the physical/contingent/value-context bridge, not a competing operational method.
 
 ## Composition Patterns
 
 ### Investigation → Fix → Review
 
-Unfamiliar area → `codebase-exploration`; observed failure → `systematic-investigation`; supported root cause → `code-craft` structure plan + test-flight fix → lock + separate `code-maintainability` assessment + mandatory cleanup of structural findings in footprint → warranted correctness/safety `reviewer`. Investigation may instead hand root-cause findings to `brainstorming` for options or `skill-author` for recurring governance failures.
+Use the code exploration route in `investigation` to locate unfamiliar behavior. For an observed failure, switch to its diagnosis route. Once the evidence supports a cause, use `code-craft` for a structure plan and test-flight fix. After behavior lock, obtain an independent `reviewer` maintainability assessment, complete mandatory in-footprint cleanup and seek warranted correctness or safety review. Investigation may instead hand root-cause findings to `research-discovery` for options or `skill-author` for recurring governance failures.
 
 ### Feature Implementation
 
-Shallow research until active decision/slice/non-deferrable boundaries are clear → settle consequential behavior/trust/state/consumer contracts and the [structure plan](code-craft/references/structure-standard.md) (direction-eligible route or user) → `code-craft` verifies one active test-flight slice with structure gates → user locks behavior → separate `code-maintainability` assessment → mandatory cleanup of structural findings in footprint → warranted contract review → evidence/feedback. Use milestone packets and canonical feedback decisions only for phased delivery; reviewer feedback can return to feature planning.
+Shallow research until active decision/slice/non-deferrable boundaries are clear → settle consequential behavior/trust/state/consumer contracts and the [structure plan](code-craft/references/structure-standard.md) (direction-eligible route or user) → `code-craft` verifies one active test-flight slice with structure gates → user locks behavior → independent `reviewer` maintainability assessment → mandatory cleanup of structural findings in footprint → warranted contract review → evidence/feedback. Use milestone packets and canonical feedback decisions only for phased delivery; reviewer feedback can return to feature planning.
 
 ### Test Flight → Lock → Assess → Mandatory Cleanup
 
-`code-craft` delivers an early narrow working slice inside the planned structure so the user can probe misunderstanding. Once the user locks behavior, protect it with lock checks and have the primary dispatch `code-maintainability` with outcome, revision/files (the footprint), gate output, checks, shortcuts, the governing structure standard and an authorized record destination. Missing delegation/recording is pending, never simulated. **Structural findings inside the footprint** (placement, boundary/layer, limit breaches, duplicated rules, banned names, pass-through layers, dead code/old paths) are **mandatory behavior-preserving cleanup** in the same task—authorized by the lock and executed in ≤400-LOC steps with gates and lock checks green after each. **Optional** suggestions stay recorded until explicit user approval; **out-of-footprint legacy debt** follows ratcheted remediation batches ([cleanup pass](code-craft/references/cleanup-pass.md)). Safety/correctness/integrity/isolation/required compatibility are defects, not cleanup. Specs/mechanical edits do not trigger assessment.
+`code-craft` delivers an early narrow working slice inside the planned structure so the user can probe misunderstanding. Once the user locks behavior, protect it with lock checks and have the primary dispatch a separate assessor on the [reviewer maintainability route](reviewer/references/maintainability.md) with outcome, revision/files (the footprint), gate output, checks, shortcuts, the governing structure standard, READ/RUN bounds and an authorized record destination. Missing delegation/recording is pending, never simulated. **Structural findings inside the footprint** (placement, boundary/layer, limit breaches, duplicated rules, banned names, pass-through layers, dead code/old paths) are **mandatory behavior-preserving cleanup** in the same task—authorized by the lock and executed in ≤400-LOC steps with gates and lock checks green after each. **Optional** suggestions stay recorded until explicit user approval; **out-of-footprint legacy debt** follows ratcheted remediation batches ([cleanup pass](code-craft/references/cleanup-pass.md)). Safety/correctness/integrity/isolation/required compatibility are defects, not cleanup. Specs/mechanical edits do not trigger assessment.
 
 ### Structural Integrity Across Agents
 
-[Architecture structural integrity](architecture-design/references/structural-integrity.md) and the [code structure standard](code-craft/references/structure-standard.md) govern placement, forward-only layers, public surfaces and default limits (project overrides win); [source tracing](codebase-exploration/references/structural-tracing.md) supplies current source/LSP evidence; [memory source maps](memory-techniques/references/source-maps.md) optionally capture it. Direction-eligible routes settle the structure plan; atomic-execution routes materialize exact planned homes and stop on out-of-plan writes; team owns aggregate acceptance, reviewer warranted correctness/safety, and maintainability classifies structural cleanup vs optional refinement. No mandatory extra map/store.
+[Architecture structural integrity](architecture-design/references/structural-integrity.md) and the [code structure standard](code-craft/references/structure-standard.md) govern placement, forward-only layers, public surfaces and default limits (project overrides win); [source tracing](investigation/references/structural-tracing.md) supplies current source/LSP evidence; [memory source maps](memory-techniques/references/source-maps.md) optionally capture it. Direction-eligible routes settle the structure plan; atomic-execution routes materialize exact planned homes and stop on out-of-plan writes; team owns aggregate acceptance, reviewer warranted correctness/safety, and maintainability classifies structural cleanup vs optional refinement. No mandatory extra map/store.
 
 ### UI/UX Implementation
 
-`ui-ux` discovery→journeys→layout→states→style→code→verify under UX-SPEC → `code-craft` Phase 6 implementation/verification and later separate assessment → reviewer security for input/auth/action boundaries → optional Deep-track Phase 7 `web-qa-audit`. Generative UI stays within this owner: load [generative UI](ui-ux/references/generative-ui.md) and [OpenUI](ui-ux/references/openui.md) only when model-composed interfaces need catalog/prompt/streaming/provenance/action contracts. Ordinary UI does not take that branch.
+`ui-ux` discovery→journeys→layout→states→style→code→verify under UX-SPEC → `code-craft` Phase 6 implementation/verification and later separate assessment → reviewer security for input/auth/action boundaries → optional Deep-track Phase 7 QA orchestration in `browser-qa`. Generative UI stays within this owner: load [generative UI](ui-ux/references/generative-ui.md) and [OpenUI](ui-ux/references/openui.md) only when model-composed interfaces need catalog/prompt/streaming/provenance/action contracts. Ordinary UI does not take that branch.
 
 ### Developer Experience
 
-`developer-experience` owns developer-task friction, scoped coverage and discoverability across configuration, invocation, project/module views, optional diagnostics, replay/recovery and conventions. `codebase-exploration` owns source tracing; `architecture-design` owns structural interpretation and changed responsibility/dependency contracts; DX selects and labels useful views, not a second C4 method. `systematic-investigation` owns root causes; `code-craft` implements settled changes; `code-maintainability` classifies structural cleanup vs optional refinements. `project-foundation` owns foundation/pack bootstrap, not every task entry point. Replay specialization goes to `ml-training`, `distributed-systems-operations` or `database-access` as warranted; `doc-craft` presents substantial human-facing material. No required DX-SPEC, task runner, graph platform or telemetry deployment; missing evidence limits the affected claim, never implies install/export/refactor authority.
+`developer-experience` owns developer-task friction, scoped coverage and discoverability across configuration, invocation, project/module views, optional diagnostics, replay/recovery and conventions. The code exploration route in `investigation` owns source tracing; `architecture-design` owns structural interpretation and changed responsibility/dependency contracts; DX selects and labels useful views, not a second C4 method. Use the investigation diagnosis route for root causes; `code-craft` implements settled changes; the `reviewer` maintainability route classifies structural cleanup vs optional refinements. `project-foundation` owns foundation/pack bootstrap, not every task entry point. Replay specialization goes to `ml-training`, `distributed-systems-operations` or `database-engineering` as warranted; `technical-communication` presents substantial human-facing material. No required DX-SPEC, task runner, graph platform or telemetry deployment; missing evidence limits the affected claim, never implies install/export/refactor authority.
 
-### Data Story → Visual → Illustration
+### Communicating data and producing visuals
 
-`data-storytelling` derives evidence, answer-first narrative and chart needs → `illustration-craft` only beyond standard charts/Mermaid → optional high-stakes editorial/design-rigor review. For architecture, `architecture-design` maps systems/trade-offs first; add storytelling for nontechnical/decision audiences and bespoke illustration only beyond Mermaid/C4. Finished illustrations can hand to editorial review.
+Use `technical-communication` to establish a defensible takeaway, choose a chart, write for the audience or author a Mermaid diagram. The domain owner confirms what the figure means. For example, `architecture-design` establishes system boundaries before they are diagrammed. Mermaid parsing checks syntax. A required image export needs an authorized renderer and inspection of the result.
 
-Ordinary diagrams → `mermaid-diagrams` for non-beta type selection, source authoring guidance, syntax checks and target-compatibility guidance. Domain owners retain meaning; chart selection remains with `data-storytelling`, architecture boundaries with `architecture-design`. Parsing proves neither rendering nor semantics. Image export requires a separately available authorized rendering capability; unavailable capabilities yield a declared text/table or source-only fallback.
+Use `visual-production` when the deliverable needs original illustration or timed scenes. For a narrated animation about a dataset, hand the approved takeaway, figures and caveats to the video route. Add editorial or design review where warranted.
 
 ### Context-sensitive Investigation and Ideation
 
-`systematic-investigation` optionally uses its local Cynefin lens to distinguish established practice, expert diagnosis, bounded probes, human-authorized scoped containment and unresolved context. `brainstorming` uses its local lens for experiment selection without reopening settled product intent or weakening scientific controls. Classification grants no action authority; urgency is not chaos and unfamiliarity is not complexity. The Cynefin framework remains usable in prose while its beta Mermaid diagram is excluded from `mermaid-diagrams`.
+`investigation` optionally uses its local Cynefin lens to distinguish established practice, expert diagnosis, bounded probes, human-authorized scoped containment and unresolved context. `research-discovery` uses its local lens for experiment selection without reopening settled product intent or weakening scientific controls. Classification grants no action authority; urgency is not chaos and unfamiliarity is not complexity. The Cynefin framework remains usable in prose while its beta Mermaid diagram is excluded from `technical-communication`.
 
 ### Scientific Research & Ideation
 
-`brainstorming` scientific discovery path owns modality audit + three-angle hypothesis tournament → adversarial critique/literature → falsifiable proposal and Colab/Marimo notebook blueprint, replacing production TDD/slicing. Warranted scientific review checks controls/statistics/falsifiability before laboratory commitment; ideation grants no compute/lab authority.
+`research-discovery` scientific discovery path owns modality audit + three-angle hypothesis tournament → adversarial critique/literature → falsifiable proposal and Colab/Marimo notebook blueprint, replacing production TDD/slicing. Warranted scientific review checks controls/statistics/falsifiability before laboratory commitment; ideation grants no compute/lab authority.
 
 ### ML Experiment Execution and Recovery
 
-Hypotheses from `brainstorming` scientific discovery path when needed → `ml-training` split provenance, update/event schedules, preflight/retention before launch (existing runs: recovery, not automatic rerun) → investigate evaluation/callback/serialization/logging failures before repair → `code-craft` for non-trivial pipeline changes → `data-storytelling` measured split/checkpoint/coverage-aware results. Snapshots are not trajectories.
+Hypotheses from `research-discovery` scientific discovery path when needed → `ml-training` split provenance, update/event schedules, preflight/retention before launch (existing runs: recovery, not automatic rerun) → investigate evaluation/callback/serialization/logging failures before repair → `code-craft` for non-trivial pipeline changes → `technical-communication` measured split/checkpoint/coverage-aware results. Snapshots are not trajectories.
 
 ### Distributed Runtime and State Integration
 
-Already-chosen compute/storage/sync/consensus platform → `distributed-systems-operations` actual target/version, invariants, placement/resources, commit/retry/recovery and verified bounded integration before scale → `code-craft` adapters (`database-access` for transactional sink/deduplication). `ml-training` retains model split/schedule/metric/checkpoint contracts. Investigate stalls/failures; review warranted resource/security/correctness boundaries. Undecided stack → architecture selection; AI-agent delegation → `subagent-dispatch`, not distributed code-task operations. No implicit launch/mutation/transfer/spend/sign authority.
+Already-chosen compute/storage/sync/consensus platform → `distributed-systems-operations` actual target/version, invariants, placement/resources, commit/retry/recovery and verified bounded integration before scale → `code-craft` adapters (`database-engineering` for transactional sink/deduplication). `ml-training` retains model split/schedule/metric/checkpoint contracts. Investigate stalls/failures; review warranted resource/security/correctness boundaries. Undecided stack → architecture selection; AI-agent delegation → `subagent-dispatch`, not distributed code-task operations. No implicit launch/mutation/transfer/spend/sign authority.
 
-Slowness/poor scaling/stalled workers → `systematic-investigation` performance
+Slowness/poor scaling/stalled workers → `investigation` performance
 diagnosis (critical path, required work, accumulated-state costs) before assuming
 more workers help. Distributed map-reduce/early termination → operations output
 contract: per-item stopping is not global completion; complete counts/audits may
 forbid skipping. Changed stage ownership/runtime → architecture design with the
 diagnostic evidence. Plain local filtering does not require distributed operations.
 
-### Documentation Craftsmanship
+### Publishing technical documentation
 
-Domain specification owner → `doc-craft` audience/format/layering/abstraction/visual rhythm → `mermaid-diagrams` for diagram selection, source and syntax checks → warranted editorial review. Typst image deliverables need SVG/PNG from an available authorized rendering capability, not the parser; if unavailable, report the image gap and declare any source/text fallback. Preserve native Markdown consumers; comprehensive human-facing detail uses Typst/PDF. Specs can hand directly to independent semantic/editorial review; internal plans/phase specs/consensus tracking go to `memory-techniques`, not document publishing.
+The domain owner supplies the meaning and constraints. In `technical-communication`, the documentation route selects audience, format and level of detail. Add the Mermaid route when a diagram helps and independent editorial review when warranted. Preserve native Markdown consumers. Comprehensive human-facing guides use Typst/PDF; a required SVG or PNG needs an authorized renderer. Report missing render evidence and any agreed text or source fallback. Internal plans, phase specs and consensus tracking belong with `memory-techniques`.
 
-### Browser Automation
+### Browser interaction and web QA
 
-Explore unfamiliar site structure before authoring domain skills → `cdp-browser-automation` terminal-browser-first live interaction/repro/verification; Chrome/CDP only when explicitly requested or a demonstrated gap requires it. Reviewer security for auth/cookies/sensitive data.
+Use `browser-qa` **Interaction** for live navigation, exploration, mechanical repros or inspection. Use terminal-browser by default. An explicit Chrome task or a demonstrated capability gap opens the Chrome/CDP route. Auth, cookies and sensitive data may warrant security review.
 
-### Web QA Audit
-
-Heuristic `reviewer` black-box QA identifies live-evidence need → `web-qa-audit` scope/scenarios/evidence/materialization (grooming/run-card approval before browser-audit path) → `cdp-browser-automation` mechanics → review findings/plans as warranted. Preserve requested browser/trace coverage, not silent substitution. **Only after machine evidence and for non-dev/business/release-owner readers**, switch within QA to stakeholder-report projection (YAML/MD→Excel/PDF/static HTML); only after projection gates, optionally use high-stakes `data-storytelling`. Do not take these reporting branches for engineering-only checks/audits.
+Use `browser-qa` **QA orchestration** when the result needs a scoped spot check, audit verdict, scenario, durable test plan or evidence report. A `reviewer` black-box assessment can identify the need for live evidence. Groom missing inputs and obtain the approved run scope before browser execution. Preserve requested browser, viewport, accessibility and trace coverage. Stakeholder projection starts from machine evidence and applies the sanitization and count checks. Engineering-only runs end with the engineering summary. Add `technical-communication` for high-stakes stakeholder interpretation when needed.
 
 ### Project Foundation (Bootstrap, Materialize, Audit/Evolve)
 
@@ -135,25 +137,25 @@ Heuristic `reviewer` black-box QA identifies live-evidence need → `web-qa-audi
 
 Existing pipeline/security posture → `devsecops` CI/CD, secrets/dependencies/SAST/IaC/audit scanning and integration → `code-craft` remediation → reviewer security verification. Project bootstrap precedes hardening, not the reverse.
 
-### Strategic Positioning via OSINT
+### Research for strategic positioning
 
-`strategic-osint` translates public target/organization/market signals to priorities and actions, not candidate screening (`talent-screening`) → `brainstorming` options or settled product intent → needed technical/behavior owner → editorial/adversarial narrative challenge. Signals/options ready for capital allocation/diligence → `investment-assessment`.
+Use the public-source strategy route in `research-discovery` to turn public organization or market evidence into positioning and outreach options. Its ideation route can develop the selected option into product intent. Hiring requests go to `talent-screening`; capital allocation goes to `investment-assessment`. An external action needs its own authority.
 
-### Database Design → Database Access Implementation
+### Database engineering
 
-`db-design` schema/migrations/typed mapping → `database-access` repositories/adapters, session lifecycle, write/test contracts → `code-craft` verified implementation → reviewer security (parameterization/injection/entity exposure). If access boundaries/facade/capabilities are undecided, `architecture-design` settles them first → access implementation → reviewer design-rigor boundary check. DB design ER diagrams → `mermaid-diagrams`.
+Select the schema route in `database-engineering` for invariants, indexes, typed mappings and recovery-safe migrations. Select its application-access route for repositories, session lifecycle and writes against a settled contract. When the same task changes both, confirm the schema contract before dependent writes. An existing schema can go straight to application access. Unsettled service or facade boundaries belong with `architecture-design`. Hand authorized implementation to `code-craft` and check security and boundary behavior independently. Use the Mermaid route in `technical-communication` for ER diagrams.
 
 ### Analytical Data Processing & Pipelines (Composable Data Stack)
 
-`architecture-design` data topology, embedded DuckDB vs warehouse and Ibis query boundary → `code-craft` Ibis+DuckDB pipeline (`python-data-stack.md`) → `data-storytelling` out-of-core profiling/signals → reviewer memory safety, pushdown/lazy streaming rather than ballooning Pandas or isolated Polars lock-in. Storytelling can return programmatic extraction to code-craft; architecture MCP/tool-server bootstrap/router/endpoints/middleware/contracts likewise hands settled implementation to code-craft.
+`architecture-design` data topology, embedded DuckDB vs warehouse and Ibis query boundary → `code-craft` Ibis+DuckDB pipeline (`python-data-stack.md`) → `technical-communication` out-of-core profiling/signals → reviewer memory safety, pushdown/lazy streaming rather than ballooning Pandas or isolated Polars lock-in. Storytelling can return programmatic extraction to code-craft; architecture MCP/tool-server bootstrap/router/endpoints/middleware/contracts likewise hands settled implementation to code-craft.
 
 ### Domain Knowledge Curation
 
-`domain-curation` concrete task→credible lineage→conditional practitioner judgment→representative/boundary checks→brief. Add investigation for failures, consultation for choices, review for evidence; scientific next outcomes use `brainstorming` scientific discovery path, reader-ready material `doc-craft`, requested retention `memory-techniques`. Package via `skill-author` only when recurring workflow, critical evidence and real task-attempt limits justify it; otherwise retain the brief. Already-grounded authoring skips acquisition.
+`research-discovery` concrete task→credible lineage→conditional practitioner judgment→representative/boundary checks→brief. Add investigation for failures, consultation for choices, review for evidence; scientific next outcomes use `research-discovery` scientific discovery path, reader-ready material `technical-communication`, requested retention `memory-techniques`. Package via `skill-author` only when recurring workflow, critical evidence and real task-attempt limits justify it; otherwise retain the brief. Already-grounded authoring skips acquisition.
 
 ### Skill Authoring & Maintenance
 
-`skill-author` Workflow A create/modify or B audit/failure review → foundation for missing foundational files, exploration for unknown code, domain-curation for ungrounded practitioner/domain advice → independent adversarial review. Audit gaps can return B→A; new registered skills go A→B maintenance rotation, not deferred initial discovery. Audit conclusions also need challenge.
+`skill-author` Workflow A create/modify or B audit/failure review → foundation for missing foundational files, exploration for unknown code, the domain playbook route in `research-discovery` for ungrounded practitioner/domain advice → independent adversarial review. Audit gaps can return B→A; new registered skills go A→B maintenance rotation, not deferred initial discovery. Audit conclusions also need challenge.
 
 ## Handoff Matrix
 
@@ -165,7 +167,7 @@ The composition patterns above are the canonical domain handoffs; this matrix co
 | Team deliberation ↔ `model-benchmarking` | Model selection ↔ team deliberation | Optimize architecture-specific assignments; return selected models for deliberation |
 | `model-benchmarking` | `architecture-design` | Verified token costs/limits inform technical trade-offs |
 | `talent-screening` | `reviewer` editorial | Candidate evaluation report ready for peer review |
-| `brainstorming` | `investment-assessment` | Options framed; diligence/allocation needed |
+| `research-discovery` | `investment-assessment` | Options framed; diligence/allocation needed |
 | `investment-assessment` | Team finance deliberation / reviewer `investment-memo` | Draft memo, high-stakes allocation or independent suitability/regime challenge; finance personas in `team-operating-model/references/personas/finance/` via `discover-personas.sh` |
 | Reviewer `investment-memo` | `investment-assessment` | Failed gates require revised size/allocation; credit/bonds remain a module, not another default owner |
 | Any skill / team / document work | `memory-techniques` Capture | Requested handoff/context save or team slice checkpoint; internal execution plans/phase specs/consensus belong here |
@@ -183,7 +185,7 @@ Review lenses check the source principles; they do not rerun the originating wor
 
 | Reviewer lens | Source |
 |---|---|
-| `design-rigor` | `code-craft`, `systematic-investigation` — design discipline and investigation rigor |
+| `design-rigor` | `code-craft`, `investigation` — design discipline and investigation rigor |
 | `investment-memo` | `investment-assessment`, finance perspectives — rails/regime/role/class-fit/sizing |
 | `pragmatic-triage` | Ostrich algorithm, YAGNI, probability × impact — filter unjustified complexity before deeper challenge |
 | `findings-skeptic` | Requirement-derived criteria, disconfirmers, agreement-bias research — false positives and severity calibration |

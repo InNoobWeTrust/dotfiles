@@ -1,5 +1,6 @@
 ---
 metadata:
+  assessment-review: "Assessment rubric prototyped 2026-10-28. Review after 1–2 real uses or 2027-01-28. Runtime compliance unverified."
   prototype: "2026-10-28"
   review-after: "1–2 real uses or 2027-01-28"
   maintenance-review: "Prototype; source and synthetic checks do not establish future compliance. Review after 1–2 real uses."
@@ -8,7 +9,7 @@ metadata:
 # Actual reuse and human approval review
 
 Required for the scoped code/design/stack/materialization surface, regardless of
-review depth. Stay evaluative: no installs, substitutions or automatic refactoring.
+review depth. For a working-code assessment, apply this same rubric to the assessed revision and footprint. Stay evaluative: no installs, substitutions or automatic refactoring.
 
 ## Inputs and evidence
 

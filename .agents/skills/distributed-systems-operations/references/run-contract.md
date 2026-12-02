@@ -49,13 +49,14 @@ Failure **before** publication permits replay if input/side effects are safe. Fa
 
 ```text
 Target/version and run identity: verified / missing evidence
+Agreed contract: cite the record for ownership, allowed actions, unit/invariant, partition coverage, effects, commit/retry semantics, data placement and running/pending/resource/cost limits. Flag missing fields.
 Expected logical units: N; committed-valid: K; failed: F; unresolved/active: U
 Reconciliation: IDs are disjoint and cover the manifest; extras/conflicts listed
 Correctness: baseline/tolerance check and artifact validation evidence
 Performance: completed units/time; staging/queue/compute/commit breakdown; peak resources
-Fault checks: performed outcomes vs NOT RUN (with reason)
-Outstanding effects/resources: owned jobs, leases, scratch, unconfirmed commits
+Fault checks: duplicate delivery, cancellation and recovery outcomes, including untested branches and reasons
+Cleanup and outstanding effects: owned jobs, leases, scratch and unconfirmed commits. Clean only owned temporary work under the retention policy.
 Next action: safe resume/cancel/recovery step and required authority
 ```
 
-Do not assign numbers or claim PASS without observed evidence. For an application service, replace unit counts with request/transaction identities, invariant checks and replica/client observations; the unknown-outcome rule still applies.
+Distinguish source inspection from observed correctness and performance. Claim PASS or report measurements only for checks actually performed. For an application service, replace unit counts with request/transaction identities, invariant checks and replica/client observations; the unknown-outcome rule still applies.

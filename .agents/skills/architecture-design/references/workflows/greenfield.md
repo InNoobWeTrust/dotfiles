@@ -4,7 +4,7 @@
 
 New system, new major subsystem, or new domain service with no existing architecture.
 
-**Phase and exposure (state inline; no new artifact):** delivery phase (prototype, MVP/first real users, production, or explicitly unknown), who is exposed (local synthetic/private/public-sensitive), core real-user outcomes, non-goals, and known safety/privacy/data/legal/recovery/public-contract obligations. Phase calibrates the depth below; it never waives an obligation. Unknown phase is not prototype or production; ask only for missing context that changes the current design decision and keep affected items open.
+Record [phase, exposure and obligations](../../SKILL.md#gate-1--scope-check) inline before choosing design depth. Keep unknowns open and carry the declared workload and real-user outcomes through the checks below.
 
 ---
 

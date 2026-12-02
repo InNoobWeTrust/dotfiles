@@ -10,15 +10,15 @@
 | Mental-model concept | Current materialization | Maturity note |
 |---|---|---|
 | Evaluative review | `reviewer` + lenses (incl. `black-box-qa`) | Useful structure; still depends on operator discipline |
-| QA orchestration | `web-qa-audit` | Draft operational workflow; evolving contracts |
-| Browser mechanics | `cdp-browser-automation`, terminal-browser by default | Mechanics capability; Chrome/CDP is a special case, not a full QA system |
-| Evidence / run cards | `web-qa-audit` protocol refs | Contracts exist on paper; battle-testing is local |
+| QA orchestration | `browser-qa` QA orchestration | Draft operational workflow; evolving contracts |
+| Browser mechanics | `browser-qa` interaction, terminal-browser by default | Mechanics capability; Chrome/CDP is a special case, not a full QA system |
+| Evidence / run cards | `browser-qa` QA orchestration protocol refs | Contracts exist on paper; battle-testing is local |
 | Materialization planning | `materializer-contract` path | Planning aid — does not own your CI |
 | Stakeholder projection | `stakeholder-report-pack` path | Gates designed; not universal org process |
 | Evaluator in a loop | `reviewer` + `team-operating-model` delivery path | Pattern present; easy to misuse without HITL |
 | Feedback sensors | rules + quality tooling (Part 2) + agent loop | Stronger where repos already have real gates |
 
-Composition sketch lives in `.agents/skills/WIRING` under "Web QA Audit" — treat as **wiring for this toolkit**, not curriculum.
+Composition sketch lives in `.agents/skills/WIRING` under "Browser interaction and web QA" — treat as **wiring for this toolkit**, not curriculum.
 
 The [intent-assurance guide](intent-assurance/README.md) documents the 23 October
 2026 industry/source findings and the new bounded implementation: source integrity

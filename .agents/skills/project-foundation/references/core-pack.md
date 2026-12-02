@@ -18,10 +18,8 @@ is missing, report that installation gap; do not invent its policies.
 | Skill | Required | Why |
 |---|---|---|
 | `code-craft` | Yes | Default implementation skill |
-| `code-maintainability` | Yes | Separate post-working assessment against the structure standard; structural findings inside the footprint are mandatory cleanup after lock, optional items need approval |
-| `systematic-investigation` | Yes | Debug / root cause |
-| `codebase-exploration` | Yes | Unfamiliar navigation |
-| `reviewer` (+ `references/`) | Yes | Explicit review; needs sub-reviewers |
+| `investigation` | Yes | Trace unfamiliar behavior or diagnose an observed failure |
+| `reviewer` (+ full `references/`) | Yes | Artifact review and independent working-code assessment. Structural findings inside the locked footprint require cleanup; optional improvements require approval. |
 | `working-principles` (+ `references/` and catalog) | Yes | Lightweight planning, shared understanding and task perspectives |
 | `memory-techniques` | Yes | Two-tier memory + dream cycle + progressive-disclosure structuring |
 | `subagent-dispatch` | Yes | Safe delegation prompts |
@@ -33,14 +31,14 @@ is missing, report that installation gap; do not invent its policies.
 
 Also materialize:
 
-- Referenced guidance needed by enabled routes: include the full `team-operating-model` tree when consumers need its delivery/slicing methods; those standalone references do not require team activation. Include `brainstorming`, `architecture-design` and `doc-craft` when product/technical specification or publication routes are enabled. Verify cross-skill targets; do not advertise unavailable owners through INDEX stubs. Optional routes may instead be omitted until their complete guidance is available.
+- Referenced guidance needed by enabled routes: include the full `team-operating-model` tree when consumers need its delivery/slicing methods; those standalone references do not require team activation. For enabled routes, install `research-discovery` for product briefs, `architecture-design` for technical specifications, and `technical-communication` for publication, data narratives or Mermaid. Install each selected family as one complete directory, including its specialist resources. Verify cross-skill targets; do not advertise unavailable owners through INDEX stubs. Optional routes may instead be omitted until their complete guidance is available.
 
 - `skills/INDEX` — project routing table (may slim specialized skills)
 - `skills/WIRING` — composition (can symlink to global)
 
 ## Skills (do **not** force-copy unless the project uses them)
 
-`data-storytelling`, `cdp-browser-automation`, `ui-ux` (materialize when project contains UI/frontend components or maintains a `DESIGN.md` visual system), `video-production`, `talent-screening`, `model-benchmarking`, large asset CSVs — **link or copy only on demand**. Putting them in every repo wastes disk and INDEX attention.
+`database-engineering`, `decision-methods`, `browser-qa`, `ui-ux` (materialize when project contains UI/frontend components or maintains a `DESIGN.md` visual system), `visual-production`, `talent-screening`, `model-benchmarking` — **link or copy only on demand**. Putting them in every repo wastes disk and INDEX attention.
 
 **INDEX slim rule:** project `skills/INDEX` lists core pack + used domain skills only. Unused global rows are noise for attention routing.
 
@@ -72,18 +70,4 @@ If none found and copy is required, stop and ask where the source pack lives.
 
 ## Version / freshness
 
-Record in `.agents/FOUNDATION.md` (created by the skill):
-
-```markdown
----
-metadata:
-  materialized_at: "<ISO-8601 timestamp>"
-  source: "~/.agents | path | copy"
-  core_pack_revision: "<git short sha of source if available, else date>"
-  mode: "symlink | copy"
----
-
-# Foundation pack
-```
-
-Use this file in Audit/Evolve to detect stale copies.
+Use the [foundation stamp template](FOUNDATION.template.md) for `.agents/FOUNDATION.md`. Record the actual source and its short Git revision when available, otherwise a date. During Audit/Evolve, compare the recorded revision with the source to identify stale copies.

@@ -2,26 +2,19 @@
 
 ### When to Create a Skill
 
-A skill is warranted when:
-
-1. A task type repeats frequently (3+ times per sprint)
-2. The task has multiple phases that must be executed in order
-3. Doing the task well requires methodology that isn't obvious from the codebase alone
-4. The cost of doing the task poorly is high (bugs, rework, architectural damage)
-
-Do NOT create a skill for:
-- One-off tasks
-- Tasks that can be described in a single sentence
-- Tasks already covered by an existing skill (extend that skill instead)
+Create a skill when reusable knowledge or a procedure improves a recurring task.
+A rare task can justify a skill when the cost of a mistake is high. Check the
+catalog first and extend an existing skill where it fits. Handle one-off tasks
+directly.
 
 ### The Anatomy of a Skill
 
-Every skill has this structure:
+A skill needs a `SKILL.md`. Add reference or asset directories as the workflow needs them:
 
 ```
 skills/<skill-name>/
 ├── SKILL.md                 # Main workflow document
-├── references/              # Deep-dive guides loaded on demand
+├── references/              # Deep-dive guides loaded on demand (optional)
 │   ├── <topic-1>.md
 │   ├── <topic-2>.md
 │   └── templates/          # Output templates (optional)
@@ -64,107 +57,37 @@ semantic-preservation check and rename checklist.
 
 ### Writing the SKILL.md
 
-A SKILL.md starts with YAML frontmatter (used by the harness for semantic matching and trigger routing) followed by the workflow body. The frontmatter replaces any inline "When to Load" section — that information is redundant once the skill is already loaded, so keep it out of the body to conserve context.
+Begin with YAML frontmatter delimited by `---`. The required `name` matches
+the directory name. The `description` leads with the task that should activate
+the skill. Include a nearby exclusion when it prevents incorrect selection.
 
-#### Section 1: YAML Frontmatter (Harness Matching)
-
-The file MUST begin with a YAML frontmatter block delimited by `---`. Two fields are required:
-
-- **`name`** — Machine-readable skill identifier (lowercase, kebab-case)
-- **`description`** — Semantic matching string. Contains what the skill does, when to use it, trigger phrases, and exclusion criteria. The harness uses this to decide whether to surface the skill to the agent. It is NOT re-injected into the skill body — the agent does not re-read it after loading.
-
-```
+```yaml
 ---
-name: code-craft
-description: "Use for non-trivial implementation, fixes, approved refactoring, and behavior/acceptance specifications. Prioritize the simplest verified working solution and fast feedback; defer maintainability assessment to a separate agent after it works. Not for formatting, config-only changes, or maintainability-only assessment."
+name: replay-import
+description: "Replay a failed import from its saved checkpoint after the source has been repaired."
 ---
 ```
 
-**Design rules for the description field:**
-- Keep it to 2-5 sentences; the harness needs concise signal, not exhaustive documentation
-- Include explicit trigger phrases in quotes (e.g., `"refactor"`, `"restructure"`)
-- Include explicit exclusion criteria (e.g., "Skip for typos, formatting")
-- Use `\"` to escape quotes within the YAML string
-- Do NOT duplicate the description content in the skill body — it wastes context
+Write the body for the agent that has already selected the skill. State the
+inputs, actions, observable outcome and applicable stops. Specify order when
+one action depends on another. Include a checklist, example or common mistake
+where it changes what the reader can do. Choose headings that suit the task.
 
-#### Section 2: Workflow Phases
+For example, a scaffold that registers skills can define success as “every index
+entry resolves to an installed skill directory.” If a required source directory
+is missing, report which entry cannot be installed. These details let the reader
+check both successful and interrupted setup.
 
-Name meaningful steps, their purpose and their outputs. Make required steps explicit without imposing phase files or formal documents where inline intent is sufficient; the current Code Craft example is:
-
-```
-
-## Skill Workflow
-
-### 1. Establish the smallest useful outcome
-### 2. Implement and verify
-### 3. Hand off for separate, report-only maintainability assessment
-```
-
-The assessment records suggestions now; applying them later requires demonstrated usefulness and explicit approval. If an assessor or authorized record destination is unavailable, report the assessment or recording as pending rather than simulating completion.
-
-#### Section 3: Stop Conditions (Gates)
-
-Define conditions where the skill workflow must HALT. A stop condition means: "do not proceed past this point until this is satisfied."
-
-Example from code-craft:
-```
-STOP CONDITION: Human stack approval, required current behavior, root policy evidence,
-opted-in compatibility or safe execution is unresolved.
-→ Stop affected work; return the evidence and proposed clarification.
-  Do not invent fallback semantics or broaden the task into a redesign.
-```
-
-A legacy isolation limitation alone is not permission to redesign dependencies; state the verification limitation and preserve the authorized scope.
-
-#### Section 4: Deliverable Checklist
-
-What must be true for the task to be considered complete:
-
-```
-
-## Deliverable
-
-The implementation handoff includes:
-- [ ] Requested behavior, relevant checks and verification limitations
-- [ ] Human-approved researched stack/custom exceptions with current proposal/receipt
-- [ ] Preserved safety/integrity and root-opted-in compatibility, not automatic legacy shims
-- [ ] Separate report-only assessment with all library-free flags/numerical reuse-policy deductions directly reported, or explicit pending status and reason
-```
-
-#### Section 5: Anti-Pattern Table
-
-The most important section. List the shortcuts the AI will try to take, and what to do instead:
-
-| Temptation | Why It's Wrong | Correct Path |
-|---|---|---|
-| "I'll add this method to the existing class" | May mix unrelated responsibilities | Keep it when cohesive; introduce a boundary only for a concrete responsibility or consumer need |
-| "I'll use a dict here — it's flexible" | May hide a required boundary contract | Validate and expose required fields at domain boundaries; native maps remain valid for local lookups and simple scripts |
-| "I'll return [] so callers don't break" | Hides contract ambiguity | Surface a typed/domain error |
-
-#### Section 6: References
-
-Point to deep-dive documents that should only be loaded when needed:
-
-```
-
-## References
-
-- `references/implementation-essentials.md` — Situational implementation guidance
-- `references/templates/prd.md` — PRD output template
-```
-
-A reusable skill must not link back to `rules/*.md`. Governance rules are universal invariants enforced by the harness; when a skill workflow needs a constraint, the skill states that constraint itself and the rule reinforces it independently.
+A reusable skill keeps the safeguards needed to perform its workflow in its own
+bundle. Keep governance rule files outside its dependencies.
 
 ### Quality Bar for Skills
 
-Before deploying a skill, verify:
-
-1. **Completeness**: Does the workflow cover setup → execution → verification → cleanup?
-2. **Stop conditions**: Are there gates that prevent the AI from producing bad output?
-3. **Anti-pattern table**: Are the most common shortcuts documented and countered?
-4. **Deliverable checklist**: Can the user verify the skill was followed correctly?
-5. **Length**: Aim for a router under ~150 lines; 500 is the upper guideline, not a target. Move relevant deep methods to `references/`, not deployment records.
-6. **Reader and portability**: Can someone without the author's chat use the skill and its existing explicit references? Check native, integrated and missing-capability cases; do not claim a walkthrough proves runtime behavior.
+Check that the intended reader can select the skill, complete its task, verify
+the outcome and handle missing prerequisites. Use the portability checks above
+for native, integrated and unavailable capabilities. Record which paths actually
+ran and which were examined by walkthrough. Aim for a concise entry file. Move
+detailed variants to references when they would distract readers on other paths.
 
 ### Skill References: When to Split
 
@@ -175,6 +98,6 @@ References are loaded on demand, not at skill load time. Move content to referen
 - It changes frequently (templates, checklists, domain-specific data)
 - It's a sub-workflow that only triggers in specific conditions
 
-Example: The `reviewer` skill keeps its core methodology in `SKILL.md` but loads sub-reviewer lenses (security, code-quality, editorial) as references only when the relevant lens is needed.
+For example, the `reviewer` entry routes a PR review and a post-lock cleanup assessment to different references. Only the PR route loads its applicable review lenses.
 
 ---

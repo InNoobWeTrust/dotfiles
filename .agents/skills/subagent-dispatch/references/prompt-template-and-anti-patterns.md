@@ -2,99 +2,18 @@
 
 Use this as a default contract shape, not a mandatory execution strategy. Fit the detail and reporting format to the task while retaining scope, action boundaries, evidence, obstacles, uncertainty, and completion state. Establish [discovery access](worker-contract.md#discovery-access) once per worker context. Workers infer and load useful working principles; references and short hints are optional, not required personality payloads. See [Context Stewardship](context-stewardship.md) for allocation principles and compact execution receipts.
 
-```
-## Optional Working-Style Direction
-[Omit this section when unnecessary. Otherwise give an accessible reference or a short
-hint, not a complete personality. The worker selects and loads useful guidance itself.]
+Populate the common fields below. Supply the completed contracts in the worker's prompt so it can act with its own available sources.
 
-## Understanding and Authority
-[Assignment type; what the user agreed; what remains uncertain; outcome observation.
-Investigation/design is not implementation authority. No scope expansion or nested delegation.]
-
-## Task
-[ONE CLEAR SENTENCE describing the deliverable]
-
-## Context
-[Paste only the relevant context — file paths, excerpts, error messages, URLs.
-Do not paste the whole codebase. Be surgical.]
-
-## Cumulative User Requirements
-[Applicable stable requirement IDs and original source pointers/text, including
-earlier audience, assumed knowledge, writing style, format, and constraints;
-source-linked supersessions and unresolved conflicts. New information is not a
-waiver. For the dedicated checker supply the requirement-source coverage set,
-whole cumulative baseline, exact artifact revision and prior receipt/change set;
-follow worker-contract.md#dedicated-user-requirement-conformance.]
-
-## Implementation Dispatch Gate (only when the delegated target is code implementer)
-[Applies whenever implementation work is dispatched to code implementer, regardless of
-whether the phased-delivery trigger below also applies. You are assigned
-EXACTLY ONE approved functional unit — never a whole plan, milestone, or set
-of units. An approved plan or Active Milestone Packet may be pasted above as
-context for non-atomic work; it is never executable scope. Alternatively, an
-explicit `Atomic patch exception` may be used for ONE coherent, independently
-verifiable outcome where phased delivery does not apply and no design or
-contract decision remains open; no plan file is required for that exception.]
-
-### Selected Unit (all nine fields must be bounded)
-1. Plan basis: [cite the approved unit or inline atomic contract; separate phase file where useful for handoff/resumption]
-2. Unit ID and one-sentence outcome: [...]
-3. Writable surface: [authorized paths/components, exclusions and cleanup; exact file delta where ownership requires it]
-4. Contracts and hard invariants: [approved behavior; settled consumer signatures/schema where needed; no invented business semantics]
-5. Prerequisites already satisfied: [...]
-6. Explicit out-of-scope list: [...]
-7. Acceptance criteria and required evidence: [...]
-8. Stop conditions: [see below]
-9. Human-approved materialization choices: [unit-relevant capability → selected library/tool/API; compatibility; rationale and accessible language/API reference sources; authorized dependency-file changes; approved exceptions/prohibited substitutions; actual reuse evidence. Use implementation-payload-and-preflight.md's materialization contract, or explicit N/A + rationale. Confirm required sources before coding; missing choices → INCOMPLETE; incompatible choices → INCOMPLETE: CONTRACT_DEFECT, never silent fallback.]
-
-If you find zero or multiple units, missing acceptance criteria/evidence, an
-unresolved design or contract decision, or a request that expands scope: do
-NOT dispatch substitutes, rescope silently, or absorb adjacent units. Return
-`INCOMPLETE` in the Done Signal with continuation state (completed changes,
-current location, remaining steps, evidence so far, blockers, next safe
-action) so the main orchestrator can replan.
-
-## Delivery Contract (for phased delivery)
-[Populate the proportionate template from an available team-delivery contract, or use an inline phase contract with outcome, independently useful units, writable scope, evidence, stops and continuation state.
-Do not duplicate or alter its classifications, budgets, compromise schema, or trajectory protocol here.]
-
-## Delegation-specific execution behavior
-- Scope expansion: [STOP and report; do not absorb without approval]
-- Adjacent work: [report with a Delivery Contract classification; do not implement]
-- Continuation / resumption state: [completed work, current location, remaining steps, evidence, blockers, and next safe action if incomplete]
-
-If incomplete, distinguish a true Never Defer blocker from Must Ship work
-remaining, May Defer items, and Out of Scope items. Follow the same delivery-contract semantics if one is available. Omit both sections
-when that rule's trigger does not apply.
-
-## Allowed Actions
-- READ: [list files or globs]
-- RUN: [list allowed commands, or NONE]
-- WRITE: [list writable files, or NONE]
-- NO destructive commands (rm, mv, git reset --hard, etc.)
-- NO network requests beyond: [list or NONE]
-
-## Output Format
-Default return shape (a compact receipt may substitute when it preserves the same material information):
-
-### 1. Objective Recap
-One sentence restating what you were asked to do.
-
-### 2. Findings
-[INSERT domain-specific findings template here. For phased work, classify every
-finding as Never Defer blocker, Must Ship defect, May Defer, or Out of Scope.]
-
-### 3. Obstacles Encountered
-List any: setup issues · workarounds used · commands that needed special flags
-· dependencies or imports that caused problems · environment quirks.
-Write NONE if the task was clean.
-
-### 4. Confidence & Caveats
-Rate your confidence (High / Medium / Low) and list any assumptions made.
-
-### 5. Done Signal
-Write exactly one: `TASK_COMPLETE` if the assigned work is complete, or `INCOMPLETE` if it is not. If `INCOMPLETE`, include the continuation / resumption state above and identify whether the cause is a true blocker, remaining Must Ship work, or only deferred/out-of-scope work.
-```
+| Field | Supply |
+|---|---|
+| Task and authority | One deliverable, assignment type, agreed outcome and permissions, open questions and what the result will establish. Research and design authorize no implementation. Keep to the assigned scope and prohibit nested delegation. |
+| Context | Relevant excerpts or accessible source paths, decisions and prerequisites. An optional working-style hint can point to an accessible reference. |
+| User requirements | Stable IDs, original sources, any supersessions or disputes, audience, prior knowledge, style, format and constraints. For a [dedicated conformance check](worker-contract.md#dedicated-user-requirement-conformance), include the full source range and baseline, artifact revision, prior receipt and changes. |
+| Code implementation only | Populate the [required unit payload](implementation-payload-and-preflight.md#required-unit-payload) and apply the [preflight](implementation-payload-and-preflight.md#preflight) for exactly one approved plan unit or bounded atomic patch. Resolve design and materialization choices before dispatch. |
+| Phased delivery only | Include the populated delivery contract or inline outcome, units, writable scope, evidence, stops and continuation state. Retain the contract's classifications, budgets, compromises and trajectory. Classify adjacent findings and report them without implementing them. |
+| Allowed actions | Specify READ, RUN, WRITE, network targets and forbidden operations. Keep destructive commands out of the default contract. |
+| Result | Supply the [report and relevant findings format](pillars-and-templates.md#pillar-2--structured-output-contract) or compact execution receipt. For phased work, classify each finding as Never Defer blocker, Must Ship defect, May Defer or Out of Scope. |
+| Incomplete handoff | Return `INCOMPLETE` with completed work, current location, remaining steps, evidence, blockers and next safe action. Identify a Never Defer blocker, remaining Must Ship work, or only deferred or out-of-scope items. |
 
 ### Execution / verification variant
 
@@ -143,7 +62,7 @@ Stop immediately and report partial findings with `INCOMPLETE` and continuation/
 - The task scope is larger than described here.
 - You encounter an action not listed in Allowed Actions.
 - You are approaching the task/context limit — preserve useful evidence and uncertainty with `INCOMPLETE` and continuation state rather than losing the ability to report accurately.
-- For a code implementer target: any Selected Unit stop condition holds, or the work would require touching anything outside the declared writable surface or absorbing another unit.
+- For implementation, any [selected unit stop condition](implementation-payload-and-preflight.md#stop-before-dispatch-conditions) holds, or the work would touch another unit or an undeclared writable surface.
 
 ---
 
@@ -154,9 +73,7 @@ Run through this before every delegated worker launch:
 - [ ] **Discovery and authority**: Do named, fallback, and dynamic workers have a usable guidance entry point and explicit task authority? Are required task/rule sources accessible, and permitted guidance reads available, without assumed inheritance or relaxed native deny permissions? A reference, short hint, or no personality direction are all valid; copied principle paragraphs are not required.
 - [ ] **Scope**: Does the prompt name the exact files, URLs, or data — not a vague domain?
 - [ ] **Cumulative requirements**: Are earlier applicable constraints preserved with sources, rather than replaced by latest steering? When required, is a separate dedicated checker assigned with original requirement evidence and revision-bound whole-baseline coverage?
-- [ ] **Code target — exactly one unit**: If dispatching implementation to code implementer, does the prompt carry exactly one selected functional unit (plan pasted as context only), with the dispatch basis declared (approved plan / Active Milestone Packet, or explicit `Atomic patch exception`)?
-- [ ] **Code target — unit payload complete**: Are all nine fields bounded — plan basis/exception rationale, unit ID + one-sentence outcome, exact writable surface, contracts/invariants, satisfied prerequisites, explicit out-of-scope list, acceptance criteria/evidence, stop conditions, human-approved materialization choices?
-- [ ] **Code target — no stop-before-dispatch condition**: Confirm none of these holds: zero or multiple units · missing acceptance criteria/evidence · an unresolved design or contract decision · a scope-expansion request. If one holds, do NOT dispatch; report `INCOMPLETE` + continuation state to the main orchestrator instead.
+- [ ] **Code implementation**: Has the selected unit passed the [implementation preflight](implementation-payload-and-preflight.md#preflight), including its human-approved capability choices? If it fails, return the incomplete handoff above.
 - [ ] **Delivery Contract**: When the phased-delivery trigger applies, does every implementation, exploration, or review prompt include the canonical populated contract plus scope-expansion, adjacent-work, and continuation/resumption instructions?
 - [ ] **Return contract**: Does the chosen report or receipt preserve observed evidence, obstacles, uncertainty, and completion state without unnecessary output?
 - [ ] **Domain evidence**: Are the required findings or execution evidence defined for this assignment?
@@ -193,8 +110,8 @@ When the delegated worker returns:
     - For a code implementer target: the worker executed more than the single selected unit, silently rescoped, touched anything outside the declared writable surface, or returned without a continuation state after hitting a stop condition. Treat these as `INCOMPLETE`; re-delegate with corrected unit boundaries only.
     - The output format is missing or materially incomplete for the decision required.
 6. **Treat results as internal evidence.** Do not paste worker prose or transcripts to the user and do not describe orchestration mechanics or chain-of-thought.
-7. **Explain before asking.** Before any approval or choice grounded in delegated work, present the canonical `Material decision brief` from `pillars-and-templates.md` (observed facts/evidence; interpretation/inference; unknowns; plain-language mental model; decision-relevant definitions; project-specific example; options with practical consequences; recommendation when justified). Never ask a question whose meaning depends on files or results the user has not seen explained. If evidence is insufficient for the brief, verify or report the gap — do not manufacture certainty. **Include the challenge gate results**: surface any complexity the challenger flagged as unjustified, any findings downgraded or marked FALSE, and any severity recalibrations. The user should see what was challenged and what survived.
-8. **Close the loop.** After the user answers, restate the agreed model and remaining uncertainties. Low-risk factual work with no decision requested needs only a proportional summary — skip the full brief.
+7. **Explain a material choice before asking.** Apply the [decision brief and follow-up rules](pillars-and-templates.md#material-decision-brief-explain-before-question). Include challenge results, identifying unjustified complexity, downgraded or false findings, and severity changes.
+8. Record the agreed understanding and remaining uncertainties after the user answers.
 
 ---
 
@@ -230,32 +147,4 @@ When the delegated worker returns:
 
 ## Quick Reference Card
 
-```
-ALLOCATION: what does the next decision need, and is the handoff worth its cost?
-  Retain live dialogue, overall judgment, and inseparable cross-task reasoning.
-  Consider bounded results for context preservation, latency, or independent evidence.
-
-CANDIDATES:
-  exploration/research · approved implementation units · execution/verification · independent review
-
-AVOID:
-  quotas · whole-conversation dumps · conflicting shared writes · unsupported pass/fail labels · outsourced user alignment
-
-WORKER SETUP = usable guidance discovery; worker selects useful principles; no assumed parent/profile inheritance
-
-DELEGATION PROMPT = [optional style reference or short hint] + Understanding/authority + Task + Context (surgical) + [Implementation Dispatch Gate for code implementer targets: ONE selected unit, 9 bounded fields including materialization choices, plan as context only] + [canonical Delivery Contract when its trigger applies] + delegation-only action boundaries + Output Template + Stop Conditions
-
-CODE TARGET = one unit per dispatch · basis = approved plan / Active Milestone Packet OR explicit atomic-patch exception · zero/multiple units or missing evidence → no dispatch, report `INCOMPLETE` + continuation state
-
-DEFAULT REPORT (or a compact receipt with the same material information) =
-  1. Objective Recap
-  2. Findings (domain template)
-  3. Obstacles Encountered
-  4. Confidence & Caveats
-  5. Done Signal: TASK_COMPLETE or INCOMPLETE + continuation state
-
-RECEIVE =
-  scan TASK_COMPLETE/INCOMPLETE → surface Obstacles → check Confidence →
-  CHALLENGE GATE: plan/arch/threat → pragmatic-triage+adversarial; review/audit → findings-skeptic+pragmatic-triage; research → skip →
-  reject if scope-blown or forbidden-action → synthesize host-side decision brief (include challenge results) before any user question; never forward worker prose verbatim
-```
+Choose independently checkable work, keep live user decisions with the primary, and give each worker bounded actions and a usable discovery entry point. Assemble the prompt above and apply the [preflight](#preflight-checklist). On return, check evidence and scope, apply the [challenge and synthesis procedure](#receiving-results), and report remaining uncertainty.

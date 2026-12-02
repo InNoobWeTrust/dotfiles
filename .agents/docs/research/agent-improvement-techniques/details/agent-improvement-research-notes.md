@@ -42,7 +42,7 @@ Core thesis: **context is a finite attention budget** (context rot). Curate the 
 | Right-altitude prompts | Not brittle if/else; not vague vibes | Rules + skill progressive disclosure |
 | Minimal viable tools | Avoid overlapping tools | Skill routing; forbid tool sprawl |
 | Canonical few-shots | Diverse examples, not edge-case laundry lists | Skill examples / templates |
-| Just-in-time retrieval | Pointers + tools load data | codebase-exploration; memory paths |
+| Just-in-time retrieval | Pointers + tools load data | code exploration in `investigation`; memory paths |
 | Progressive disclosure | Layered discovery | skills/INDEX → SKILL → references |
 | Compaction | Summarize + new window; clear old tool results | Session handoff; dream cycle adjacency |
 | Structured note-taking | External NOTES re-injected | `.agents/memories/` |

@@ -65,10 +65,7 @@ user.
 
 ## Primary Planning
 
-Before solution design or implementation, apply [Human stack approval](stack-approval.md).
-Read-only discovery and alternatives research may precede the human's approval;
-interfaces, schemas, module plans and prototype code may not. An unchanged current
-same-task approval can be reused; primary plan approval is not stack approval.
+Before solution design or implementation, follow [Human stack approval](stack-approval.md) for permitted discovery and approval or reuse of the same task’s unchanged stack.
 
 When current artifacts could be mistaken for requirements, apply
 [Source integrity](source-integrity.md) within this walkthrough: reconcile authority,

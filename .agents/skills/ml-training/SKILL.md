@@ -1,6 +1,6 @@
 ---
 name: ml-training
-description: "Choose libraries and plan, debug, preflight, monitor and recover classical/tabular ML, vision, audio, time-series and multimodal training/fine-tuning, including training for edge or hardware-specific deployment. Prefer Hugging Face for compatible neural workflows; verify learning, evaluation, durable metrics and recoverable artifacts. Use for 'train a model', 'fine-tune', 'cross-validation', 'multimodal', 'FlashAttention', 'train for edge', 'ONNX/TFLite target', 'validation curve' or 'recover a run'. Excludes hypothesis-only research, inference-only packaging and LLM agent model benchmarking."
+description: "Plan, run, monitor or recover ML training and fine-tuning, including tabular, neural, multimodal and edge targets. Covers library choice, splits and evaluation. Excludes inference-only packaging and agent-model benchmarking."
 metadata:
   lifecycle: "prototype"
   created: "2026-10-15"

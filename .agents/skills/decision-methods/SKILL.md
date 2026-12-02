@@ -1,0 +1,13 @@
+---
+name: decision-methods
+description: "Analyze interdependent choices, incentives and bargaining, or consult a configured advisor about a consequential trade-off."
+---
+
+# Decision methods
+
+| Requested result | Route |
+|---|---|
+| Explain adoption, resistance, bargaining or a choice that depends on what others will do | [Strategic interaction](references/strategic-interaction.md). Use observed behavior and available evidence to compare incentives, plausible responses and evidence that could overturn the explanation. |
+| Weigh a consequential next step, recommendation or worker continue-or-return decision | [Consultation](references/consultation.md). Frame the alternatives and uncertainty for an existing advisory capability. If it is unavailable, report the gap and follow the decision owner's authority and stops. |
+
+When a choice depends on other people’s responses, carry the supported scenarios into consultation if advice is needed. Advice alone grants no authority to spend, change rules or act on anyone's behalf.

@@ -36,6 +36,6 @@ Deprecate when:
 - The task type no longer occurs
 - Two skills overlap so much that merging is better
 
-Don't delete deprecated skills immediately — mark them `[DEPRECATED]` in INDEX.md for one quarter so team members still using them see the notice.
+For an approved merger, move the methods into the surviving package and update `skills/INDEX`, `skills/WIRING` and known consumers. Retain an old entry point only when the project’s root engineering contract explicitly requires it.
 
 ---

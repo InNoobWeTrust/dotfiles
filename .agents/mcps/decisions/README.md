@@ -48,7 +48,7 @@ If `evaluate` is absent, call `discover` to check again and refresh registration
 
 Use it proactively for meaningful choices among plausible options: autonomous next steps, recommendations before asking the user, or a worker deciding between another authorized check and returning findings to the primary. Decide trivial deterministic choices directly. This is not a chat, research or tool-execution endpoint. Gather evidence first, then supply self-contained facts, unknowns, constraints, authority and neutrally worded alternatives; the model cannot see your chat or repository.
 
-The [Decision Support skill](../../skills/decision-support/SKILL.md) provides the agent workflow and a bounded-worker example. The server also advertises this usage through MCP initialization instructions and the tool description. Consultation advises the responsible agent; it never supplies user approval, mandatory evidence, independent review or permission to bypass a hard stop. Workers in other harnesses may not have this OpenCode-local tool.
+The [consultation route in Decision Methods](../../skills/decision-methods/references/consultation.md) provides the agent workflow and a bounded-worker example. The server also advertises this usage through MCP initialization instructions and the tool description. Consultation advises the responsible agent; it never supplies user approval, mandatory evidence, independent review or permission to bypass a hard stop. Workers in other harnesses may not have this OpenCode-local tool.
 
 Call `evaluate` with:
 

@@ -72,7 +72,7 @@ Onboarding timeline for new engineers in an AI-augmented project:
 If the AI starts producing lower-quality output, check these in order:
 
 1. **Is AGENTS.md clear enough?** The AI can only follow rules it can read. Ambiguous rules produce ambiguous output. Rewrite rules that leave room for interpretation.
-2. **Was the right skill loaded?** Check INDEX.md. Using the wrong skill for a task is inefficient; using no skill for a complex task is dangerous.
+2. **Was the right skill loaded?** Check `skills/INDEX` and the selected skill’s local routing. Using the wrong skill for a task is inefficient; using no skill for a complex task is dangerous.
 3. **Was the task scoped properly?** "Add feature X" is too broad. "Add feature X following pattern Y with acceptance criteria Z, storing data in module M" is actionable.
 4. **Were quality gates run?** If the AI didn't run the quality commands, it didn't verify its work. Require verification output.
 5. **Is there a memory gap?** If the AI lost context mid-task, write short-term memory entries more frequently and run the dream cycle before commits so long-term memory stays current.

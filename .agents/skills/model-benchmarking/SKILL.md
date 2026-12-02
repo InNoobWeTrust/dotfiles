@@ -1,6 +1,6 @@
 ---
 name: model-benchmarking
-description: "Use this skill to select agent models by task fit, practitioner experience, checked outcomes, benchmarks, pricing, and provider access. Activate when optimizing model assignments, writing caller-facing agent descriptions, comparing LLM cost-performance tradeoffs, selecting delegated-worker tiers, or validating agent configs against schemas. Fleet configuration and periodic review, not a per-delegation step: agent descriptions carry the routing boundary, so dispatching a task requires no benchmark lookup. Not for general non-LLM pricing or permission changes."
+description: "Select LLMs for agent roles or compare model portfolios using task outcomes, benchmarks, price and access. Use for routing descriptions, agent configurations and periodic fleet reviews."
 metadata:
   aci-review: |-
     Source interface: scoped inputs/outputs, task-fit example and stop boundaries are explicit; runtime routing improvement is unverified.
@@ -112,7 +112,7 @@ Evaluate complete agent portfolios rather than isolated individual model swaps.
 
 ## Phase 5: Recommendation & Report Format
 
-Match the deliverable to the request; use the report below for portfolio/migration work, not as mandatory overhead for description-only edits.
+For portfolio or migration work, use the [benchmarking report template](assets/templates/portfolio-report.md). For description-only edits, use the caller-facing guidance below.
 
 ### Caller-facing descriptions
 - State useful task fit and actionable limits compactly: what to delegate, the necessary scope, and when to choose another route. Preserve existing permission/read-only boundaries; descriptions do not replace them.
@@ -121,30 +121,3 @@ Match the deliverable to the request; use the report below for portfolio/migrati
 - Example: “Use for bounded implementation against settled interfaces and source-faithful edits for a specified reader. Reserve architecture ownership and final document approval for separately qualified review.” Adapt to evidence, not a fixed family stereotype.
 
 Stop before changes outside the authorized scope, paid probes, stress tests, restarts, or model/permission changes without explicit authorization. Before handoff, check task fit, description brevity, score traceability and preserved access/permission safeguards; source inspection is not proof of better routing or runtime compliance.
-
-```markdown
-# Agent Model Benchmarking Report
-
-- **Date**: [date]
-- **Target Optimization**: [Quality-first / Balanced / Cost-first]
-
-## 1. Current Agent Configuration
-| Agent | Role | Current Model | Provider | ID Valid? |
-| :--- | :--- | :--- | :--- | :--- |
-| [e.g. code.md] | Implementation | provider/model-name | [provider] | Yes / No |
-
-## 2. Model Benchmarking Comparison Matrix
-| Model ID | Reasoning (ELO) | SWE-Pro | Tool Call | Uptime | Input Cost/M | Output Cost/M |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `provider/model-a` | [Score] | [Score] | [Score] | [Uptime %] | $X.XX | $Y.YY |
-
-## 3. Prioritized Recommendations
-### [Agent Profile Name] (e.g., `orchestrator.md`)
-- **Current**: `provider/model-current`
-- **Recommended**: `provider/model-recommended`
-- **Cost Impact**: [e.g. Save $0.40/M tokens or fixed cost reduction]
-- **Performance Rationale**: [Citations of benchmark improvements (SWE-Pro / ELO)]
-- **Action**: Keep / Migrate / Reassess
-
-## 4. Execution Plan (Diffs)
-```

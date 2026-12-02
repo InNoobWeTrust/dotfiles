@@ -76,7 +76,7 @@ Lazy-load **only** matching files:
 | If assessing… | Load |
 |---|---|
 | Deposits, money market, T-bills | `asset-classes/cash-liquidity.md` |
-| Bonds, notes, private credit | `asset-classes/credit-fixed-income.md` (+ regional pack if needed) |
+| Bonds, notes, private credit | [Credit and fixed income](asset-classes/credit-fixed-income.md). For Vietnamese or similar public bond packs, also use [regional diligence](asset-classes/vn-public-bond-pack.md). |
 | Stocks / equity indices | `asset-classes/public-equity.md` |
 | Mutual funds / ETFs / CCQ | `asset-classes/funds-etfs.md` |
 | Gold, silver, other commodities | `asset-classes/gold-commodities.md` |
@@ -143,13 +143,13 @@ Produce: target size or weight band + hard ceiling + what to cut if capital-cons
 
 ## 1. Rails
 ## 2. Decision type (A/B/C)
-## 3. Regime (base + stress)
+## 3. Regime (base and alternative)
 ## 4. Observed facts (sources)
 ## 5. Inferences (labeled)
 ## 6. Class module notes
 ## 7. Cross-asset roles & net comparison
-## 8. Scenarios
-## 9. Sizing / weights
+## 8. Scenarios (base, soft stress and hard stress)
+## 9. Sizing / target weights and ceilings
 ## 10. Verdict + checklist + triggers
 ## 11. Open items & confidence
 ## 12. One-page card

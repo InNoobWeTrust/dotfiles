@@ -14,7 +14,7 @@
 
 **What happens:** The code doesn't compile or runtime-crashes. The AI's hallucination is confident enough that a junior developer might spend time trying to find the "missing" import.
 
-**Defending rule:** Codebase exploration before implementation. The WIRING.md composition pathway (exploration → code-craft) enforces this.
+**Defending rule:** For unfamiliar APIs, use the code exploration branch of `investigation` to check definitions and callers before implementation. See `skills/WIRING` for the handoff to `code-craft`.
 
 #### C3. Audience and Context Boundary Failure
 

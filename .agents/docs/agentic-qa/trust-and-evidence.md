@@ -73,7 +73,7 @@ Use scores to drive investment — not marketing.
 
 ## 5. Relationship to this repository
 
-Skills such as `reviewer` (black-box-qa lens), `web-qa-audit`, and browser automation skills **illustrate** parts of this model. They are:
+The black-box QA lens in `reviewer` and both routes in `browser-qa` **illustrate** parts of this model. They are:
 
 - useful drafts for experiments
 - **not** industry certification

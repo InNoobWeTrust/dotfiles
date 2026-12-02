@@ -15,21 +15,12 @@
 - [ ] Reader/capability contract, portable references and unavailable-capability behavior checked
 - [ ] Whole-directory standalone closure and sibling-rename check; removed dependencies retain concrete method/evidence/authority contracts
 - [ ] Workflow outline designed (A3)
-- [ ] SKILL.md written with all 7 sections (A4)
+- [ ] SKILL.md states the trigger, procedure, observable outcome and applicable stops (A4)
 - [ ] INDEX updated (A5)
 - [ ] WIRING updated if composition exists (A5)
 - [ ] Queued for prototype audit (A6)
 
-**For Workflow B (Maintain)**:
-- [ ] Rule audit table with recommendations (B1)
-- [ ] Skill audit table with lifecycle transitions (B2)
-- [ ] Failure review log for past month (B3)
-- [ ] Consolidated maintenance report (B4)
-- [ ] Data gaps and tracking recommendations documented
-- [ ] Next review date documented
-
-For targeted maintenance, use the compact scope-bounded report in B4; do not invent
-quarterly metrics, lifecycle transitions or unrelated rule audits.
+**For Workflow B (Maintain)**: use the [maintenance report](workflow-b-audit.md#phase-b4--produce-maintenance-report). For a full audit include the rule and skill tables, monthly failure review, data gaps, tracking recommendations and next review date. For a targeted audit use the compact scope-bounded report in the same section.
 
 ---
 
@@ -38,8 +29,6 @@ quarterly metrics, lifecycle transitions or unrelated rule audits.
 | Temptation | Why It's Wrong | Correct Path |
 |---|---|---|
 | "I'll start writing the SKILL.md immediately" | Designing the workflow skeleton first catches structural problems before prose | Complete Phases A1-A3 first |
-| "This skill needs 15 phases to cover every edge case" | Too many phases overwhelm the AI and get skipped | Cap at 10 phases; move edge cases to references/ |
-| "I'll skip the anti-pattern table — the phases are clear enough" | The anti-pattern table catches the AI when it's trying to take shortcuts | Every skill needs at least 5 anti-patterns |
 | "I'll propose 10 new rules based on hypothetical risks" | Rules should come from real failures, not imagination | Only propose rules for failures that actually occurred |
 | "This skill has zero uses — it must be bad" | Some skills are specialized and used rarely but correctly | Check if the task type occurs rarely. Zero task occurrences = skill wasn't needed, that's fine |
 | "No failures found — the audit is done" | Absence of documented failures ≠ absence of failures | Check git history for revert commits and patches |

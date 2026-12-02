@@ -2,7 +2,7 @@
 
 **Read this section when:** learning how automated quality work evolved, how agents change the loop, or evaluating agent-assisted QA without treating any skill pack as gospel.
 
-> **Stance:** mental model first. Local skills (`reviewer` black-box lens, `web-qa-audit`, browser control) are **incomplete, not battle-tested materializations** of some of these ideas — not the curriculum.
+> **Stance:** mental model first. Local skills (`reviewer` black-box lens, `browser-qa` interaction and QA orchestration) are **incomplete, not battle-tested materializations** of some of these ideas — not the curriculum.
 
 | Entry | Summary | Read when |
 |---|---|---|

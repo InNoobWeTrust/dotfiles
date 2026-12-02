@@ -1,23 +1,21 @@
 # Skill Composition Pathways
 
 ### Debugging & Fixing
-1. `codebase-exploration` — navigate unfamiliar boundaries
-2. `systematic-investigation` — root cause analysis
-3. `code-craft` — disciplined implementation of the fix
-4. `reviewer` — verify fix addressed root cause
+1. `investigation` — diagnose the failure, tracing unfamiliar code when needed
+2. `code-craft` — disciplined implementation of the fix
+3. `reviewer` — verify fix addressed root cause
 
 ### Feature Implementation
 1. `working-principles` planning reference — clarify consequential unknowns
-2. `codebase-exploration` — map target areas
+2. `investigation` (code exploration) — map target areas
 3. `code-craft` — disciplined implementation
 4. `reviewer` — post-implementation review
-```
 
-Route product intent to `brainstorming`, technical constraints/trade-offs to `architecture-design`, acceptance behavior to `code-craft`, journeys to `ui-ux`, and presentation to `doc-craft` as needed. A formal specification chain is optional, not an implementation prerequisite.
+Route product intent to `research-discovery` (ideation), technical constraints/trade-offs to `architecture-design`, acceptance behavior to `code-craft`, journeys to `ui-ux`, and presentation to `technical-communication` (documentation) as needed. A formal specification chain is optional, not an implementation prerequisite.
 
-#### Skill Frontmatter: The Only Routing Mechanism
+#### Skill discovery in a minimal harness
 
-Under a minimal harness, the `description` field in each skill's YAML frontmatter is the ONLY mechanism the tool uses to decide which skill to offer for a given task. This makes the `description` field critical — it must contain both trigger phrases AND exclusion criteria:
+A minimal harness can match a task to a package using its frontmatter description. The selected `SKILL.md` can then direct the reader to the relevant branch.
 
 ```
 ---

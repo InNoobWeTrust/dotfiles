@@ -26,7 +26,7 @@ status: provisional research; not field-validated
 | Source | Observed text |
 |---|---|
 | [Architecture router](../../../skills/architecture-design/SKILL.md) | Strong defaults precede milestone calibration; artifact type/size alone do not establish maturity. |
-| [Reviewer Gate 3](../../../skills/reviewer/SKILL.md#gate-3--contract-bounded-phase-review) | Requires a phase contract; hypothetical scale, elegance and flexibility cannot expand scope. |
+| [Reviewer Gate 3](../../../skills/reviewer/references/artifact-review.md#gate-3--contract-bounded-phase-review) | Requires a phase contract; hypothetical scale, elegance and flexibility cannot expand scope. |
 | [Delegation examples](../../../skills/reviewer/references/delegation/framework.md) | Ask for “full adversarial protocol,” production resilience or 1×/10×/100× performance without carrying that contract. |
 | [Ostrich lens](../../../skills/reviewer/references/sub-reviewers/pragmatic-triage.md) | Matrix per complexity; only HIGH×HIGH justifies significant architecture. Simplicity guidance also prescribes machinery. |
 | [Phased delivery](../../../skills/team-operating-model/references/phased-delivery.md) | Permits inline contracts, must-ship/may-defer/never-defer and no future infrastructure prebuilding; current obligations remain. |
@@ -48,7 +48,7 @@ Ostrich is a heuristic, not validation or permission to waive obligations. Unkno
 
 **Accountability is not advice.** Scrum assigns product-value/backlog accountability to the Product Owner and Definition-of-Done quality to Developers [9], not an AI PM/PO/QA/QC panel or prototype/MVP process.
 
-**Existing method:** [Decision support](../../../skills/decision-support/SKILL.md) requires evidence, alternatives, uncertainty and authority boundaries. Scores cannot supply permission, missing evidence or independent review; this is a method, not demonstrated efficacy.
+**Existing method:** [Decision support](../../../skills/decision-methods/references/consultation.md) requires evidence, alternatives, uncertainty and authority boundaries. Scores cannot supply permission, missing evidence or independent review; this is a method, not demonstrated efficacy.
 
 **Open question:** Can bounded PM/PO, QA/QC or engineering advice clarify scope-versus-risk trade-offs without importing every specialist checklist? Role labels do not demonstrate expertise; AI role-play is not practitioner testimony. No role allocation, mandatory panel or numerical risk threshold is adopted.
 

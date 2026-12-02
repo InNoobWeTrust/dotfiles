@@ -488,9 +488,9 @@ Chỉ là mapping minh họa:
 | Khái niệm | Mảnh ví dụ |
 |---|---|
 | Evaluative review | `reviewer` + black-box lens |
-| QA orchestration | `web-qa-audit` |
-| Browser mechanics | skill browser automation |
-| Stakeholder projection | nhánh report trong `web-qa-audit` |
+| QA orchestration | nhánh điều phối QA trong `browser-qa` |
+| Browser mechanics | nhánh tương tác trong `browser-qa` |
+| Stakeholder projection | nhánh báo cáo trong `browser-qa` |
 
 **Hữu ích để thử nghiệm, chưa phải chuẩn ngành đã battle-test.**
 

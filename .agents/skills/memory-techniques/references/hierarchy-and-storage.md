@@ -6,13 +6,7 @@ Every read or write goes through this file first. Storage layout, filename rules
 
 ## Resolve scope and `MEMORY_DIR`
 
-Load [Scopes](scopes.md) before any operation. Project knowledge is managed directly in `<git-root>/.agents/memories/` (`MEMORY_BACKEND=project-files`). Prefer an available external-memory capability for short-lived or sensitive shared-global, harness-global, repository-private, repository-task and harness-session context; direct access to an explicitly selected external directory works without any integration (`MEMORY_BACKEND=resolved-files`). All global/shared notes use the same external store, never `~/.agents/memories/`. No MCP dependency, opaque authority or implicit store switching.
-
-Resolve only the selected scope and required identities; print scope and selected absolute path. Missing integration does not block direct-file operation; missing identity or an inaccessible selected root blocks only affected persistence. Do not create a second store inside Git. Root paths are host-local; remote files need an explicitly shared filesystem for direct editing.
-
-Project layout: `core.md`/`README.md` → `knowledge/<topic>.md`, approved `long-term/INDEX.md` → bucket/topic files. Private scopes may use `short-term/`, `plans/`, `consensus/`, `long-term/` and `archive/` as needed. Create only the needed subtree, not an empty scaffold.
-
-A selected task root is the task directory itself: `TASK_DIR=MEMORY_DIR`, with `task.md`, `request.md`, `plan.md`, `roles/`, optional `phases/` and `consensus/`. In the templates below, historical `tasks/<task-id>/...` means this logical task subtree; do not append another task directory. Sessions contain `scratchpad.md` and optional role/consensus leaves. New notes include scope identity metadata per Scopes; existing records retain provenance and approval state during migration.
+Before file access, apply [scope resolution](scopes.md#resolve-then-manage-files-directly), print the selected scope and absolute `MEMORY_DIR`, and stop affected persistence if its identity or root is unavailable. Use the [layout for that root](scopes.md#hierarchy-beneath-the-resolved-root) and create only the needed subtree. A private scope may include `archive/` when needed. In task templates, historical `tasks/<task-id>/` already denotes `TASK_DIR=MEMORY_DIR`. Preserve scope identity, provenance and approval state when migrating records.
 
 All authoritative entries remain Markdown with YAML frontmatter. Direct edits are supported; indexes are disposable and must be rebuilt/refreshed by the search capability. Text format permits human review, not permission to commit private/task/session notes. Never scan another scope merely because its directory is reachable. Discovery begins at the selected root's entry point and loads only relevant leaves; repair active pointers after moves, and report pre-existing missing sources separately.
 
@@ -343,7 +337,7 @@ Use when the user asks to restore, resume, load context, or lists prior notes.
 
 ## Archiving short-term
 
-- When a branch merges or work is done, set `status: done` and move the file to `short-term/archive/`, keeping the full `<created-stamp>--<branch-slug>--<topic-slug>.md` name unchanged (the stamp is what keeps archive entries sortable and collision-resistant).
+- When work is complete, record the outcome and set `status: done`. Move the file to `short-term/archive/` only with explicit archive approval. Keep its full `<created-stamp>--<branch-slug>--<topic-slug>.md` name.
 - If a duplicate name still exists in archive (same branch+topic captured and archived twice at the same minute-precision stamp), suffix `--<n>` (e.g. `--2`) rather than a date — the stamp already encodes the date.
 - Never delete short-term files; archive only. The archive is the audit trail for later dream cycles.
 

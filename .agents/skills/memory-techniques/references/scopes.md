@@ -13,7 +13,7 @@ Choose the narrowest correct audience **before** resolving a path or searching. 
 | Project knowledge | Non-sensitive, reusable project conventions and approved knowledge; intended for source control | Current Git root | Direct `<git-root>/.agents/memories/` |
 | Shared global | Learnings explicitly intended to be shared across harnesses and projects | Explicit shared audience | Shared-global directory in the same external store |
 | Harness global | Learnings/preferences applicable across projects within one harness; not automatically every harness | Stable harness ID | External capability or direct external directory |
-| Repository private | Sensitive repo-specific context, account/environment facts; not a substitute for committing pure project knowledge | Stable `repo_id` | External capability or direct external directory |
+| Repository private | Sensitive repo-specific context, account/environment facts, and durable specs the project explicitly keeps in external memory | Stable `repo_id` | External capability or direct external directory |
 | Repository task | Requests, plans, role checkpoints, phases and consensus shared across harnesses for the same repo-task pair | `repo_id` + immutable `task_id` | External capability or direct external directory |
 | Harness session | Cumulative request history, Mermaid Kanban entry point, task/team links and quorum discussion | Originating `harness` + `session_id` | External capability or direct external directory; resolve first for session request tracking |
 

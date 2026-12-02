@@ -34,11 +34,11 @@ The coverage verdicts are a point-in-time assessment. "Repo home today" paths ha
 | Technique | Source family | Repo home today | Coverage | Prompt-level takeaway |
 |---|---|---|---|---|
 | Spec-as-docs | Karpathy-style agent ops | `working-principles` planning, `code-craft` acceptance/evidence, `team-operating-model` slicing | **Strong** (historical verdict) | Keep useful intent, constraints and behavior durable; formal specs are optional. |
-| Context-as-wiring-diagram | Karpathy / context eng. | `docs/.../skill-composition.md`, `AGENTS.md` hierarchy, `codebase-exploration` maps | **Partial** | Prefer a small map of systems + handoffs over dumping files; treat wiring as first-class context. |
+| Context-as-wiring-diagram | Karpathy / context eng. | `docs/.../skill-composition.md`, `AGENTS.md` hierarchy, `investigation` (code exploration) maps | **Partial** | Prefer a small map of systems + handoffs over dumping files; treat wiring as first-class context. |
 | Multi-agent panels | Karpathy / Anthropic parallelization | `team-operating-model` deliberation, `reviewer` | **Strong** | Independent lenses beat one overloaded monologue; synthesize, don’t average. |
 | ACI (Agent–Computer Interface) | Anthropic *Building effective agents* | Tool docs in harness; `subagent-dispatch` pillars; partial in skill templates | **Partial** | Design tools/skills like junior-dev APIs: clear names, absolute paths, poka-yoke, minimal overlap. |
 | Evaluator–optimizer loop | Anthropic workflows | `team-operating-model` delivery path, `reviewer` + `rules/evidence.md`, testing reference in code-craft | **Partial** | Separate *generate* from *score against criteria*; loop only when criteria are objective. |
-| Just-in-time context | Anthropic context eng. | `codebase-exploration` progressive load; skill progressive disclosure | **Strong** | Hold identifiers (paths, queries); load detail on demand; hybrid: small always-on index + JIT leaves. |
+| Just-in-time context | Anthropic context eng. | `investigation` (code exploration) progressive load; skill progressive disclosure | **Strong** | Hold identifiers (paths, queries); load detail on demand; hybrid: small always-on index + JIT leaves. |
 | Context compaction | Anthropic context eng. | Memory dream cycle; subagent return summaries | **Partial** | Summarize high-fidelity before window rot; clear stale tool results; keep decisions + open bugs. |
 | Structured note-taking | Anthropic agentic memory | `memory-techniques` skill (short-term / long-term) | **Strong** | Persist NOTES outside the window; re-read after compaction/session reset. |
 | Trajectory awareness (STAPO analog) | STAPO arXiv:2607.04963 | Implicit in long sessions; no explicit mid-trajectory restatement | **Gap** | Re-anchor goal + history at uncertain steps; penalize “forgetting the thread.” |
@@ -52,7 +52,7 @@ The coverage verdicts are a point-in-time assessment. "Repo home today" paths ha
 
 ### Karpathy-style frameworks
 
-1. **Spec-as-docs** — Preserve acceptance criteria, interfaces and non-goals where useful beyond chat. Current owners are `brainstorming` for product intent, `architecture-design` for technical constraints, and `code-craft` for acceptance behavior/evidence; `working-principles` supplies lightweight discovery and planning.
+1. **Spec-as-docs** — Preserve acceptance criteria, interfaces and non-goals where useful beyond chat. Current owners are `research-discovery` (ideation) for product intent, `architecture-design` for technical constraints, and `code-craft` for acceptance behavior/evidence; `working-principles` supplies lightweight discovery and planning.
 2. **Context-as-wiring-diagram** — Before deep file reads, produce a small diagram/map: modules, data ownership, call edges, skill handoffs. Prefer that map as context over raw dumps.
 3. **Multi-agent panels** — Parallel specialized roles (product, arch, security, adversarial) with a synthesis step. Now under `team-operating-model` deliberation modes.
 
@@ -84,7 +84,7 @@ The coverage verdicts are a point-in-time assessment. "Repo home today" paths ha
 | G3 | ACI not named in skill/tool authoring | Skill authors under-document tools | `skill-author` + `subagent-dispatch` refs |
 | G4 | Evaluator–optimizer not a first-class *named* loop outside tests | Subjective “looks good” reviews | Link `team-operating-model` delivery + `reviewer` criteria-first |
 | G5 | Thought-graft / branch contrast not templated | Parallel agents waste successful reasoning | `team-operating-model` deliberation synthesis template |
-| G6 | Wiring-diagram artifact optional | Agents dump files instead of maps | `codebase-exploration` report templates (already partial) |
+| G6 | Wiring-diagram artifact optional | Agents dump files instead of maps | `investigation` (code exploration) report templates (already partial) |
 | G7 | RAPO-style **step-level** retrieval weak | Session digests too coarse | `memory-techniques` recall templates: “similar incident steps” |
 
 Non-goals for skill work:
@@ -108,9 +108,9 @@ Originally ordered for a future implementation slice. **P1–P7 are now material
 | P4 | Compaction + note re-injection checklist in memory refs | M | G2 | **Done** — memory refs now define context compaction use |
 | P5 | Branch-graft synthesis section (now in team-operating-model) | M | G5 | **Done** — shared branch-graft protocol added for synthesis conflicts |
 | P6 | Step-level “similar trace” recall template in memory | M | G7 | **Done** — Recall can query prior incidents by step/blocker/recovery shape |
-| P7 | Optional “wiring diagram” first deliverable in codebase-exploration | S | G6 | **Done** — architecture-map template is now the default system-understanding deliverable |
+| P7 | Optional “wiring diagram” first deliverable in the code exploration branch of `investigation` | S | G6 | **Done** — architecture-map template is now the default system-understanding deliverable |
 
-Implementation order shipped: **code-craft** → **bounded-iteration/reviewer** (iteration since merged into **team-operating-model**) → **skill-author** → **memory** → **multi-perspective-deliberation** (since merged into **team-operating-model**) → **codebase-exploration**.
+Implementation order shipped: **code-craft** → **bounded-iteration/reviewer** (iteration since merged into **team-operating-model**) → **skill-author** → **memory** → **multi-perspective-deliberation** (since merged into **team-operating-model**) → **codebase-exploration** (now the code exploration branch of **investigation**).
 
 ---
 

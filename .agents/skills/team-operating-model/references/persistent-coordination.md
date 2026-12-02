@@ -65,6 +65,10 @@ Preserve all prior bytes. Do not rewrite earlier checkpoints. Failed capture →
 `CHECKPOINT_PENDING`; no substantive continuation until recovery is authorized.
 Read-only artifact reviewers may write only explicitly permitted own-role memory.
 
+## Periodic monitoring
+
+When periodic monitoring is requested, assign one owner and record the target, interval, endpoint, last observation, outstanding timer identifier, and next check due in the existing task checkpoint. Apply this periodic-check contract: arm the wait or supported background timer **before** returning to other work, consume each result, and rearm while monitoring remains in scope. Bounded sleeps/simple shell checks use native background execution with completion notifications; substantive check reasoning may use a permitted worker, but waiting stays in a command. Do not assume another teammate is checking, or claim monitoring continues after losing its wake-up mechanism.
+
 ## Shared proportionate plans
 
 Plans are jointly crafted by appropriate roles and versioned by primary.

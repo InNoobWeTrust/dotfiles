@@ -1,6 +1,6 @@
 ---
 name: talent-screening
-description: "Use this skill to screen CVs, evaluate candidates, and run professional OSINT verification against a job description. Activate when analyzing resumes, verifying candidate histories, assessing hiring risks, or mapping market roles — even when the user frames it as \"review these applications\" rather than explicit screening terminology."
+description: "Screen CVs, evaluate applicants, verify professional history or map market roles against a job description using public evidence."
 ---
 
 # Talent Screening

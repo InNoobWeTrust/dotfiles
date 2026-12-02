@@ -49,8 +49,9 @@ trigger: always_on
   one line; no unrelated retrofit or generated-file edits. Verify source/callers
   before trusting the map; a header does not establish codebase integrity.
 - **Map behavior before implementing or testing it.** For new or changed behavior,
-  update the affected branch in the owning README: link the original requirement,
-  distinguish agreed rules from open choices, and show the observable outcome.
+  distinguish agreed rules from open choices and map the observable outcome to
+  its source in the owning README. For private requirements, keep the full map
+  with the spec and include only what the README audience is authorized to see.
   Parent READMEs link to the owner; choose module boundaries by responsibility,
   not one directory per diagram box. If plausible answers differ materially,
   return that branch and one example that distinguishes them to the user before
@@ -92,7 +93,7 @@ trigger: always_on
   retain it only if you can name the prior user instruction or confirmed contract,
   the critical invariant or user-visible end-to-end journey it establishes, and
   the regression existing checks would miss. Record that chain in the owning
-  README's [test map](../skills/code-craft/references/testing.md#readme-test-map)
+  audience-appropriate [test map](../skills/code-craft/references/testing.md#readme-test-map)
   before writing or delegating the scenario; no unmapped retained tests.
   A map entry, agent plan or worker consensus grants no authority. A new
   expected behavior, acceptance condition or execution target needs the user's

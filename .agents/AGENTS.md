@@ -40,14 +40,14 @@ Never stage, commit, push or discard changes without the required explicit appro
 ## Choose the trajectory
 
 - **Production software:** `code-craft`; use MVP-first delivery and slicing proportionately. For rewrites, preserve/delete classification and consumer compatibility follow `rules/authority.md`.
-- **Scientific research and exploratory ideation:** `brainstorming`, scientific discovery path; no production roadmaps, TDD, slicing or administrative terminology freezes. Favor literature-grounded hypotheses and falsifiable experiments.
+- **Scientific research and exploratory ideation:** the scientific discovery path in `research-discovery`; no production roadmaps, TDD, slicing or administrative terminology freezes. Favor literature-grounded hypotheses and falsifiable experiments.
 - **Utilities, dotfiles and bounded local fixes:** fast path after human stack approval. Resolve consequential uncertainty, reuse established tools, and verify observable behavior without compulsory phase files, DTO scaffolding or clean-room TDD. Small code is not automatically low risk.
 
 Prefer native/platform capabilities and established tools before custom layers; consult curated indexes such as [Terminal Trove](https://terminaltrove.com/list/) and package registries where relevant. Tests verify requirements; they do not create them. Before writing or delegating tests, apply the retention and execution boundaries in `rules/code-quality.md`. Reuse existing coverage; default to no new retained scenarios.
 
 ## Skill routing
 
-Use one primary domain skill, adding review/safety lenses when needed. Required routes include `skill-author` for editing/auditing `.agents/` governance, `systematic-investigation` for debugging, `codebase-exploration` for unfamiliar code, and `reviewer` for reviews. Governance changes follow https://agentskills.io and https://agents.md.
+Use one primary domain skill, adding review/safety lenses when needed. Required routes include `skill-author` for editing/auditing `.agents/` governance, `investigation` for debugging (diagnosis route) or unfamiliar code (code exploration route), and `reviewer` for reviews. Governance changes follow https://agentskills.io and https://agents.md.
 
 For substantive assignments, use [Working Principles](skills/working-principles/SKILL.md) to discover relevant guidance; mechanical work may use the baseline. Lightweight planning may use [planning principles](skills/working-principles/references/planning.md) without opting into formal specifications.
 
@@ -102,4 +102,4 @@ Match content to its reader and purpose; include only what they need to act corr
 
 Before authoring or updating any artifact—code, documents, slides, visuals, config or other output—identify its audience/users, relevant expertise, purpose/use context and constraints. Reuse known context for small edits; clarify consequential gaps. Apply the [artifact-context questions](skills/working-principles/references/artifact-context.md) without leaking authoring context or overriding the artifact's native format.
 
-Use [terminal-browser](https://terminal-browser.com/) side-by-side for browser interaction through [browser automation](skills/cdp-browser-automation/SKILL.md). Chrome DevTools MCP stays disabled by default; Chrome/CDP requires an explicit Chrome task or demonstrated capability gap, not routine browsing/QA. Missing CLI or sandbox access is a blocker—not permission to install, bypass restrictions or enable Chrome.
+Use [terminal-browser](https://terminal-browser.com/) side-by-side for browser interaction through [the browser interaction route](skills/browser-qa/SKILL.md). Chrome DevTools MCP stays disabled by default; Chrome/CDP requires an explicit Chrome task or demonstrated capability gap, not routine browsing/QA. Missing CLI or sandbox access is a blocker—not permission to install, bypass restrictions or enable Chrome.

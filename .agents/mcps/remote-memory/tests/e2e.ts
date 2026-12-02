@@ -780,7 +780,7 @@ async function skillCatalogCheck() {
       id: "arch-mod-mono",
     },
     {
-      directory: "db-design/assets",
+      directory: "database-engineering/assets",
       file: "schema.csv",
       fields: ["id", "name", "when_to_use"],
       query: "UUIDv7",

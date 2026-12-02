@@ -22,5 +22,5 @@ trigger: model_decision
   Missing tooling/packages is a reported blocker, not permission to install,
   upload to a cloud converter or silently substitute formats.
 
-Methods: [Document format selection](../skills/doc-craft/references/document-formats.md),
-[Typst workflow](../skills/doc-craft/references/typst-workflow.md).
+Methods: [Document format selection](../skills/technical-communication/references/document-formats.md),
+[Typst workflow](../skills/technical-communication/references/typst-workflow.md).

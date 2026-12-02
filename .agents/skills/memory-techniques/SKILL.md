@@ -1,6 +1,6 @@
 ---
 name: memory-techniques
-description: Save, restore and manage scoped agent memory, task plans, role checkpoints and consensus. Use for explicit capture/recall, preferences or sourced lessons, and requested consolidation/eviction. Project knowledge stays in .agents/memories; prefer external memory for short-lived or sensitive context, with direct Markdown management and no MCP dependency.
+description: "Capture, recall or manage scoped memories, preferences, task plans and role checkpoints. Use for requested consolidation or eviction and for restoring previous work."
 metadata:
   prototype-scope-revised: "2026-10-16"
   review-task: "Inspect the next 1–2 cross-harness uses."
@@ -8,13 +8,13 @@ metadata:
 
 # Memory Techniques
 
-Agent working memory, execution tracking, consensus and consolidated knowledge. Human-facing documentation belongs in `docs/`, not here.
+Agent working memory, execution tracking, consensus and project knowledge. Projects may designate memory as the authoritative home for a capability spec.
 
 ## Hard rules
 
 1. Short-term sources/history and checkpoints are unbounded and append-only during a session. Board diagrams, current status/owner and link indexes are rebuildable, mutable projections; record supporting events first. Long-term is size-limited and grows only through requested consolidation with human approval.
 2. Consolidation, eviction, archive and long-term writes are proposals until explicitly approved. Capturing a task, completion, context pressure, age or size never triggers a dream cycle.
-3. Agent coordination/plans belong in the correctly scoped memory root, never `docs/`. Reusable non-sensitive project knowledge belongs in `<git-root>/.agents/memories/`; sensitive repo information and raw task/session context stay outside the repository.
+3. Agent coordination/plans belong in the correctly scoped memory root, never `docs/`. Keep reusable knowledge intended for Git in `<git-root>/.agents/memories/`. Keep sensitive repo information and raw task/session context outside the repository.
 4. Markdown with YAML frontmatter is authoritative, human-traceable and directly editable. Disposable search indexes are not memory authority. Text being Git-compatible does **not** authorize committing private memory.
 
 Before any read/write load [Hierarchy and storage](references/hierarchy-and-storage.md) and [Scopes](references/scopes.md). Resolve scope first; do not silently fall back to another directory.
@@ -42,7 +42,7 @@ An accepted task (`accepted_by_user: true`) plus an explicit consolidation reque
 | Pure project knowledge intended for source control | Direct `.agents/memories/` |
 | Global learning explicitly shared across harnesses | Shared-global audience in the same external store |
 | Cross-project learning for one harness | Harness-global external memory |
-| Sensitive repo-specific context | Repository-private external memory |
+| Sensitive repo context or a spec explicitly assigned to external project memory | Repository-private external memory |
 | Task request/plan/roles/phases/consensus across harnesses | External repo-task pair |
 | Cumulative requests, session Kanban, task/team links and quorum scratchpad | External originating harness-session pair; resolve before linked task roots |
 
