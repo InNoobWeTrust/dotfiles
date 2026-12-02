@@ -92,7 +92,9 @@ Suitability inspection, including reading `SKILL.md`, does not activate a workfl
 
 ## Code exploration retrieval
 
-When locating or tracing code, prefer the most efficient available capability suited to the question over opening files directly: use LSP symbols, definitions and references for semantic navigation; AST matching for structural patterns; and scoped path/text search for literal names, strings or paths. Read files when those capabilities are unavailable or unsuitable, or when their bounded results cannot provide needed implementation or wiring context. Do not force failed calls or treat tool output as complete behavioral proof. Do not install tools or use language-server rename/format during read-only exploration. For this installation's LSP/AST capability details, see `mcps/lsp/README.md`; the workflow remains usable through other existing authorized capabilities.
+Before locating or tracing code, check which language-server (LSP) capabilities are available in the current session for the target language and workspace. Use the session’s tool list or discovery mechanism; don’t assume an LSP tool is present or absent. Reuse that check unless the session, language, or workspace changes. Delegated workers should check their own tool access rather than assume they have the parent’s.
+
+When available, prefer LSP for questions about code structure and relationships: listing a file’s symbols, jumping to a definition, or finding references and callers—even when you know the exact spelling. Read the relevant source for context. Use text search for literal strings, paths, configuration keys, and prose; prefer syntax-aware search for structural patterns. If LSP is unavailable, unsupported, or gives incomplete results, fall back to scoped search and reads. Don’t install or reconfigure tools just to satisfy this rule.
 
 ## Reader and browser defaults
 
