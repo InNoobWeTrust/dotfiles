@@ -68,10 +68,7 @@
     "openrouter/nvidia/nemotron-3.5-super-vl:free",
     "openrouter/particle-ai/particle-1:free",
     "openrouter/recursive/flint-v1.0:free",
-    "radius/recursive/flint",
-    "ckey/forbiddengun/glm",
-    "ckey/forbiddengun/deepseek",
-    "ckey/forbiddengun/qwen"
+    "radius/recursive/flint"
   ],
   "defaultProvider": "openai",
   "defaultModel": "gpt-6.2-astra",

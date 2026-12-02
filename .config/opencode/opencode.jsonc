@@ -67,92 +67,74 @@
       },
     },
   },
-  "providers": {
-    "ckey": {
-      "name": "CKey",
-      "package": "@opencode/ai/providers/anthropic",
-      "settings": {
-        "baseURL": "https://api.xah.io/v1",
-        "apiKey": "{env:CKEY_API_KEY}",
-        "modelsDiscovery": {
-          "enabled": true,
-          "modelInfoFormat": "models.dev",
-          "models": {
-            "excludeRegex": [
-              "(?i)image",
-              "(?i)veo",
-              "(?i)seedance"
-            ]
-          }
-        },
-      },
-      "env": [
-        "CKEY_API_KEY",
-      ],
-      "models": {
-        "forbiddengun/gemini": {
-          "capabilities": {
-            "input": [
-              "text",
-              "image",
-              "video",
-              "audio",
-              "pdf",
-            ],
-            "output": [
-              "text",
-            ]
-          },
-          "limit": {
-            "context": 1048576,
-            "output": 65536,
-          },
-        },
-        "forbiddengun/glm": {
-          "capabilities": {
-            "input": [
-              "text",
-            ],
-            "output": [
-              "text",
-            ]
-          },
-          "limit": {
-            "context": 1000000,
-            "output": 131072,
-          },
-        },
-        "forbiddengun/deepseek": {
-          "capabilities": {
-            "input": [
-              "text",
-            ],
-            "output": [
-              "text",
-            ]
-          },
-          "limit": {
-            "context": 1000000,
-            "output": 384000,
-          },
-        },
-        "forbiddengun/qwen": {
-          "capabilities": {
-            "input": [
-              "text",
-            ],
-            "output": [
-              "text",
-            ]
-          },
-          "limit": {
-            "context": 1000000,
-            "output": 64000,
-          },
-        },
-      },
-    },
-  },
+  //"providers": {
+  //  "ckey": {
+  //    "name": "CKey",
+  //    "package": "@opencode/ai/providers/anthropic",
+  //    "settings": {
+  //      "baseURL": "https://api.xah.io/v1",
+  //      "apiKey": "{env:CKEY_API_KEY}",
+  //      "modelsDiscovery": {
+  //        "enabled": true,
+  //        "modelInfoFormat": "models.dev",
+  //        "models": {
+  //          "excludeRegex": [
+  //            "(?i)image",
+  //            "(?i)veo",
+  //            "(?i)seedance"
+  //          ]
+  //        }
+  //      },
+  //    },
+  //    "env": [
+  //      "CKEY_API_KEY",
+  //    ],
+  //    "models": {
+  //      "forbiddengun/glm": {
+  //        "capabilities": {
+  //          "input": [
+  //            "text",
+  //          ],
+  //          "output": [
+  //            "text",
+  //          ]
+  //        },
+  //        "limit": {
+  //          "context": 1000000,
+  //          "output": 131072,
+  //        },
+  //      },
+  //      "forbiddengun/deepseek": {
+  //        "capabilities": {
+  //          "input": [
+  //            "text",
+  //          ],
+  //          "output": [
+  //            "text",
+  //          ]
+  //        },
+  //        "limit": {
+  //          "context": 1000000,
+  //          "output": 384000,
+  //        },
+  //      },
+  //      "forbiddengun/qwen": {
+  //        "capabilities": {
+  //          "input": [
+  //            "text",
+  //          ],
+  //          "output": [
+  //            "text",
+  //          ]
+  //        },
+  //        "limit": {
+  //          "context": 1000000,
+  //          "output": 64000,
+  //        },
+  //      },
+  //    },
+  //  },
+  //},
   "permissions": [
     {
       "action": "*",
