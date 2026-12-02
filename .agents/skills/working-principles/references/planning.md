@@ -21,6 +21,13 @@ access boundary. Close with a short readback: what is fixed, what the agent can
 vary, where it may act, and what comes back. Do not reopen settled choices; if
 there is no material gap, proceed to the agreed endpoint.
 
+For a material behavior ambiguity, make the reverse interview concrete: show
+only the affected README branch, label the open decision, and give one situation
+where the alternatives produce different visible outcomes. Ask which outcome
+is intended, not whether the whole diagram “looks right.” Leave that branch
+open until the builder decides; do not encode a provisional answer in code,
+tests or worker assignments. Continue settled work within the agreed endpoint.
+
 ## Validate understanding before action (source walkthrough)
 
 Before substantial implementation or a consequential choice, reconcile the

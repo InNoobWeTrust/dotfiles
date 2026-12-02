@@ -10,6 +10,10 @@ scope: Public operating analogies, prior agent panel synthesis, and an untested 
 
 [How the Grok team steers agent-built work](grok-team-working-process.md) follows a feature from a human reference video to a running prototype and examines which review decisions the team moved into its framework. It asks an earlier question than routing: how can the builder choose where work comes back **before** an agent makes an assumption?
 
+[Formal verification: give the agent a property, not a license to invent one](formal-verification.md) traces a concurrency bug through a released QMD model and asks which decisions still belong to the builder even when a machine can check the answer.
+
+[Behavior maps as a working agreement](behavior-maps.md) compares practitioner methods for choosing the right diagram, separating open questions from agreed rules, and linking a changed README branch to behavior-level examples without multiplying tests.
+
 ## What the sources support
 
 | Source | What it says | Analogy worth testing |

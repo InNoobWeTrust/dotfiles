@@ -25,7 +25,7 @@ For a requested cold-reader / “Goldfish” review, apply [fresh-context review
 
 ## Four prompt pillars
 
-1. **Precise scope**: carry the original intent or source, reserved decisions, and agreed return point into every assignment and resumed handoff. Label proposed methods as proposals. The worker’s endpoint may be narrower, never broader; returning a result is not permission for the primary to advance past the builder’s endpoint.
+1. **Precise scope**: carry the original intent or source, reserved decisions, and agreed return point into every assignment and resumed handoff. For changed behavior, point to the owning README branch and identify which outcomes are agreed and which remain open. Workers may illustrate alternatives, not implement or test an unresolved outcome. Label proposed methods as proposals. The worker’s endpoint may be narrower, never broader; returning a result is not permission for the primary to advance past the builder’s endpoint.
 2. **Structured output**: a task-appropriate result with observed evidence, obstacles, uncertainty, and completion state; the five-section report below is the default, not mandatory headings for a compact execution receipt.
 3. **Obstacle reporting**: workarounds, environment quirks, and failed dependencies, or `NONE`.
 4. **Allowed actions**: explicit READ, WRITE, RUN, forbidden-action, and network boundaries, including the allowed targets and effects inherited from the parent assignment. This is a soft prompt contract; use environment permissions for hard isolation.

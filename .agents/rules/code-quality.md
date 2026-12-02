@@ -48,6 +48,15 @@ trigger: always_on
   responsibilities, dependencies or consumer flows change. Tiny files need only
   one line; no unrelated retrofit or generated-file edits. Verify source/callers
   before trusting the map; a header does not establish codebase integrity.
+- **Map behavior before implementing or testing it.** For new or changed behavior,
+  update the affected branch in the owning README: link the original requirement,
+  distinguish agreed rules from open choices, and show the observable outcome.
+  Parent READMEs link to the owner; choose module boundaries by responsibility,
+  not one directory per diagram box. If plausible answers differ materially,
+  return that branch and one example that distinguishes them to the user before
+  coding, testing or delegating implementation of it. A sketch is not approval.
+  See [Behavior and acceptance](../skills/code-craft/references/testing.md#behavior-and-acceptance).
+  Apply prospectively; an unchanged contract needs no redraw or retrofit.
 - **Structure before volume:** Before generating new or changed capabilities,
   file groups or runtime/trust boundaries, settle a concrete **structure plan**
   (file homes, responsibilities/layers, public surface, allowed dependency edges,

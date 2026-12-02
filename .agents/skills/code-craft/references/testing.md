@@ -6,6 +6,22 @@ weaken or bypass them without explicit user authorization.
 
 ## Behavior and acceptance
 
+Use the owning README as the working agreement for new or changed behavior.
+Link to the requirement and show the relevant actor, event and observable
+outcome. Use a statechart for lifecycle transitions, a decision table for
+combinations of conditions, or a sequence for ordering across owners. A simple
+invariant can be a sentence. At each level show only the decisions it owns;
+link to the next level for detail rather than duplicating the map.
+
+Mark unresolved outcomes as questions, not expected results. After agreement,
+connect the rule to the README test map below. A BDD example distinguishes an
+observable outcome from a plausible wrong one; it need not specify method calls,
+storage choices or UI click sequences unless those are part of the contract.
+One diagram edge does not imply one new test. Reuse coverage first. At handoff,
+compare observed behavior with the agreed branch and name any gap; do not
+redraw the agreement to match unexpected code. For a behavior-preserving
+refactor, update stale links if necessary, not the model or suite by default.
+
 For acceptance criteria, user stories or BDD examples, establish the actor,
 preconditions, action and externally observable outcome. Include meaningful
 negative paths, permissions, invalid inputs and recovery where relevant. Use
