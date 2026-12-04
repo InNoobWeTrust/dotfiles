@@ -1,7 +1,7 @@
 ---
 audience: Maintainers extending or wiring the remote-memory MCP
 purpose: Document the actual resolver/search APIs, boundaries and verification
-scope: Scoped external-memory resolution plus read-only BM25 index/search; no file management
+scope: External memory and project scratchpad resolution, plus read-only BM25 index/search
 ---
 
 # remote-memory MCP
@@ -11,12 +11,20 @@ external memory scope so the agent reads, edits and manages Markdown/YAML there 
 never writes memory files (only its own scope metadata on creation). Tracked project knowledge is read directly at
 `<git-root>/.agents/memories`. A project that keeps its specs in external memory uses the existing
 `repository` scope. Task plans and checkpoints use the `task` scope.
+Use `resolve_scratchpad` for disposable files that agents working on the same repository can reuse.
 
 ```text
 agent → resolve_root(scope, identities) → absolute path (+ .scope.md on create)
+agent → resolve_scratchpad(repo_id, create?) → absolute path in the user cache
 agent → index/search(target) → in-process MiniSearch BM25+ ranking + csv-parse CSV parsing
      ← counts/skips/paths or BM25 results ← fresh in-memory corpus every call; no persistent index
 ```
+
+## Product documents
+
+- Current specifications: [Durable memory and search](docs/product/capabilities/memory-and-search.md) · [Project scratchpads](docs/product/capabilities/project-scratchpads.md)
+- [Settled decisions](docs/product/decisions.md) · [Scratchpad change (RM-01)](docs/product/changes/repository-scratchpads.md)
+- [Outcome roadmap and verification](docs/product/roadmap.md) · [Delivery board](docs/product/board.md)
 
 ## Run and verify
 
@@ -52,6 +60,27 @@ IDs match `[A-Za-z0-9][A-Za-z0-9._-]{0,127}`. Irrelevant identity fields are rej
 `.scope.md` (flat YAML: `schema_version`, `scope`, exactly the identity fields). Metadata is verified on
 every resolve/index/search call and mismatches fail closed; nonempty directories without metadata are
 never adopted.
+
+`resolve_scratchpad({repo_id, create?})` returns `{path, repo_id}` in both JSON text and
+`structuredContent`. Use the same caller-selected repository ID as for memory. For example, call
+`resolve_scratchpad({"repo_id":"dotfiles","create":true})`, then write temporary files directly in
+`structuredContent.path`. Omit `create` for lookup. A missing directory produces a tool error.
+Repeated creation preserves existing contents. Agents sharing the exact repository ID share the directory.
+On a case-insensitive filesystem, a request for `project` fails if `Project` already owns the directory.
+The cache may be cleared at any time. Store material needed for recovery in durable memory.
+
+The path is `$XDG_CACHE_HOME/agent-scratch/repos/<repo_id>`. An unset, empty or relative
+`XDG_CACHE_HOME` uses `$HOME/.cache`, which requires an absolute `HOME`. The cache directory
+is canonicalized, must belong to the process user, and must exclude group and other write access.
+Each directory below it on the scratchpad path must be an owned directory with mode 0700.
+Resolution rejects symlinks in these components and locations in Git worktrees. Only `create:true`
+creates missing directories. Scratchpad resolution uses its own cache namespace independently of
+`MEMORY_ROOT` and `XDG_DATA_HOME`.
+
+The stdio suite exercises discovery, lookup without creation, concurrent creation, content reuse
+and separation between IDs and durable memory. It verifies that lookup never returns another
+ID's directory, including for case-only variants. It checks the HOME fallback and rejects invalid inputs, unsafe permissions,
+symlinks and worktree locations.
 
 `index({target})` / `search({target, query?, limit?10, fields?, filters?})` — targets are exactly:
 `{kind:"memory", scope, ...identities, subdirectory?:"."}` (verified scope, Markdown only, `.scope.md`
@@ -133,11 +162,14 @@ deleted child process and are not replaced by a fake timer around synchronous wo
 
 No consolidation, hooks, reminders, sync, auth, cloud adapters, glob/grep, file management or persistent
 database. No score/boost/alias/shortcut parity with the older CLI catalog scripts; those scripts remain
-for specialized operations, and skills may prefer generic CSV search. `src/scopes/scope.ts` owns
-base/scope/metadata, `src/retrieval/corpus/corpus.ts` the bounded FS walk, change detection, chunking and
-strict CSV parsing, and `src/retrieval/engine.ts` the ephemeral MiniSearch BM25+ ranking and response
-validation. `src/protocol/contracts.ts` owns wire schemas, `src/protocol/targets.ts` resolves validated
-targets, `src/protocol/tools.ts` owns registration, and `src/server.ts` retains startup/lifetime composition.
+for specialized operations, and skills may prefer generic CSV search.
+
+For path resolution, see [Durable memory and project scratchpads](src/scopes/README.md).
+For tool registration, wire schemas and target selection, see [MCP tool interface](src/protocol/README.md).
+
+`src/retrieval/corpus/corpus.ts` owns the bounded FS walk, change detection, chunking and
+strict CSV parsing. `src/retrieval/engine.ts` owns ephemeral MiniSearch BM25+ ranking and response
+validation. `src/server.ts` handles startup and server lifetime.
 Startup loads the SDK before dynamically importing the engine;
 the [shared startup guard](../README.md#startup-coordination) also prevents competing MCP dependency
 loads from racing over Bun's cold cache.

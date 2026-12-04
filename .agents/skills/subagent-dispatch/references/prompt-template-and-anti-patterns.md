@@ -11,7 +11,7 @@ Populate the common fields below. Supply the completed contracts in the worker's
 | User requirements | Stable IDs, original sources, any supersessions or disputes, audience, prior knowledge, style, format and constraints. For a [dedicated conformance check](worker-contract.md#dedicated-user-requirement-conformance), include the full source range and baseline, artifact revision, prior receipt and changes. |
 | Code implementation only | Populate the [required unit payload](implementation-payload-and-preflight.md#required-unit-payload) and apply the [preflight](implementation-payload-and-preflight.md#preflight) for exactly one approved plan unit or bounded atomic patch. Resolve design and materialization choices before dispatch. |
 | Phased delivery only | Include the populated delivery contract or inline outcome, units, writable scope, evidence, stops and continuation state. Retain the contract's classifications, budgets, compromises and trajectory. Classify adjacent findings and report them without implementing them. |
-| Allowed actions | Specify READ, RUN, WRITE, network targets and forbidden operations. Keep destructive commands out of the default contract. |
+| Allowed actions | Name allowed READ/WRITE paths, RUN commands, and network destinations and operations, with their permitted effects or `NONE`. Bind writes to the approved spec/plan revision and unit (or approved inline contract); otherwise state `WRITE: NONE` or `no product writes` and name any permitted scratch outputs. List exclusions: no changes to approved specs, approval records, or evidence unless explicitly authorized, and no destructive commands by default. Give the stop and return point. |
 | Result | Supply the [report and relevant findings format](pillars-and-templates.md#pillar-2--structured-output-contract) or compact execution receipt. For phased work, classify each finding as Never Defer blocker, Must Ship defect, May Defer or Out of Scope. |
 | Incomplete handoff | Return `INCOMPLETE` with completed work, current location, remaining steps, evidence, blockers and next safe action. Identify a Never Defer blocker, remaining Must Ship work, or only deferred or out-of-scope items. |
 
@@ -86,12 +86,17 @@ Run through this before every delegated worker launch:
 
 ## Receiving Results
 
+Before a worker uses a shared workspace, record enough of its starting state for a reviewer to distinguish new changes from existing ones. This includes `WRITE: NONE` jobs: no product changes is an outcome to check. Use the revision and a proportionate record of staged, worktree and untracked state as relevant; do not copy unrelated private content into prompts. Give the unit's independent, read-only reviewer the original assignment, applicable approval, baseline and authorized access to the returned state. The primary checks that the reviewer's own actions stayed in scope; do not assign another reviewer merely to verify that read-only handoff. If the reviewer authored an unexpected change, it cannot clear its own change. Existing substantive challenge requirements still apply.
+
 When the delegated worker returns:
 
 1. **Check completion state** in the report or receipt. `INCOMPLETE` is an explicit partial result, not an automatic retry: continue only if the evidence is insufficient for the next decision.
-2. **Check obstacles and scope**. Retain relevant workarounds, input/environment mismatches, skipped checks, or boundary violations so they are not rediscovered; do not treat a completion marker as proof of contract compliance.
+2. **Check obstacles and scope**. Retain relevant workarounds, input/environment mismatches, skipped checks, or boundary violations; a completion marker is not proof of contract compliance.
+
+   Compare the returned state to the baseline and the prompt's limits, not just the worker's report or a diff filtered to allowed paths. Check additions (including untracked files), deletions, renames, staged changes and out-of-scope edits inside allowed files. For read-only jobs, distinguish any new product edit from existing or concurrent work. A clean diff says nothing about a command's external effects: check relevant execution or source receipts within the reviewer's read scope. Mark missing evidence or unclear attribution `UNVERIFIED`; resolve a confirmed crossing under step 5.
 3. **Check evidence and uncertainty**. Judge the return against acceptance criteria; inspect relevant underlying evidence when risk, contradictions, or missing diagnostics require it. Do not automatically reread every transcript or rerun every check. Low-confidence claims must be verified before acting on them.
    For implementation, compare actual dependency changes and call sites with the approved materialization choices and behavior evidence. Installed or imported-but-unused libraries do not satisfy reuse; unapproved substitutions/reimplementations fail acceptance even when tests pass. Missing reuse evidence remains UNVERIFIED.
+   For research requiring public sources, count only material actually retrieved and inspected as evidence; label bare links and unverified leads separately.
 4. **Challenge gate — route through independent reviewer before synthesis.**
    The host produced nothing, so agreement bias is the primary risk: you are primed to accept what the delegated worker returned. Before synthesizing for the user, route the output through a **separate** challenger agent using an available independent review capability with the appropriate lens. Do not self-review — delegate the challenge.
 
@@ -104,11 +109,9 @@ When the delegated worker returns:
 
    The challenger receives the delegated output as its artifact and the original task context. Its findings feed into step 6 synthesis. If the challenger identifies CRITICAL issues (false findings presented as blockers, or HIGH×HIGH complexity that is actually LOW×LOW), reject and re-scope the delegated work before synthesizing.
 
-5. **Reject unsupported claims or out-of-bounds work** if the following holds; repeat a handoff only when corrected work or missing evidence is needed for the next decision:
-    - The delegated worker broadened scope beyond what was described. _Detect this by checking whether findings reference files, URLs, or data sources not listed in the delegation prompt's context or Allowed Actions block._
-    - The delegated worker performed a forbidden action (e.g., wrote a file it was not allowed to touch).
-    - For a code implementer target: the worker executed more than the single selected unit, silently rescoped, touched anything outside the declared writable surface, or returned without a continuation state after hitting a stop condition. Treat these as `INCOMPLETE`; re-delegate with corrected unit boundaries only.
-    - The output format is missing or materially incomplete for the decision required.
+5. **Reject unsupported claims or out-of-bounds work.** Treat scope expansion, forbidden actions, or missing implementation continuation state after a stop as `INCOMPLETE`. Reject returns missing the evidence or format required for the decision. Repeat a handoff only when the next decision needs corrected work or missing evidence.
+
+   For a confirmed boundary crossing, the reviewer reports the expected limit versus the observed effect with concrete evidence and does not edit. The primary stops affected work and coordinates a targeted, authorized correction with the owner. Preserve pre-existing and concurrent work; do not silently expand scope or use destructive resets or rollbacks. Surface ambiguous ownership or irreversible effects rather than guessing at a repair. The reviewer rechecks the actual result before affected work resumes.
 6. **Treat results as internal evidence.** Do not paste worker prose or transcripts to the user and do not describe orchestration mechanics or chain-of-thought.
 7. **Explain a material choice before asking.** Apply the [decision brief and follow-up rules](pillars-and-templates.md#material-decision-brief-explain-before-question). Include challenge results, identifying unjustified complexity, downgraded or false findings, and severity changes.
 8. Record the agreed understanding and remaining uncertainties after the user answers.

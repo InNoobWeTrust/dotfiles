@@ -10,6 +10,8 @@ metadata:
 
 Choose the route by the result the requester needs. The author hands independent review to a separate assessor. If that assessor is unavailable, report the review as pending.
 
+**For code and design reviews, apply the [Ostrich principle](references/sub-reviewers/pragmatic-triage.md).** Use the agreed project stage, exposure and recovery expectations. A missing guard is not a defect by itself: show who can reach the failure today and what breaks. A real bug report is strong evidence, not a prerequisite. If the trigger has no credible current path or the existing error behavior is sufficient, omit it; don't turn it into a finding, a test request, a backlog item or a decision for the owner. If the change itself adds retries or layers solely for that hypothetical, recommend leaving them out. For a real risk, recommend the simplest sufficient response.
+
 | Requested result | Load |
 |---|---|
 | Findings or a verdict on a change, design, document, UI, infrastructure or investment memo | [Artifact review](references/artifact-review.md). Apply the artifact’s acceptance criteria and relevant lenses. An investment memo review needs the assessment and its assumptions. |

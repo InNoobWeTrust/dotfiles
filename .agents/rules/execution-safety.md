@@ -52,6 +52,10 @@ trigger: always_on
   values into output or log credentials. Placeholder templates, variable names
   and existence checks without values are allowed. Arrange secret entry outside
   model context; do not discover values yourself.
+- For disposable project files, prefer the available project scratchpad resolver
+  with the same stable repository ID used for memory. Use its returned cache
+  directory within the active filesystem permissions. Keep resumable plans,
+  Kanban boards and checkpoints in their assigned durable scopes.
 - Run custom scripts from approved scratch with declared ephemeral dependencies
   (`uv run --with`, `bun run`); inline custom scripts only when file tools are
   unavailable. Registry runners (`uvx`, `npx`, `bunx`) are for published packages.

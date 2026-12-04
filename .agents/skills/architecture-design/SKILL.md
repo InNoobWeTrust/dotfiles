@@ -15,12 +15,15 @@ Before designing, read [Architecture working principles](references/working-prin
 
 **Pre-design human gate:** read-only discovery/research may identify relevant
 repository/native/standard-library and established tools, APIs, versions/constraints,
-sources, alternatives and custom insufficiency. Present this stack and wait for
-explicit human approval before interfaces, schemas, module plans or prototypes.
+sources, alternatives and custom insufficiency. For source work, recommend a
+[layout convention](references/pattern-catalog.md#choosing-a-source-layout) with
+the stack and illustrate one file placement. Wait for explicit human approval
+of the combined proposal before interfaces, schemas, module plans or prototypes.
 Require task/scope, proposal revision and human receipt; primary/architect/tool
-approval is not a substitute. Reuse an unchanged same-task receipt; changed providers,
-material API/runtime constraints or custom exceptions need reapproval. Missing
-receipt/source/tool means affected design is `UNVERIFIED`, not custom-fallback authority.
+approval is not a substitute. Reuse an unchanged same-task receipt. A different
+layout convention, changed providers, material API/runtime constraints or custom
+exceptions need reapproval. Missing receipt/source/tool means affected design is
+`UNVERIFIED`, not custom-fallback authority.
 Backward compatibility is OFF unless actual root engineering docs affirmatively
 enable it with scope; unavailable root evidence is unknown. Preserve current task
 correctness, safety, data and recovery, not legacy contracts by default.
@@ -33,7 +36,7 @@ Deep detail lives in `references/`.
 | When | Load |
 |---|---|
 | Querying architecture pattern catalog / decisions via CLI | `references/pattern-catalog.md` |
-| Selecting an architecture pattern | `references/patterns/INDEX.md` → specific category |
+| Selecting a presentation or system architecture pattern | [Pattern index](references/patterns/INDEX.md) → specific category |
 | Modular Monolith & Bounded Context design | `references/patterns/modular-architecture.md` |
 | Operational Database Schema Design | Hand off schema-specific requirements and current constraints to a schema-design capability; require ER model, integrity/index decisions, migration compatibility and typed data contracts. If unavailable, keep those decisions explicitly unresolved. |
 | Analytical/scientific pipeline stack selection; inspectable DAGs or dataflow lineage | `references/dataflow-stack-selection.md` |
@@ -151,7 +154,7 @@ Default when nothing matches: **brownfield documentation**.
 
 ## Pattern Selection (Modular Monolith Default)
 
-When choosing an architecture pattern:
+When choosing a system topology:
 1. Default to **Modular Monolith** with DDD Bounded Contexts (`references/patterns/modular-architecture.md`) before breaking into premature microservices.
 2. Load `references/patterns/INDEX.md` to explore pattern categories.
 3. Query the architecture CSV catalog with an available BM25 search or CSV-aware query capability per `references/pattern-catalog.md`. Resolve catalog paths from the loaded bundle, retrieve bounded candidates, and check their constraints; do not load entire CSV files into context.

@@ -50,16 +50,22 @@ cannot unsend a customer message.
 - **Independent intent conformance:** The existing dedicated checker reconciles
   every cumulative original requirement with the current plan/result, including
   audience/style/format and constraints—not just the builder's summary. Use the
-  original requests and current plan, change and evidence to challenge suspect
-  routing labels as well as the result. Surface boundary crossings or missing
-  critical proof to the affected work owner and primary; stop the affected step
-  until the required route or check resolves it. Preserve unresolved dissent in
-  the handoff, even if the primary reported green.
+  action limits in the assignment prompt and the pre-work state to check the actual
+  changes and effects, including changes the author did not report. Flag the
+  specific path, hunk or effect that exceeded scope; distinguish it from work
+  already present or done concurrently. Report rather than editing the finding.
+  The primary coordinates an authorized, targeted correction and an independent
+  recheck before the affected work continues. Uncertain ownership is not a
+  license to revert someone else's work. Challenge claims that a material change
+  is routine; report missing critical proof to the work owner and primary and
+  block the affected handoff. Preserve unresolved dissent even after a green report.
 - **Behavior verification:** Assign responsibility for critical positive, failure
   and distinguishing-case proof. Use a separate verifier where required by the
   contract or consequences; the builder's assertion alone is not independent proof.
   One bounded existing QA assignment can cover compatible checking duties, without
   validating its own authored artifact or replacing mandatory independence.
+
+For requested web research, tie material factual claims to sources actually retrieved and inspected. A list of plausible links is not evidence. Check that the cited passage supports the claim; label inferences and unavailable evidence rather than reporting them as findings.
 
 Requirements, acceptance, scope and risk changes use the existing decision route.
 The delivery lead cannot suppress dissent. Specialist review is consequence-driven;
@@ -114,11 +120,12 @@ If unavailable, disclose the gap and do not relax established scrutiny. Product
 failures and false reviewer findings should inform authorized future evaluations;
 do not automatically capture private incidents, expand access or schedule jobs.
 
-Pilot a capability, not report volume. In the first one or two real deliveries,
-use the existing work record to tag owner interruptions: required approval, missing
+Carry out an approved correction; do not ask the owner to run an experiment in
+its place. When assessing real deliveries, use the existing work record to tag
+owner interruptions: required approval, missing
 eligible route, unresolved material evidence/risk, or avoidable routing error.
 Have the existing independent checker spot-check a small sample of choices labeled
-routine against the original sources and actual effects. Sampling is a pilot
+routine against the original sources and actual effects. Sampling is a learning
 check, never a substitute for full conformance or required reviews. Agents record
 what they can observe: owner review + repair time, late material misses, cycle time
 and cost. Use comparable work where available; leave unobserved measures unknown.

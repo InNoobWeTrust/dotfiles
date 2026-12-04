@@ -9,7 +9,7 @@ specification or team workflow; use the available dispatch capability for each l
 
 | Level | Settles | Typical artifact | Owner of approval |
 |---|---|---|---|
-| L0 Outcome + stack | Problem, success criteria, non-goals, tools/libraries, custom exceptions | Inline brief + stack proposal | **Human** (stack is always human-reserved) |
+| L0 Outcome + stack | Problem, success criteria, non-goals, tools/libraries, custom exceptions and, for source work, the layout convention with an example path | One combined stack proposal | **Human** |
 | L1 Architecture | Bounded contexts, components, dependency direction, consumer contracts | Boundary sketch / diagram / ADR if consequential | Eligible decision route or user |
 | L2 Structure | File homes, responsibilities, public surface, allowed edges, exemplar followed | Structure plan | Eligible decision route or user |
 | L3 Slice plan | Ordered, independently verifiable steps, ownership, acceptance, stops | Slice/phase checklist | Primary, after independent review |

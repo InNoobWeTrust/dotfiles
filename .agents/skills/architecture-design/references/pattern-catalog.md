@@ -8,6 +8,7 @@ To prevent mixing concerns across the codebase, patterns are partitioned across 
 
 | Concern Level | Governing Skill | Scope & Patterns Owned |
 |---|---|---|
+| **Presentation and source organization** | `architecture-design` | MVC, MVVM, Model–View–Presenter, VIPER and feature-based placement. |
 | **Macro / System Topology** (C4 L1–L3) | `architecture-design` | Hexagonal / Ports & Adapters, Modular Monolith, Microservices, CQRS, Event Sourcing, Transactional Outbox, Sagas, Strangler Fig, API Gateway, BFF, Anti-Corruption Layer. |
 | **Storage & Schema Design** | Schema-design capability | UUIDv7/ULID PK strategies, 1NF–3NF, indexes, constraints, compatibility-safe migrations, audit models. |
 | **Data Access & Session Lifecycle** | Data-access implementation capability | Unit-of-work boundaries, repository/session lifecycle, parameterized queries, aggregate sync, write idempotency. |
@@ -29,13 +30,39 @@ Select only the relevant CSV below, query required capabilities/use conditions, 
 
 | Domain | CSV under `assets/` | Purpose |
 |---|---|---|
-| **Patterns** | `architecture.csv` | Macro architecture patterns: Hexagonal, Modular Monolith, Clean, CQRS, Outbox, Sagas, Strangler Fig, API Gateway, BFF, Anti-Corruption Layer, Data Mesh. |
+| **Patterns** | [architecture.csv](../assets/architecture.csv) | System topologies, feature organization and presentation patterns. |
 | **Decisions** | `architecture-reasoning.csv` | Decision heuristics mapping operational requirements (read/write split, distributed transactions, legacy migration) to candidate architectures. |
 | **Traps** | `architecture-traps.csv` | Macro-architectural anti-patterns to avoid (distributed monolith, 2PC across microservices, shared domain bags, smart pipes/dumb endpoints). |
 
 ---
 
 ## 4. Offline Quick Reference
+
+### Choosing a source layout
+
+For a stack proposal, inspect the project's structure rules, framework file
+discovery and a comparable feature. Recommend the convention that lets a
+maintainer predict the home of the next change. Cite the exemplar or framework
+rule, then show one representative change with paths and responsibilities.
+Where source conventions conflict, describe the practical difference for the
+user to settle when approving the stack.
+
+For a UI, query `architecture.csv` for `paradigm=Presentation`. The four rows
+include fit, costs and example files. Adapt their illustrative names to the
+project. A presentation pattern can organize roles inside a feature or use
+framework-required directories. The underlying examples come from
+[Rails](https://guides.rubyonrails.org/getting_started.html#crud-actions),
+[.NET MAUI](https://learn.microsoft.com/en-us/dotnet/architecture/maui/mvvm),
+[GWT](https://www.gwtproject.org/articles/mvp-architecture.html) and the
+[original VIPER article](https://www.objc.io/issues/13-architecture/viper/).
+
+For a headless service, CLI or library, start with a feature or capability when
+the project and framework leave placement open. For example, a Go CLI can
+parse flags in `cmd/invoice/main.go` and call the calculation in
+`internal/invoice/total.go`. A fix to an existing one-file utility can stay
+in that file. Apply the approved convention to files in scope.
+
+### System and feature patterns
 
 - `arch-vsa`: **Vertical Slice Architecture** — Co-locate handlers, DTOs, and queries per feature; avoid layer-hopping.
 - `arch-hex`: **Hexagonal / Ports & Adapters** — Core domain isolated from frameworks and persistence; driving/driven ports.

@@ -27,7 +27,7 @@ Workers use available working-style guidance to interpret the request, inspect a
 
 The main agent may provide a reference, a short direction such as “skeptical and evidence-first,” or no personality direction. All three are valid. Do not require copied baseline or specialist paragraphs in every request, turn a title into claimed expertise, or conflate personality with authority. Domain workflows and safety gates retain their own triggers.
 
-Select a currently exposed model route for capability and effort, independently of the assignment's working-principle identity and independently of the primary's provider family. For independent evidence (challenge, second opinion, retry after failure) the route must come from a different provider family than the producer. Descriptions are selection guidance, not proof of availability or expertise. Check each route's native permissions; an edit-capable route does not authorize edits in a read-only research/review assignment. Preserve native deny rules and use supported native restrictions when hard read-only isolation is required. Model capability and style selection never grant task authority.
+Select a currently exposed model route for capability and effort, independently of the assignment's working-principle identity and independently of the primary's provider family. For independent evidence (challenge, second opinion, retry after failure) prefer another model family to reduce shared blind spots; a separate qualified instance of the same family is acceptable. Descriptions are selection guidance, not proof of availability or expertise. Check each route's native permissions; an edit-capable route does not authorize edits in a read-only research/review assignment. Preserve native deny rules and use supported native restrictions when hard read-only isolation is required. Model capability and style selection never grant task authority.
 
 ## Discovery access
 
@@ -91,8 +91,7 @@ No automatic promotion or claim of runtime enforcement.
 conformance checking. Assign a dedicated read-only subagent job, separate from
 the primary and anyone authoring the checked artifact. One checker covers all
 requirements; do not create an agent per point or an always-running monitor.
-This is a job identity, not a prescribed model/personality. Retain the existing
-different-provider-family rule for independent evidence and all launch limits.
+This is a job identity, not a prescribed model/personality. Prefer a different model family when practical. All launch limits still apply.
 
 ### Inputs and cumulative baseline
 

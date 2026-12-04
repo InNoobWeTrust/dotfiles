@@ -1,6 +1,6 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
-  "lastChangelogVersion": "1.7.0",
+  "lastChangelogVersion": "1.8.0",
   "packages": [
     "npm:@kkkiio/pi-web-ui",
     "npm:@tintinweb/pi-subagents"
@@ -67,7 +67,7 @@
     "openrouter/nvidia/nemotron-3.5-lightning:free",
     "openrouter/nvidia/nemotron-3.5-super-vl:free",
     "openrouter/particle-ai/particle-1:free",
-    "openrouter/recursive/flint-v1.0:free",
+    "openrouter/~recursive/flint-latest:free",
     "radius/recursive/flint"
   ],
   "defaultProvider": "openai",

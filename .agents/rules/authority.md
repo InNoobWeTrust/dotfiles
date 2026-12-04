@@ -70,14 +70,18 @@ Missing proposal, validation or authority blocks affected work as `INCOMPLETE`; 
 failure never enables ineligible ordinary judgment; advice or estimates grant no permission.
 Deterministic facts and operations need no consultation.
 
-**Human stack gate.** Before any design or implementation, research
-repository/native/standard-library and established solutions, present the relevant stack and
-justified custom exceptions, then wait for explicit human approval. Read-only discovery,
-diagnosis, research and review may precede approval; interfaces, schemas, module designs and
-prototypes may not. A small or prose-only task may use a concise no-new-dependencies proposal,
-but is not exempt. Record task/scope, proposal revision and the user's approval source; reuse
-only while unchanged. Changed providers, material API/runtime constraints or custom exceptions
-need reapproval; AFK needs approved fallbacks or must halt. Missing evidence is `UNVERIFIED`,
+**Human stack gate.** Before design or implementation, research repository, native,
+standard-library and established solutions. Present the stack and justified custom
+exceptions together with the recommended source layout when the task touches code.
+Show why that convention fits and where one representative change belongs. The
+[architecture pattern catalog](../skills/architecture-design/references/pattern-catalog.md#choosing-a-source-layout)
+can inform that recommendation. The user can adjust either choice before approving the
+combined proposal. Read-only discovery, diagnosis, research and review may precede
+approval. Detailed module designs, interfaces, schemas and prototypes follow approval.
+A small or prose-only task may use a concise no-new-dependencies proposal. Record
+task/scope, proposal revision and the user's approval source. Reuse an unchanged approval.
+Changed providers, material API/runtime constraints, a different layout convention or
+custom exceptions need reapproval. AFK needs approved fallbacks or must halt. Missing evidence is `UNVERIFIED`,
 not implicit approval. Use the [stack approval
 method](../skills/working-principles/references/stack-approval.md); the direction gate never
 replaces this human gate.

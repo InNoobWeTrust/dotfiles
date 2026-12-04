@@ -17,7 +17,7 @@ Installation boundary: this map intentionally binds capabilities to concrete ski
 
 Consequential interpretation/design/trade-offs require an eligible proposal (objective/invariants, source facts, alternatives, recommendation, uncertainty) → **separate original-source validation**, including compatible earlier constraints and a disconfirmer → applicable authority (configured decision-support for in-scope choices, explicitly delegated architect decision, or user for reserved decisions). A decision tool cannot perform the independent validation. The deciding architect/user may validate only if not the proposer.
 
-The architect decision job is bounded/read-only and receives originals, proposal, validation, authority boundary and question; returns the decision, reconciliation, conditions, uncertainty, change conditions or `INCOMPLETE`. The primary records the confirmed choice in existing task context and executes; it cannot self-ratify or override. Do not select a validator or authority to obtain a preferred answer. Missing roles block. Mechanically source-settled steps need no separate round. Safety/reserved approvals remain; this is decision ownership, not permission, team activation or a substitute for cross-family challenge.
+The architect decision job is bounded/read-only and receives originals, proposal, validation, authority boundary and question; returns the decision, reconciliation, conditions, uncertainty, change conditions or `INCOMPLETE`. The primary records the confirmed choice in existing task context and executes; it cannot self-ratify or override. Do not select a validator or authority to obtain a preferred answer. Missing roles block. Mechanically source-settled steps need no separate round. Safety/reserved approvals remain; this is decision ownership, not permission, team activation or a substitute for independent challenge. Prefer a different model family when practical; a separate qualified same-family reviewer satisfies the challenge.
 
 ### Decision Consultation (Cross-Cutting)
 
@@ -54,11 +54,11 @@ Every named/fallback/dynamic worker or external-node launch uses `subagent-dispa
 
 ### Plan / Architecture Challenge (Deliberation-Based)
 
-Direction-eligible delegated planner/architect → **separate different-provider-family** reviewer `pragmatic-triage` (justify complexity by probability × impact) → `adversarial` challenge of surviving assumptions → primary's Material Decision Brief. The producer must not simulate its own challenger. This check is additional to direction settlement.
+Direction-eligible delegated planner/architect → **separate** reviewer `pragmatic-triage` (justify complexity by probability × impact) → `adversarial` challenge of surviving assumptions → primary's Material Decision Brief. The producer must not simulate its own challenger. This check is additional to direction settlement.
 
 ### Review / Audit Cross-Validation
 
-Delegated reviewer/auditor/scanner findings are claims, not facts: independent different-provider-family reviewer `findings-skeptic` checks evidence/context/severity; `pragmatic-triage` challenges defensive complexity when proposed. Present only verified findings at calibrated severity; filter false positives before acting.
+Delegated reviewer/auditor/scanner findings are claims, not facts: independent reviewer `findings-skeptic` checks evidence/context/severity; `pragmatic-triage` challenges defensive complexity when proposed. Present only verified findings at calibrated severity; filter false positives before acting.
 
 ### Strategic Human Interaction (Cross-Cutting)
 

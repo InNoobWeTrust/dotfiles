@@ -9,11 +9,21 @@ metadata:
 
 Get to working behavior fast, inside a sound structure. Speed comes from small
 **scope**, never from skipping structure: a test-flight slice is narrow, not messy.
-Avoid designs for hypothetical needs; discard an unhelpful approach early.
+Discard an unhelpful approach early.
+
+**Ostrich principle:** In a prototype or MVP, make the agreed user journey work
+first. Extra guards, fallbacks and tests must earn their runtime and maintenance
+cost: which current caller, supported input or deployment reaches the failure,
+and what breaks? A bug report or reproduction from real use is the strongest
+evidence; a credible current scenario with a meaningful consequence suffices.
+Without one, leave the special case out. If a clear
+error or safe manual retry meets the need, use it instead of building recovery
+machinery. Protect actual trust boundaries, real data and promised behavior;
+those don't need a prior incident.
 
 **Inputs:** desired behavior, relevant source, writable scope, consumer constraints,
-the human stack-approval receipt, the governing structure standard and authorized
-checks. **Outputs:** working change, gate and check evidence, change map, and the
+the human stack-approval receipt and agreed failure-handling scope, the governing
+structure standard and authorized checks. **Outputs:** working change, gate and check evidence, change map, and the
 cleanup result or pending status.
 
 ## Specifications
@@ -51,12 +61,14 @@ interfaces; select by task fit, not transport, and do not force an unsuitable to
 ## 1. Establish the outcome and the structure
 
 **Gate — before any design or implementation:** require a recorded human approval of
-the researched stack and any custom exceptions (task/scope, proposal revision,
-approval source). Read-only discovery, diagnosis and review may precede it;
-interfaces, schemas, module plans and prototype code may not. No primary, architect
-or tool approval substitutes. Changed providers, material API/runtime constraints or
-custom exceptions need reapproval. Missing evidence is UNVERIFIED and stops affected
-work; an unavailable approved tool is not authority for a custom or mock fallback.
+the researched stack, source layout where applicable and any custom exceptions
+(task/scope, proposal revision, approval source). Read-only discovery, diagnosis
+and review may precede it. Interfaces, schemas, module plans and prototype code
+follow approval. No primary, architect
+or tool approval substitutes. A different layout convention, changed providers,
+material API/runtime constraints or custom exceptions need reapproval. Missing
+evidence is UNVERIFIED and stops affected work. An unavailable approved tool
+is not authority for a custom or mock fallback.
 
 - Clarify observable success and consequential unknowns; inline intent is enough.
 - Inspect the existing path using the tool preference above; reuse platform/repository

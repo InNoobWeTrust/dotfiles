@@ -12,6 +12,14 @@ configuration and AFK work. This is a human-owned gate, not agent plan approval.
 
 ## Research, present, wait
 
+**Ostrich principle: choose for the current release.** For software, use the stated
+stage (prototype, MVP with real users, or production), who uses it, the data at
+stake and the owner's tolerance for failure. Reuse known preferences. If the
+stage, exposure or preference is unclear and would change the recommendation,
+ask once with the stack proposal rather than assuming production requirements: “Can the operator safely rerun a failed import, or must this
+version recover unattended?” State the resulting trade-off. If a clear error and
+a safe rerun suffice, don't add a job queue for a hypothetical failure.
+
 Read-only discovery, diagnosis, review and research may proceed first. Inspect
 repository capabilities, native/platform and standard libraries, then established
 tools and libraries relevant to the task. Use current official documentation and
@@ -26,13 +34,34 @@ Present a proportionate proposal:
 - Considered established alternatives, why the selection fits, and concrete unmet
   requirements for **each** custom exception. Do not invent rejected alternatives.
 - Dependency-file edits, installation/network scope and proposed fallbacks.
+- For source work, recommend one layout in this proposal. Name the pattern or
+  project convention, give the reason it fits, and show a concrete path for a
+  representative responsibility. When several roles collaborate, say which role
+  uses which. Leave exact module boundaries and the full file plan for design.
+
+Start with the project's structure rules, framework conventions and a comparable
+feature if one exists. Describe conflicting evidence so the user can resolve it
+with the stack. In a new project, follow meaningful framework file conventions
+and otherwise group by feature. Within a UI feature, choose a presentation pattern
+when its roles match the way the framework handles input, state and rendering.
+A service, CLI or library can use capability-named modules and its native entry
+point. For a change within one file, name that file and its existing responsibility.
+
+An order page in an existing Rails app could use this proposal.
+
+> I recommend the app's current Rails stack and its MVC layout. The order model
+> lives in `app/models/order.rb`. `app/controllers/orders_controller.rb` loads
+> the order and `app/views/orders/show.html.erb` renders it. This follows the
+> existing product page and adds no dependency. Approve this stack and layout,
+> or tell me which part to adjust.
 
 A tiny standard-library/native-tool fix or Markdown-only edit can use one concise
 researched no-new-dependencies proposal. Do not manufacture a license matrix for
 vacuous choices. Standard libraries are legitimate reuse; third-party dependencies
 are not compulsory. Selection is not installation or external-effect permission.
 
-Wait for **explicit user approval** of the proposed stack and custom exceptions.
+Wait for **one explicit user approval** covering the stack, applicable source
+layout and custom exceptions. Incorporate requested adjustments before proceeding.
 Record task/scope, proposal revision, approval source, conditions and fallbacks in
 existing task context. A primary, worker, architect or decision tool cannot supply
 this approval. Missing research, sources or receipt is `UNVERIFIED`: stop affected
@@ -58,12 +87,16 @@ three categories.
 
 ## Carry the approved contract
 
-Reuse approval for the same task/scope and unchanged stack; no per-edit ritual.
-Handoffs carry capability/API choices, constraints, permitted dependency edits,
-approved exceptions, prohibited substitutions and the human receipt/revision.
+Reuse approval for the same task, scope, stack and layout convention. A filename
+can differ from the illustration while following the approved convention. Handoffs
+carry the convention and its placement example, capability/API choices,
+constraints, permitted dependency edits, approved exceptions, prohibited
+substitutions and the human receipt/revision.
+Pass the agreed stage, exposure and failure-handling preference to implementers
+and reviewers; they need not ask the owner again unless the situation changes.
 Ordinary local mechanics and primary plan approval remain within this contract.
 
-A changed provider, material API/runtime constraint, fallback or custom exception
+A changed layout convention, provider, material API/runtime constraint, fallback or custom exception
 needs renewed human approval **before** dependent design/code. If the approved
 tool is unavailable, return the gap; do not silently substitute custom code or a
 mock. AFK requires preapproved fallbacks or a halt.

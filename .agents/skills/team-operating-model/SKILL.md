@@ -1,6 +1,6 @@
 ---
 name: team-operating-model
-description: "Coordinate a real team for non-trivial delivery, design, diagnosis, independent review or deliberation. Requires a primary and a contributing worker. Exclude trivial single-pass work."
+description: "Coordinate a real team for product change planning, non-trivial delivery, design, diagnosis, independent review or deliberation. Requires a primary and a contributing worker. Exclude trivial single-pass work."
 metadata:
   lifecycle: "merged prototype"
   merged: "2026-10-11"
@@ -25,6 +25,8 @@ Domain skills govern work. Permitted delegation interfaces govern launches; the 
 ## 1. Form a real team on activation — no exception
 
 Exclude trivial single-pass work before activation. Before substantive work, verify launch permission, establish the session records below and dispatch a bounded assignment to a separate worker. Independent work can then proceed in parallel. Each substantive delivery iteration requires current, task-relevant worker evidence before its outcomes can count as verified. If no permitted route supplies it, stop the affected work. Simulated roles and solo continuation cannot satisfy this gate.
+
+For a material change to product behavior, start with [the product planning handoff](references/phased-delivery.md#product-change-planning): bring the owner one reviewed proposal, then dispatch only the approved unit. An already specified defect needs repair, not a new proposal.
 
 Choose complementary jobs for the actual uncertainty. A bounded team may contribute sequentially. For continuing roles, read [Persistent coordination](references/persistent-coordination.md) before role task-source reads. For delivery, [route decisions by consequence](references/intent-assurance.md#route-decisions-before-work) before dependent work.
 

@@ -1,12 +1,23 @@
 import assert from "node:assert/strict"
-import { mkdir, mkdtemp, readdir, readFile, rm, stat, symlink, writeFile } from "node:fs/promises"
+import {
+  mkdir,
+  mkdtemp,
+  readdir,
+  readFile,
+  realpath,
+  rm,
+  stat,
+  symlink,
+  writeFile,
+} from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
 import { Client } from "@modelcontextprotocol/sdk@1/client/index.js"
 import { StdioClientTransport } from "@modelcontextprotocol/sdk@1/client/stdio.js"
 import { runEngine } from "../src/retrieval/engine.ts"
+import { scratchpadCheck } from "./scratchpad.ts"
 
-const workspace = await mkdtemp(join(tmpdir(), "remote-memory-e2e-"))
+const workspace = await realpath(await mkdtemp(join(tmpdir(), "remote-memory-e2e-")))
 const home = join(workspace, "home")
 const xdg = join(workspace, "xdg")
 await mkdir(home, { recursive: true })
@@ -103,6 +114,7 @@ async function protocolAndResolverCheck() {
   assert.deepEqual((await client.listTools()).tools.map((tool) => tool.name).sort(), [
     "index",
     "resolve_root",
+    "resolve_scratchpad",
     "search",
   ])
   const base = join(xdg, "agent-memory")
@@ -816,6 +828,7 @@ const deadline = setTimeout(() => {
 }, 120_000)
 try {
   await protocolAndResolverCheck()
+  await scratchpadCheck(workspace, connect)
   await memoryRootOverrideCheck()
   await memorySearchCheck()
   await customDirectoryCheck()

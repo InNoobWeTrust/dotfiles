@@ -57,6 +57,10 @@ export const resolveRootInput = z
   .strictObject(resolveRootShape)
   .superRefine((value, ctx) => checkScopeIdents(value.scope, value, ctx))
 
+export const scratchpadShape = { repo_id: ident, create: z.boolean().optional() }
+export const scratchpadInput = z.strictObject(scratchpadShape)
+export const scratchpadOutput = { path: z.string(), repo_id: ident }
+
 // One strict object per contract wire shape; raw shapes are kept for SDK typing (see registerTool casts).
 const targetShape = {
   kind: z.enum(["memory", "directory"]),

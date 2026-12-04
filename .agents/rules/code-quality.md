@@ -35,13 +35,15 @@ trigger: always_on
   idiomatic code. Settle affected consumer behavior/contracts before independent
   implementation; formal signatures/files only where coordination needs them.
   Apply the [code structure standard](../skills/code-craft/references/structure-standard.md)
-  to new and existing projects: global defaults (feature-first layout, forward-only
-  layers, functional core/imperative shell, banned bucket names, complexity/size/
-  duplication/dead-code/boundary limits and the ≤400-LOC reviewable step budget)
-  hold unless the project's root engineering docs or linter config explicitly
-  override them. Enforce limits with project gates (baseline + ratchet for legacy
-  debt) rather than model judgment. One-export files and unsolicited README creation
-  remain contextual, not universal gates.
+  to new and existing projects. The project's root engineering docs and linter
+  config take precedence. Where they leave placement open, use feature-first by
+  default. A project or framework layout jointly approved with the stack governs
+  placement within that task's scope. Forward-only layers, functional
+  core/imperative shell, banned bucket names, complexity/size/duplication/dead-code/
+  boundary limits and the ≤400-LOC step budget hold unless those project sources
+  explicitly override them. Enforce limits with project gates (baseline + ratchet
+  for legacy debt) rather than model judgment. One-export files remain contextual.
+- Follow the [module README placement guidance](../skills/technical-communication/references/progressive-disclosure.md#human-facing-code-module-documentation-modulereadmemd).
 - Keep compact [file navigation](../skills/code-craft/references/file-navigation.md)
   in native docstrings/comments: purpose for new hand-maintained files; grouped
   symbols and consequential edges where needed. Refresh affected navigation when

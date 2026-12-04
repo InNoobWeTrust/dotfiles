@@ -10,7 +10,10 @@ const { runEngine } = await import("./retrieval/engine.ts")
 const instructions = `Scoped external-memory resolver and read-only BM25 search. resolve_root returns the
 absolute path of one external scope so the agent reads/edits Markdown and YAML there directly; this server
 never writes or manages memory files. Scope identities are caller-selected stable nonsecret IDs; metadata in
-.scope.md is verified on every call and mismatches fail closed. index/search rebuild an ephemeral in-memory
+.scope.md is verified on every memory scope lookup and mismatches fail closed.
+resolve_scratchpad returns the private cache directory for disposable files shared by callers with the
+same repo_id. Set create=true to create it. Cache contents may be cleared at any time.
+index/search rebuild an ephemeral in-memory
 MiniSearch BM25+ index per call, so direct edits appear on the next call. Targets are explicit: a memory scope
 (optionally one subdirectory) or a custom directory with optional exact relative files; never glob patterns,
 never parents.

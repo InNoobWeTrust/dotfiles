@@ -37,12 +37,10 @@ unfilled when the evidence does not support the assignment.
 Consequential direction requires an eligible proposal, separate validation
 against the original sources, and a decision by the applicable authority.
 The proposer cannot validate its own proposal; a deciding architect or the
-user may validate if they did not author it. Cross-family independence
-remains mandatory where the plan/design/audit challenge gate applies.
-For direction validation, prefer a different eligible family when available;
-use a separate eligible instance from the same family only when no other
-eligible family is available and the applicable challenge gate allows it.
-Record that limitation.
+user may validate if they did not author it. For direction validation and plan/design/audit challenges,
+prefer another model family when practical. A separate eligible instance of the
+same family satisfies the requirement. Its agreement carries somewhat less
+weight because both reviewers may share blind spots.
 
 The primary records and executes the decision and cannot self-ratify.
 Decision support can be the applicable authority for meaningful in-scope

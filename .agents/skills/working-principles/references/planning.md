@@ -28,6 +28,22 @@ is intended, not whether the whole diagram “looks right.” Leave that branch
 open until the builder decides; do not encode a provisional answer in code,
 tests or worker assignments. Continue settled work within the agreed endpoint.
 
+### Customer-facing documents at new product kickoff
+
+If the owner hasn't already chosen, ask once when starting a new product project:
+
+> Which customer-facing materials do you want: a Business Requirements Document
+> (BRD) about the business goals, users and scope; wireframes or a prototype to
+> review the user flow; meeting minutes to capture decisions and actions; or none?
+> You can choose more than one.
+
+Record the selection, including “none,” in the project brief. Reuse it for later
+features and fixes; don't produce materials the owner didn't select. If minutes
+are selected, write them only for meetings that actually took place, using the
+decisions made and actions assigned. This menu does not opt the project in or
+out of internal functional requirements (FRD), software requirements (SRS) or
+user stories with acceptance criteria: those are defaults for new products.
+
 ## Validate understanding before action (source walkthrough)
 
 Before substantial implementation or a consequential choice, reconcile the

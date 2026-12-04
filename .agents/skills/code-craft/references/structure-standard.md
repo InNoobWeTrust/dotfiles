@@ -14,13 +14,18 @@ tool, encode these rules as gates (see [structure-gates.csv](../assets/structure
 
 **Precedence:** the project's root engineering docs (an AGENTS.md "Structure contract"
 section or equivalent) and checked-in linter configuration override these defaults.
-Silence means these defaults apply. Raising a limit needs a recorded reason; a single
+Where project rules leave file placement open, use §1.1. All other defaults
+apply unless project rules override them. Raising a limit needs a recorded reason; a single
 exception uses the language's native suppression comment with a reason and is listed
 in the handoff.
 
 ## 1. Organization defaults
 
-1. **Feature first.** Top-level source is grouped by feature/capability
+1. **Source placement.** A project or framework layout approved together with
+   the stack governs file placement only within the approved task, subject to
+   the project rules above. For example, a Rails feature can keep its
+   framework-discovered model, view and controller directories.
+   Where placement is open, group top-level source by feature/capability
    (`features/<name>/`, Go `internal/<name>/`, a Python package or Rust module per
    capability). Code shared across features lives in a home named for its capability
    (`shared/money`, `platform/http`), never a bucket.
@@ -49,9 +54,9 @@ in the handoff.
 9. **Replacement removes the old path.** No dead code, unused exports, orphaned files
    or parallel old/new implementations left behind (compatibility only if opted in).
 
-Exemplars: the project names 1–3 exemplar modules. New code copies their layout and
-naming. Without exemplars, the first feature that passes this standard and is accepted
-by the user becomes one.
+Exemplars: the project names 1–3 exemplar modules. Follow one consistent with
+the approved convention for new work. Without exemplars, the first feature that
+passes this standard and is accepted by the user becomes one.
 
 ### Directory depth means vertical abstraction
 
@@ -159,7 +164,7 @@ Directory hierarchy: <subsystem → layer/stage → responsibility → mechanism
 Depth evidence: <actual directory chain, root = L1; explain shallower branches>
 Public surface: <entry symbols other code may use>
 New edges: <A → B> (allowed by layer order? yes/no)
-Exemplar followed: <path>   Limits/overrides: <default | project rule>
+Approved layout: <convention>   Exemplar followed: <path>   Limits/overrides: <default | project rule>
 ```
 
 The plan is design direction: an eligible direction route or the user authors or

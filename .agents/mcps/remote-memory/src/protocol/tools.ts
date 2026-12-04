@@ -7,6 +7,7 @@ import {
   configuredBase,
   resolveScope,
 } from "../scopes/scope.ts"
+import { resolveScratchpad } from "../scopes/scratchpad.ts"
 import {
   DEFAULT_LIMIT,
   indexInput,
@@ -16,6 +17,9 @@ import {
   resolveOutput,
   resolveRootInput,
   type resolveRootShape,
+  scratchpadInput,
+  scratchpadOutput,
+  type scratchpadShape,
   searchInput,
   type searchShape,
 } from "./contracts.ts"
@@ -85,6 +89,27 @@ function validateFields(fields: string[] | undefined) {
     throw new Error("fields must not contain duplicates")
 }
 
+function registerScratchpadTool(server: McpServer): void {
+  server.registerTool(
+    "resolve_scratchpad",
+    {
+      title: "Resolve project scratchpad",
+      description:
+        "Return the private disposable cache directory for one repository ID. Pass create=true to create it, then use the returned absolute path for temporary files.",
+      inputSchema: scratchpadInput as unknown as typeof scratchpadShape,
+      outputSchema: scratchpadOutput,
+    },
+    ({ repo_id, create }) => {
+      try {
+        const scratchpad = resolveScratchpad(repo_id, create === true, process.env)
+        return { ...result(scratchpad), structuredContent: scratchpad }
+      } catch (cause) {
+        return error(cause)
+      }
+    },
+  )
+}
+
 export function registerMemoryTools(
   server: McpServer,
   baseResolver: BaseResolver,
@@ -136,4 +161,5 @@ export function registerMemoryTools(
   )
 
   registerSearchTool(server, baseResolver, runEngine)
+  registerScratchpadTool(server)
 }

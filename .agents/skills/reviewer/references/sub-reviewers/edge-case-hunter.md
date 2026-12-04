@@ -1,104 +1,29 @@
 # Edge Case Hunter
 
-Mechanical, method-driven path tracing for unhandled edge cases. Orthogonal to
-adversarial review — this skill enumerates paths systematically rather than
-challenging from a cynical stance.
+**An unguarded branch is a candidate, not a defect.** Use systematic path tracing within the authorized review to determine what actually happens to a supported caller or user.
 
-## When to use this skill
+## Trace relevant paths
 
-- Reviewing code (diffs, full files, or functions) for unhandled branches
-- Complementing an adversarial review with a different methodology
-- Auditing logic-heavy code (parsers, state machines, validators, auth flows)
-- Checking boundary conditions before shipping
+For a prototype or MVP, start with the working primary path and its simplest acceptable fallback. Go deeper where current exposure or a contract warrants it: for example, trace each transition in a production payment flow, including what happens after an interruption. At any phase, preserve safety, authorization, data integrity and contracted behavior without waiting for an incident.
 
-> **Relationship to adversarial review**: The adversarial reviewer asks
-> "what's wrong with this?" from a skeptical stance. The edge-case hunter asks
-> "what paths exist and which are unguarded?" via mechanical enumeration. Run
-> both for orthogonal coverage.
+Follow the input from its entry point through the relevant conditionals, switch or match arms, loop boundaries, exceptions and early returns. Check what upstream validation excludes and what the caller does with the result. Use the edge classes that fit the path:
 
----
-
-## Methodology
-
-### Step 1: Enumerate All Branching Paths
-
-Walk every conditional, switch, match, loop, try/catch, and early return.
-Build a complete path map:
-
-- Every `if` has an `else` (explicit or implicit)
-- Every `switch`/`match` has a `default`/`_` case
-- Every loop has: zero iterations, one iteration, many iterations, max iterations
-- Every `try` has: success, each distinct error type, unexpected error type
-- Every function has: happy path, each named error, unnamed/unexpected errors
-
-### Step 2: Derive Edge Classes
-
-For each path, check against these **edge classes**:
-
-| Edge Class | What to Look For |
+| Edge class | What to look for |
 |---|---|
-| **Missing else / default** | Implicit fall-through when no branch matches |
-| **Unguarded inputs** | null, undefined, empty string, empty array, NaN, negative numbers, zero |
-| **Off-by-one** | `<` vs `<=`, array bounds, pagination, fence-post errors |
-| **Arithmetic overflow** | Integer limits, float precision, division by zero |
-| **Implicit type coercion** | String ↔ number, truthy/falsy, loose equality |
-| **Race conditions** | Concurrent access, TOCTOU, shared mutable state |
-| **Async / concurrency** | Unhandled promise rejections, callback ordering, deadlocks, missing cancellation tokens |
-| **Timeout / deadline gaps** | Missing timeouts, no retry limits, no cancellation |
-| **Resource exhaustion** | Unbounded allocations, missing cleanup, connection leaks |
-| **State corruption** | Partial updates without rollback, interrupted sequences |
-| **Encoding / format** | Unicode edge cases, timezone handling, locale-dependent formatting |
+| Missing else or default | Fall-through when no branch matches |
+| Input and representation | Empty or missing values, type coercion, encoding, locale or timezone |
+| Numeric and loop boundaries | Zero iterations, off-by-one errors, overflow, rounding or division by zero |
+| Concurrency and timing | Shared state, callback ordering, cancellation, deadlines or retries |
+| Resources and state | Unbounded allocations, missing cleanup, partial writes or interrupted transitions |
 
-### Step 3: Test Each Path Against Existing Guards
+## Decide what to report
 
-For each identified edge case:
-1. Check if the code already handles it (guard clause, validation, type check, test)
-2. If handled → **silently discard** (do not report handled cases)
-3. If unhandled → **report as finding**
+A real bug report or reproduction on a supported path is the strongest evidence. Without one, trace a plausible trigger through a **current** user action, caller, supported input or deployment. In either case, show a meaningful consequence. A synthetic direct call that bypasses validation, or “this could happen,” is not enough.
 
-### Step 4: Report Only Unhandled Paths
+For example, if the importer rejects empty rows before invoking its parser, calling the parser directly with an empty row does not justify a second guard. But if retrying a supported import after a timeout appends rows that were already committed, trace the retry to the duplicate records: that is a data integrity finding even before a user reports it.
 
-Each finding must include: location (file:line or function), edge class,
-specific trigger condition, a suggested guard snippet (1-3 lines), and
-the potential consequence if the path is hit unguarded.
+If existing handling covers the case, ordinary failure or manual retry is acceptable, or no credible current case exists, stop there. Do not create or request code, permanent tests, findings, to-dos, backlog items or owner escalation for it. For a real issue, cite the location, reachable trigger and concrete impact; recommend the least costly sufficient response, not necessarily a new guard.
 
----
+## Related references
 
-## Output Format
-
-```markdown
-## Edge Case Hunt: [Target]
-
-**Scope**: [file, function, or diff reviewed]
-**Paths enumerated**: [N total branching paths found]
-**Unhandled**: [M findings]
-
-### Findings
-
-#### 1. [Edge Class] — [Location]
-- **Trigger**: [specific condition]
-- **Consequence**: [what goes wrong]
-- **Suggested guard**:
-  ```
-  [1-3 line fix]
-  ```
-
-#### 2. ...
-```
-
----
-
-## Rules
-
-1. **Silence on handled paths** — do not report edge cases that already have guards
-2. **Be mechanical, not creative** — enumerate paths systematically, don't invent unlikely scenarios
-3. **Concrete triggers only** — every finding must have a specific, reproducible trigger condition
-4. **Guard snippets are suggestions** — they show the shape of the fix, not production-ready code
-5. **Complement, don't replace** — this skill finds what adversarial review misses, and vice versa
-
----
-
-## Related References
-
-- **`security.md`** — Security edge cases (auth bypass, injection, data exposure) overlap heavily with unhandled paths. Run both for security-critical code.
-- **`adversarial.md`** — Orthogonal: attitude-driven vs method-driven. Use together for maximum coverage.
+[Security](security.md) examines trust boundaries; [adversarial review](adversarial.md) challenges assumptions rather than tracing branches. Neither is required just to complete this lens.

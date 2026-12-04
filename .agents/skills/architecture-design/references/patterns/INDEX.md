@@ -6,6 +6,7 @@ Search this index with `rg` or `grep` to find relevant patterns by keyword.
 
 | Category | File | Patterns |
 |---|---|---|
+| Presentation and source layout | [Choosing a source layout](../pattern-catalog.md#choosing-a-source-layout) | MVC, MVVM, Model–View–Presenter (MVP), VIPER, feature-first and framework layouts |
 | Structural | `structural.md` | microservices, monolith, modular-monolith, hexagonal, clean, onion, layered, plugin |
 | Communication | `communication.md` | event-driven, cqrs, saga, event-sourcing, message-bus, pub-sub, request-reply |
 | Deployment | `deployment.md` | serverless, edge, sidecar, service-mesh |

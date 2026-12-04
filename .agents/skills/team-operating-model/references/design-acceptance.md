@@ -4,7 +4,7 @@
 
 Use before implementing a material cross-component design: creating or changing responsibilities or dependency direction, adapter/core boundaries, shared contracts, orchestration, or state ownership. Applies to primary-authored and delegated designs alike. Mechanical edits and implementation under a still-current reviewed design need no new design review. Use the existing plan/phase or inline atomic-patch context; no extra plan object is required.
 
-Give a separate capable reviewer the original outcome/constraints, proposed dependency and call flow, affected consumer/manifest sources, contract revision and realistic simpler alternative. Use an independent design-rigor/pragmatic-triage review lens: verify contract boundaries and invariants, separate evidenced blockers from optional refinements, and require a different agent instance and provider family than the designer. The designer cannot supply their own independent receipt. Missing required review blocks affected implementation, not unrelated safe work.
+Give a separate capable reviewer the original outcome/constraints, proposed dependency and call flow, affected consumer/manifest sources, contract revision and realistic simpler alternative. Use an independent design-rigor/pragmatic-triage review lens: verify contract boundaries and invariants, and separate evidenced blockers from optional refinements. Prefer a reviewer from another model family when practical. The designer cannot supply their own independent receipt. Missing required review blocks affected implementation, not unrelated safe work.
 
 ## Questions and receipt
 

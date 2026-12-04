@@ -6,6 +6,8 @@ identify the audience, the question the diagram should answer, and the Markdown
 destination. Prefer the least complex representation that answers that question;
 do not force one family to represent unrelated facts.
 
+For a product roadmap, “which milestone comes next?” calls for a `timeline`. Milestone IDs can label the sequence without calendar dates. A `flowchart` shows a process or dependencies; milestone order alone establishes neither. Use `gantt` for a schedule with known timing and `kanban` for delivery status. Do not invent dates to draw a roadmap.
+
 ## Retrieve a Catalog Entry
 
 The bundled `assets/diagram-types.csv` is the authoritative choice catalog for
