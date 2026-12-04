@@ -132,17 +132,16 @@ hsql = "hsql"
 
 [envs.lsp]
 channels = ["conda-forge"]
-# Typst, Rust, Python, JS/TS, shell, TOML, YAML, and web/config languages.
-# Include TypeScript itself for typescript-language-server; keep Node on the dev release line.
+# Typst, Python, JS/TS, shell, TOML, YAML, and web/config languages.
+# Expose TypeScript 7's native server under a distinct name from older project compilers.
 
 [envs.lsp.dependencies]
 ast-grep = ">=0.51,<0.52"
 tinymist = "*"
-rust-analyzer = "*"
 ty = "*"
 ruff = "*"
 typescript-language-server = "*"
-typescript = "*"
+typescript = ">=7,<8"
 nodejs = ">=22,<25"
 bash-language-server = "*"
 shellcheck = "*"
@@ -155,15 +154,18 @@ staticcheck = "*"
 yamllint = "*"
 actionlint = "*"
 markdownlint-cli2 = "*"
+marksman = "*"
+# Marksman's framework-dependent build targets Microsoft.NETCore.App 10.
+dotnet-runtime = "10.*"
 stylelint = "*"
 
 [envs.lsp.exposed]
 ast-grep = "ast-grep"
 tinymist = "tinymist"
-rust-analyzer = "rust-analyzer"
 ty = "ty"
 ruff = "ruff"
 typescript-language-server = "typescript-language-server"
+tsgo = "tsc"
 bash-language-server = "bash-language-server"
 shellcheck = "shellcheck"
 yaml-language-server = "yaml-language-server"
@@ -179,9 +181,20 @@ staticcheck = "staticcheck"
 yamllint = "yamllint"
 actionlint = "actionlint"
 markdownlint-cli2 = "markdownlint-cli2"
+marksman = "marksman"
 stylelint = "stylelint"
 
-# Rust toolchain for building and running projects; the Rust analyzer stays in `lsps`.
+# The community rust-glancer package is published for linux-64.
+[envs.lsp-x86_64]
+channels = ["conda-forge", "trim21-pkgs"]
+
+[envs.lsp-x86_64.dependencies]
+rust-glancer = { version = "*", channel = "trim21-pkgs" }
+
+[envs.lsp-x86_64.exposed]
+rust-glancer = "rust-glancer"
+
+# Rust toolchain for building and running projects.
 # Include pkg-config + openssl so native crate builds (openssl-sys) resolve the
 # environment's OpenSSL instead of falling through to Homebrew's.
 [envs.rust]

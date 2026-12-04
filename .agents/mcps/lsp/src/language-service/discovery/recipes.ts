@@ -1,22 +1,33 @@
 import { extname } from "node:path"
 import type { Recipe } from "./contracts.ts"
 
+const jsLanguages = {
+  ".js": "javascript",
+  ".jsx": "javascriptreact",
+  ".ts": "typescript",
+  ".tsx": "typescriptreact",
+}
+
 // Fixed, documentation-grounded launch recipes, not an installer or runtime scan.
 // Array order is the preference order used when several installed recipes accept a file.
 export const recipes: Recipe[] = [
+  {
+    id: "typescript-native",
+    name: "tsgo",
+    executables: ["tsgo"],
+    args: ["--lsp", "--stdio"],
+    languageIds: Object.values(jsLanguages),
+    extensions: Object.keys(jsLanguages),
+    languages: jsLanguages,
+  },
   {
     id: "typescript",
     name: "typescript-language-server",
     executables: ["typescript-language-server"],
     args: ["--stdio"],
-    languageIds: ["javascript", "typescript", "javascriptreact", "typescriptreact"],
-    extensions: [".js", ".jsx", ".ts", ".tsx"],
-    languages: {
-      ".js": "javascript",
-      ".jsx": "javascriptreact",
-      ".ts": "typescript",
-      ".tsx": "typescriptreact",
-    },
+    languageIds: Object.values(jsLanguages),
+    extensions: Object.keys(jsLanguages),
+    languages: jsLanguages,
     caveat:
       "Requires TypeScript/tsserver. Vue scripts need an explicitly configured @vue/typescript-plugin.",
   },
@@ -57,6 +68,15 @@ export const recipes: Recipe[] = [
     languageIds: ["python"],
     extensions: [".py", ".pyi"],
     languages: { ".py": "python", ".pyi": "python" },
+  },
+  {
+    id: "rust-glancer",
+    name: "rust-glancer",
+    executables: ["rust-glancer"],
+    args: ["lsp"],
+    languageIds: ["rust"],
+    extensions: [".rs"],
+    languages: { ".rs": "rust" },
   },
   {
     id: "rust",

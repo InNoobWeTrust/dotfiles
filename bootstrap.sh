@@ -101,7 +101,6 @@ if command -v pixi >/dev/null 2>&1 && [ -f "$SCRIPT_DIR/.pixi/manifests/pixi-glo
         }
     fi
     # Targeted update installs missing environments too; sync cannot select them.
-    # Keep this required list aligned with the manifest; only lsps is optional.
     printf '\n%s\n' "Installing/updating required Pixi global environments..."
     pixi global update core-utils dev system-tools || {
         echo "Error: required Pixi environments failed; check connectivity or rerun when online (manifest: $pixi_manifest)." >&2
@@ -109,7 +108,10 @@ if command -v pixi >/dev/null 2>&1 && [ -f "$SCRIPT_DIR/.pixi/manifests/pixi-glo
     }
     # Only install optional environments if flag --full is set; otherwise, skip them to avoid unnecessary downloads.
     if [ "$1" = "--full" ]; then
-        for _env in networks containers db lsp rust; do
+        for _env in networks containers db lsp rust lsp-x86_64; do
+            if [ "$_env" = lsp-x86_64 ] && [ "$(uname -sm)" != "Linux x86_64" ]; then
+                continue
+            fi
             printf '\n%s\n' "Installing/updating optional Pixi environment: $_env"
             pixi global update "$_env" || {
                 echo "Warning: optional Pixi environment '$_env' failed (packages may be unavailable on this platform); continuing without guaranteed availability. Retry with: pixi global update $_env" >&2

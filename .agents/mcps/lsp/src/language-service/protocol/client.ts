@@ -277,7 +277,7 @@ export class LspClient {
 
   private async request(
     method: string,
-    params: JsonObject | null,
+    params: JsonObject | undefined,
     timeoutMs: number,
   ): Promise<unknown> {
     const connection = this.connection
@@ -285,7 +285,9 @@ export class LspClient {
     const cancellation = new CancellationTokenSource()
     try {
       return await this.bounded(
-        connection.sendRequest<unknown>(method, params, cancellation.token),
+        params === undefined
+          ? connection.sendRequest<unknown>(method, cancellation.token)
+          : connection.sendRequest<unknown>(method, params, cancellation.token),
         timeoutMs,
         method,
         () => cancellation.cancel(),
@@ -351,7 +353,7 @@ export class LspClient {
     try {
       if (this.initialized && !this.transportClosed) {
         try {
-          await this.request("shutdown", null, 2000)
+          await this.request("shutdown", undefined, 2000)
         } catch (error) {
           this.options.onEvent("lsp/shutdownError", { message: String(error) })
         }

@@ -216,15 +216,17 @@ async function waitForDead(pid: number, ms = 5000) {
 }
 
 async function metadataCheck() {
-  assert.equal(recipes.length, 19)
+  assert.equal(recipes.length, 21)
   assert.equal(new Set(recipes.map((recipe) => recipe.id)).size, recipes.length)
-  // Snapshot of Mason registry package identities, not lspconfig aliases or binary names.
+  // Recipe IDs and their user-facing server names.
   assert.deepEqual(Object.fromEntries(recipes.map(({ id, name }) => [id, name])), {
+    "typescript-native": "tsgo",
     typescript: "typescript-language-server",
     ty: "ty",
     pyrefly: "pyrefly",
     pyright: "pyright",
     basedpyright: "basedpyright",
+    "rust-glancer": "rust-glancer",
     rust: "rust-analyzer",
     go: "gopls",
     bash: "bash-language-server",
@@ -252,9 +254,20 @@ async function metadataCheck() {
     }
   }
   assert.deepEqual(
-    recipeLanguages("temp.rs").map(({ recipe, languageId }) => [recipe.id, languageId]),
-    [["rust", "rust"]],
+    recipeLanguages("app.ts").map(({ recipe }) => [recipe.id, recipe.args]),
+    [
+      ["typescript-native", ["--lsp", "--stdio"]],
+      ["typescript", ["--stdio"]],
+    ],
   )
+  assert.deepEqual(
+    recipeLanguages("temp.rs").map(({ recipe, languageId }) => [recipe.id, languageId]),
+    [
+      ["rust-glancer", "rust"],
+      ["rust", "rust"],
+    ],
+  )
+  assert.deepEqual(recipes.find(({ id }) => id === "rust-glancer")?.args, ["lsp"])
   assert.deepEqual(
     recipeLanguages("Dockerfile").map(({ recipe, languageId }) => [recipe.id, languageId]),
     [["dockerfile", "dockerfile"]],
