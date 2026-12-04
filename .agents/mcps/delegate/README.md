@@ -48,7 +48,8 @@ All three tools always exist, even when no harness is selectable.
 | `unknown` | No supported inspection, malformed output, or inspection failed/timed out | No |
 | `missing` | No supported executable on the server's `PATH` | No |
 
-AGY uses `agy --print /usage` (a CLI-served account report, not a model turn).
+AGY checks its worker profile with `agy --app_data_dir=antigravity-delegate --print /usage`,
+which requests the CLI's account report.
 Claude uses `auth status`; Codex uses `login status`; OpenCode inspects integrations
 and providers through its service, then enabled models through a private API process.
 The service may start automatically; delegated model turns still use a private server.
@@ -77,13 +78,14 @@ the MCP after server code changes or changes to its inherited environment or `PA
 
 ### Using AGY
 
-Sign in interactively with `agy` once, then verify `agy --print /usage` in the
-same account environment as the MCP. A report containing a percentage from 0%
-to 100% enables `agy`, regardless of labels or layout. Login prompts, failed probes,
-timeouts and output without a valid percentage do not.
+Run `agy --app_data_dir=antigravity-delegate --print /usage` in the MCP's account
+environment to check whether the worker profile can use your existing sign-in.
+If AGY requests authentication, run `agy --app_data_dir=antigravity-delegate` to
+sign in to that profile. A report containing a percentage from 0% to 100%
+enables `agy`. Login prompts, failed probes and timeouts leave it unavailable.
 
 Select `"harness": "agy"`. Omit `model` to use AGY's default, or choose a native
-slug with `delegate_models({harness: "agy"})`, which inspects `agy models`.
+slug with `delegate_models({harness: "agy"})`, which lists models in the worker profile.
 AGY's status hints are always empty; its explicit catalog is not login proof.
 
 ### Choosing a model
@@ -150,7 +152,8 @@ Each harness uses its preconfigured native permission profile, with no caller-se
 permission mode. State read-only or edit scope in the prompt; this guides the worker,
 not hard enforcement. AGY uses its fixed headless profile.
 A selected model's quota failure is not a harness outage. Use `delegate_models`
-to inspect selectors and `agy --print /usage` to check current quota pools. Choose
+to inspect selectors and `agy --app_data_dir=antigravity-delegate --print /usage`
+to check current quota pools. Choose
 a suitable model from an independently available pool within existing authority.
 For example, Gemini 4 Argon, general Gemini (including Gemini 3.8), and the
 reported Claude/GPT group have separate pools; use the current usage report,
@@ -239,9 +242,24 @@ the run fails. Newly created directories use mode 0700 (subject to umask); exist
 directories are not chmodded. Sessions remain until manually removed, and the
 returned argv shows the effective `--session-dir`.
 
-Other harnesses continue to use their normal session stores; their sessions are not
-separated by Delegate. Whether AGY's per-invocation `--settings` can provide session
-isolation has not been verified.
+Claude and Codex use the existing sign-in and skip saving resumable conversations
+for delegated turns. Delegate passes `--no-session-persistence` to `claude -p` and
+`--ephemeral` to `codex exec`. The retained stdout and stderr files are still
+available for each run.
+
+AGY uses `--app_data_dir=antigravity-delegate` for worker runs, readiness checks
+and model discovery. Its resumable conversations and profile settings live under
+`~/.gemini/antigravity-delegate/` by default. To list worker conversations, run
+`agy --app_data_dir=antigravity-delegate conversations list`. The flag was verified
+on AGY 1.5.24 and is absent from that version's help.
+
+Delegate passes `opencode run --standalone --archived` and uses your existing
+sign-in and database. Use OpenCode 2.4.4 for archived workers. They stay out of
+the interactive picker and inbox and remain accessible through
+`opencode session list` and by ID. OpenCode 2.4.3 accepts the flag but clears
+the archive marker when it receives the first prompt.
+
+Other harnesses use their normal session stores.
 
 ## Costs and limits
 
@@ -265,6 +283,8 @@ not confine the harness to that directory.
   after the grace period if the group remains.
 
 See [design and limits](docs/design.md) and [verification / acceptance](docs/acceptance.md).
+The [delivery board](docs/product/board.md) tracks the session-history change
+against its [milestone exit criteria](docs/product/roadmap.md).
 
 ## Development checks
 

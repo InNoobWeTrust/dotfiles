@@ -27,7 +27,10 @@ and processes. Add `DELEGATE_E2E_REAL=1` for one paid turn against the real
 | Presence is not readiness | Critical tests distinguish missing, unconfigured and unknown executables; unsupported inspectors spawn no model/login probes and are not selectable |
 | Signed-in AGY becomes selectable without a model probe | Critical tests accept `/usage` percentages from 0% to 100% despite label/layout changes and reject missing/invalid percentages, auth prompts and failed/timed-out probes; E2E covers sign-out refresh, refused dispatch, default model and native model passthrough |
 | Pi readiness and dispatch | Verify the offline, extension/MCP-disabled `--list-models` probe requires a populated native table; no-models prose and failed or incomplete probes remain `unknown`; a successful populated listing remains usable despite stderr warnings. Extension-only providers are invisible and migrations may run. Confirm native model passthrough, Pi `@` prompt refusal, and normal runs retaining native extensions, MCP, network and permissions; Pi listing via `delegate_models` is unsupported. |
-| Pi session storage | Verify an absolute NUL-free `piSessionDir`, rejection for other harnesses and invalid paths, XDG/HOME defaults, private creation without chmod of existing directories, and effective `--session-dir` in argv. Sessions persist until manual removal; other harnesses retain their normal stores. |
+| Pi session storage | Verify an absolute NUL-free `piSessionDir`, rejection for other harnesses and invalid paths, XDG/HOME defaults, private creation without chmod of existing directories, and effective `--session-dir` in argv. Sessions persist until manual removal. |
+| Claude and Codex manual history | Verify that worker launches request ephemeral sessions with the existing sign-in, both with the default model and an explicit model. Delegate retains its captured streams. |
+| AGY worker history | Verify that readiness, model discovery and dispatch select `antigravity-delegate`. With distinct manual and worker records, each profile should list only its own history. |
+| OpenCode worker history | With the default or an explicit model, dispatch must request an archived standalone session in the existing database. The interactive picker and inbox omit archived sessions. The CLI can still list the worker session and open it by ID. |
 | Inspection is bounded and non-recursive | Tests assert exact non-model CLI argv, aggregate inspection budgets, at most two concurrent inspections, fixed safe reasons and no probes under `DELEGATE_INSPECTION=1` |
 | Status recovers without catalog churn | E2E refreshes after configuration changes and verifies unknown/unconfigured harnesses cannot launch a turn |
 | A prompt reaches the CLI as one literal argument | E2E stub logs every argv element and the prompt appears verbatim as the last element; unit tests pass a prompt containing shell syntax and an argument that looks like one to every `buildArgs` and to `runProcess`, and neither is ever re-parsed |
@@ -42,6 +45,21 @@ and processes. Add `DELEGATE_E2E_REAL=1` for one paid turn against the real
 | A nested server stops | A server started with `DELEGATE_DEPTH=2` refuses every delegation and launches nothing |
 | Shutdown runs once | `lifecycle.test.ts` drives the re-entrant close path and asserts the transport closes exactly once; it fails (`Expected: 1 / Received: 11`) against the naive guard. E2E additionally confirms the server exits 0 with empty stderr on stdin hang-up |
 | Protocol shape holds | Every response the server produces is parsed twice: once as structured content and once from the JSON text fallback, and both must be equal. A call the input schema rejects is answered by the MCP SDK before the delegate handler runs, so it arrives as a text-only error and is not covered here. |
+
+## Worker session history — 2026-12-05
+
+The owner accepted [DEL-01](product/changes/worker-session-history.md) on 2026-12-05 after the installed OpenCode 2.4.4 retest. Revision 1 covers Claude, Codex and AGY. Revision 2 adds OpenCode. The full stub suite’s shutdown failure also occurred on the `ecc2e00` baseline and remains recorded below.
+
+| Check | Result |
+| --- | --- |
+| Claude and Codex launch arguments | Passed with and without an explicit model. The registry and stub MCP checks observed `claude -p --no-session-persistence` and `codex exec --ephemeral`. The installed Codex 0.173.0 advertised the flag. Claude was absent from the MCP’s PATH. Live model turns and resulting resume histories were not exercised for either CLI. |
+| AGY conversation and settings isolation | AGY 1.5.24 listed only the matching conversation when each disposable profile contained a distinct test record. The worker check also passed with the sandbox option. A file-open check observed each invocation reading its own profile’s `settings.json`. |
+| AGY sign-in and discovery | The updated readiness path returned `configured` with the existing sign-in on Linux. Model discovery returned 20 selectors. Registry and stub MCP checks observed the same profile flag on worker launches. No paid AGY model turn was run. |
+| OpenCode dispatch | Registry tests passed for both default and explicit models. The stub MCP test observed `run --standalone --archived --model stub_provider/stub_model` followed by the prompt before the suite reached its shutdown failure. |
+| OpenCode archive state | In fresh offline databases, the same prompt with an unavailable model left the worker unarchived on 2.4.3 and archived on 2.4.4. On 2.4.4 the active-session API returned only the manual control, the archive filter returned only the worker, and fetching the worker by ID succeeded. `opencode session list` included both sessions in both versions. The check exercised prompt admission without a paid completion or an interactive UI. The [OpenCode CLI reference](https://github.com/anomalyco/opencode/blob/v2.4.4/services/site/src/docs/content/cli/commands.mdx) describes picker and inbox visibility. |
+| Installed OpenCode retest | After the Bun upgrade from 2.4.3 to 2.4.4, the shell’s `opencode --version` reported 2.4.4. The archive checks above passed again using that binary and the actual Delegate argument builder in a network-disabled container with disposable storage. All 13 registry tests passed. |
+| Package checks | All 80 unit tests passed (1,009 assertions). Biome checked 28 files. `git diff --check` passed. The unit and stub suites used cached SDK and Zod dependencies in an offline container. |
+| Full stub MCP end-to-end suite | **Failed.** The session-related assertions passed. Later, the Claude stub exited when the client disconnected, and the check for a surviving process returned `ESRCH`. The unmodified `ecc2e00` checkout reproduced the same failure. Assertions after that failure did not run. |
 
 ## Permission-control removal — partial verification
 
@@ -74,7 +92,7 @@ survivor-lifecycle failure; do not infer a full-suite pass from these criteria.
 The dated verification sections below are preserved historical evidence.
 Their mode-selection claims are obsolete, not current acceptance guarantees.
 
-## Current verification — 2026-10-15
+## Prior verification — 2026-10-15
 
 AGY unattended approval is now independent of sandbox selection. All three
 permission modes include `--mode accept-edits --dangerously-skip-permissions`;

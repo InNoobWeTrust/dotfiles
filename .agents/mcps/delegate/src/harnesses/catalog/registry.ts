@@ -43,6 +43,8 @@ export interface HarnessSpec {
 
 const join = (parts: string[][]): string[] => parts.flat()
 
+export const AGY_APP_DATA_DIR_ARG = "--app_data_dir=antigravity-delegate"
+
 export const HARNESSES: HarnessSpec[] = [
   {
     id: "amp",
@@ -69,10 +71,11 @@ export const HARNESSES: HarnessSpec[] = [
     promptFlag: "--print",
     modelSupported: true,
     notes:
-      "Antigravity CLI print mode. Uses agy's own agent and model catalogue, so `model` takes an agy model id rather than a provider string. Sessions are not separated from normal agy sessions; per-invocation isolation via --settings has not been verified.",
+      "Antigravity CLI print mode. Uses AGY model IDs and stores conversations in the antigravity-delegate profile.",
     buildArgs: (input) => {
       const args: string[] = []
       if (input.agySandbox) args.push("--sandbox")
+      args.push(AGY_APP_DATA_DIR_ARG)
       if (input.model) args.push("--model", input.model)
       return join([
         args,
@@ -91,7 +94,7 @@ export const HARNESSES: HarnessSpec[] = [
     notes:
       "Full tool surface (read, edit, shell, web) plus its own MCP servers. Reads `$CLAUDE.md` and the user and project settings of the working directory.",
     buildArgs: (input) => {
-      const args = ["-p"]
+      const args = ["-p", "--no-session-persistence"]
       if (input.model) args.push("--model", input.model)
       return join([args, [input.prompt]])
     },
@@ -107,7 +110,7 @@ export const HARNESSES: HarnessSpec[] = [
     notes:
       "Read-only sandbox by default. Codex refuses to run outside a git repository, so `workdir` should point at one; it also blocks forever if stdin stays an open pipe.",
     buildArgs: (input, workdir) => {
-      const args = ["exec", "-C", workdir]
+      const args = ["exec", "--ephemeral", "-C", workdir]
       if (input.model) args.push("--model", input.model)
       return join([args, ["--sandbox", "read-only", input.prompt]])
     },
@@ -215,9 +218,9 @@ export const HARNESSES: HarnessSpec[] = [
     promptFlag: null,
     modelSupported: true,
     notes:
-      "OpenCode `run` against the project config, agents, and skills of this workspace, started with `--standalone` so the turn runs in this server's own process group instead of being handed to an already-running OpenCode server that the wall-clock limit could not stop. Sessions are not separated from normal OpenCode sessions; no session-directory flag is available.",
+      "OpenCode uses the workspace config and existing sign-in. Each turn runs on a private server in Delegate's process group. With OpenCode 2.4.4, archived workers stay out of the interactive picker and inbox and remain available in `opencode session list` and by ID. Version 2.4.3 clears the archive flag on the first prompt.",
     buildArgs: (input) => {
-      const args = ["run", "--standalone"]
+      const args = ["run", "--standalone", "--archived"]
       if (input.model) args.push("--model", input.model)
       return join([args, [input.prompt]])
     },

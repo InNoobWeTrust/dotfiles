@@ -1,6 +1,6 @@
 /** Inspects native harness readiness and captures OpenCode discovery evidence. */
 import { devNull } from "node:os"
-import type { HarnessSpec } from "../catalog/registry.ts"
+import { AGY_APP_DATA_DIR_ARG, type HarnessSpec } from "../catalog/registry.ts"
 import { evaluateOpenCodeEvidence, type OpenCodeEvidence } from "./evidence/opencode.ts"
 import { inspectPi } from "./evidence/pi.ts"
 import {
@@ -24,10 +24,8 @@ export interface ReadinessResult {
 
 const AGY_CONFIGURED_REASON =
   "Antigravity CLI returned an account quota report; selected model access still depends on its plan and remaining quota."
-const AGY_NOT_CONFIGURED_REASON =
-  "Antigravity CLI requires authentication here; sign in interactively with `agy` and refresh the startup check."
-const AGY_UNKNOWN_REASON =
-  "Antigravity CLI readiness could not be determined from `agy --print /usage`; check that command manually and sign in with `agy` if needed."
+const AGY_NOT_CONFIGURED_REASON = `Antigravity CLI requires authentication in the Delegate profile. Run \`agy ${AGY_APP_DATA_DIR_ARG}\` to sign in and refresh the startup check.`
+const AGY_UNKNOWN_REASON = `Antigravity CLI readiness is unknown. Check \`agy ${AGY_APP_DATA_DIR_ARG} --print /usage\` in the MCP environment.`
 
 const CLAUDE_CONFIGURED_REASON =
   "Claude Code reports a local signed-in session; custom model availability still depends on Claude's own account settings."
@@ -91,7 +89,7 @@ async function inspectAgy(
     env: { ...options.env, AGY_CLI_DISABLE_AUTO_UPDATE: "true" },
   })
   // /usage is CLI-served account inspection, not a model turn. Suppress CLI log-file noise.
-  const run = await probe(["--log-file", devNull, "--print", "/usage"])
+  const run = await probe([AGY_APP_DATA_DIR_ARG, "--log-file", devNull, "--print", "/usage"])
   if (!run || !isParseableExit(run)) return result("unknown", AGY_UNKNOWN_REASON)
 
   const quotaReport = hasAgyQuotaPercentage(run.stdout)

@@ -189,7 +189,13 @@ describe("inspectReadiness", () => {
       })
 
       expect(calls).toHaveLength(1)
-      expect(calls[0]?.args).toEqual(["--log-file", devNull, "--print", "/usage"])
+      expect(calls[0]?.args).toEqual([
+        "--app_data_dir=antigravity-delegate",
+        "--log-file",
+        devNull,
+        "--print",
+        "/usage",
+      ])
       expect(calls[0]?.options.cwd).toBe("/workspace")
       expect(calls[0]?.options.wallTimeMs).toBeGreaterThan(0)
       expect(calls[0]?.options.wallTimeMs).toBeLessThanOrEqual(8_000)

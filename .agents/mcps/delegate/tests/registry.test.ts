@@ -32,16 +32,23 @@ describe("harness registry", () => {
     const workdir = "/tmp/work"
     const expected: Record<string, string[]> = {
       amp: ["-x", prompt],
-      agy: ["--mode", "accept-edits", "--dangerously-skip-permissions", "--print", prompt],
-      claude: ["-p", prompt],
-      codex: ["exec", "-C", workdir, "--sandbox", "read-only", prompt],
+      agy: [
+        "--app_data_dir=antigravity-delegate",
+        "--mode",
+        "accept-edits",
+        "--dangerously-skip-permissions",
+        "--print",
+        prompt,
+      ],
+      claude: ["-p", "--no-session-persistence", prompt],
+      codex: ["exec", "--ephemeral", "-C", workdir, "--sandbox", "read-only", prompt],
       crush: ["run", "--quiet", "-c", workdir, prompt],
       cursor: ["--trust", "--workspace", workdir, "-p", "--trust", prompt],
       droid: ["exec", "--cwd", workdir, prompt],
       gemini: ["-p", prompt],
       hermes: ["--in", workdir, "-z", prompt],
       kilo: ["run", "--dir", workdir, prompt],
-      opencode: ["run", "--standalone", prompt],
+      opencode: ["run", "--standalone", "--archived", prompt],
       pi: ["--print", prompt],
       qwen: ["-p", prompt],
     }
@@ -55,6 +62,7 @@ describe("harness registry", () => {
     const workdir = "/tmp/work"
     const expected: Record<string, string[]> = {
       agy: [
+        "--app_data_dir=antigravity-delegate",
         "--model",
         "some-model",
         "--mode",
@@ -63,15 +71,25 @@ describe("harness registry", () => {
         "--print",
         prompt,
       ],
-      claude: ["-p", "--model", "some-model", prompt],
-      codex: ["exec", "-C", workdir, "--model", "some-model", "--sandbox", "read-only", prompt],
+      claude: ["-p", "--no-session-persistence", "--model", "some-model", prompt],
+      codex: [
+        "exec",
+        "--ephemeral",
+        "-C",
+        workdir,
+        "--model",
+        "some-model",
+        "--sandbox",
+        "read-only",
+        prompt,
+      ],
       crush: ["run", "--quiet", "-c", workdir, "--model", "some-model", prompt],
       cursor: ["--trust", "--workspace", workdir, "-p", "--model", "some-model", "--trust", prompt],
       droid: ["exec", "--cwd", workdir, "--model", "some-model", prompt],
       gemini: ["-m", "some-model", "-p", prompt],
       hermes: ["--in", workdir, "--model", "some-model", "-z", prompt],
       kilo: ["run", "--dir", workdir, "--model", "some-model", prompt],
-      opencode: ["run", "--standalone", "--model", "some-model", prompt],
+      opencode: ["run", "--standalone", "--archived", "--model", "some-model", prompt],
       pi: ["--model", "some-model", "--print", prompt],
       qwen: ["-m", "some-model", "-p", prompt],
     }
@@ -105,6 +123,7 @@ describe("harness registry", () => {
 
   test("AGY sandbox remains an independent optional flag", () => {
     const base = [
+      "--app_data_dir=antigravity-delegate",
       "--mode",
       "accept-edits",
       "--dangerously-skip-permissions",
@@ -116,6 +135,7 @@ describe("harness registry", () => {
     expect(agy.buildArgs(input({ agySandbox: false }), "/tmp")).toEqual(base)
     expect(agy.buildArgs(input(), "/tmp")).toEqual(base)
     const withModel = [
+      "--app_data_dir=antigravity-delegate",
       "--model",
       "some-model",
       "--mode",

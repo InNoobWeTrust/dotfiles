@@ -2,7 +2,7 @@
 import { devNull } from "node:os"
 import { INLINE_OUTPUT_BYTES } from "../../../../shared/output/capture.ts"
 import { type ModelsInput, type ModelsOutput, modelsInputSchema } from "../../protocol/contracts.ts"
-import { harnessById } from "../catalog/registry.ts"
+import { AGY_APP_DATA_DIR_ARG, harnessById } from "../catalog/registry.ts"
 import { locate, type WhichFn } from "./detect.ts"
 import { evaluateOpenCodeEvidence } from "./evidence/opencode.ts"
 import {
@@ -41,7 +41,7 @@ async function discoverRows(
       ...context,
       env: { ...context.env, AGY_CLI_DISABLE_AUTO_UPDATE: "true" },
     })
-    const run = await probe(["--log-file", devNull, "models"])
+    const run = await probe([AGY_APP_DATA_DIR_ARG, "--log-file", devNull, "models"])
     if (!run || !isCleanExit(run))
       throw new Error("INSPECTION_FAILED: AGY catalog inspection failed or timed out.")
     return parseAgyModels(run.stdout)

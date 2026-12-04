@@ -26,6 +26,10 @@ if [ "$1" = "--version" ]; then printf 'stub 9.9.9\\n'; exit 0; fi
 if [ "\${DELEGATE_INSPECTION:-0}" = "1" ]; then
   name=$(basename "$0")
   printf '%s %s %s\\n' "$name" "$1" "$2" >> "$STUB_INSPECTION_LOG"
+  if [ "$name" = agy ]; then
+    [ "$1" = "--app_data_dir=antigravity-delegate" ] || exit 2
+    shift
+  fi
   case "\${name}:$1:$2" in
     agy:--log-file:${devNull})
       if [ "$3" = "models" ]; then
@@ -426,6 +430,7 @@ async function verifyStubbedEndToEnd() {
     const agyCalls = await callLog(logFile)
     expect(agyCalls).toHaveLength(2)
     expect(agyCalls[0]?.argv).toEqual([
+      "--app_data_dir=antigravity-delegate",
       "--mode",
       "accept-edits",
       "--dangerously-skip-permissions",
@@ -433,6 +438,7 @@ async function verifyStubbedEndToEnd() {
       agyPrompt,
     ])
     expect(agyCalls[1]?.argv).toEqual([
+      "--app_data_dir=antigravity-delegate",
       "--model",
       "gemini-pro",
       "--mode",
@@ -478,12 +484,20 @@ async function verifyStubbedEndToEnd() {
     const [first] = await callLog(logFile)
     expect(first?.cwd).toBe(workspacePath)
     expect(first?.depth).toBe("1")
-    expect(first?.argv).toEqual(["-p", "--model", "some-model", prompt])
+    expect(first?.argv).toEqual(["-p", "--no-session-persistence", "--model", "some-model", prompt])
 
     // A model the caller did not ask for is never invented.
     await api.call("delegate_run", { harness: "codex", prompt: "STUB_OK no model" })
     const second = (await callLog(logFile))[1]
-    expect(second?.argv).toEqual(["exec", "-C", root, "--sandbox", "read-only", "STUB_OK no model"])
+    expect(second?.argv).toEqual([
+      "exec",
+      "--ephemeral",
+      "-C",
+      root,
+      "--sandbox",
+      "read-only",
+      "STUB_OK no model",
+    ])
 
     // The obsolete option is rejected strictly for every configured harness,
     // including its former default; it must never be silently ignored.
@@ -592,6 +606,7 @@ async function verifyStubbedEndToEnd() {
     expect((await callLog(logFile)).at(-1)?.argv).toEqual([
       "run",
       "--standalone",
+      "--archived",
       "--model",
       "stub_provider/stub_model",
       "STUB_OK explicit paid selector",

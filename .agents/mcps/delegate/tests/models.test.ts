@@ -349,7 +349,12 @@ describe("external inspection failure is not a valid empty catalog", () => {
     expect(page.models).toEqual([{ selector: "paid-slug", label: "Paid Model" }])
     expect(calls).toHaveLength(1)
     expect(calls[0]?.file).toBe("/stub")
-    expect(calls[0]?.args).toEqual(["--log-file", devNull, "models"])
+    expect(calls[0]?.args).toEqual([
+      "--app_data_dir=antigravity-delegate",
+      "--log-file",
+      devNull,
+      "models",
+    ])
     expect(calls[0]?.options.cwd).toBe(cwd)
     expect(calls[0]?.options.env).toEqual({
       DELEGATE_INSPECTION: "1",
