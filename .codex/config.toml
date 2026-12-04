@@ -27,7 +27,7 @@ fullscreen_transcript = false
 agents_overview_grouping = "project"
 
 [tui.model_availability_nux]
-"gpt-6.1-sol" = 1
+"gpt-6.1-sol" = 2
 
 [mcp_servers.ui-studio]
 command = "mcp-ui-studio"

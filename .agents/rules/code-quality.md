@@ -52,7 +52,13 @@ trigger: always_on
   before trusting the map; a header does not establish codebase integrity.
 - **Map behavior before implementing or testing it.** For new or changed behavior,
   distinguish agreed rules from open choices and map the observable outcome to
-  its source in the owning README. For private requirements, keep the full map
+  its source in the owning README. For changes users or operators can observe,
+  follow [Product change planning](../skills/team-operating-model/references/phased-delivery.md#product-change-planning).
+  Before editing code or tests or delegating implementation, record the approved
+  change and its acceptance checks in the project's change record or owning
+  document. Update the board or roadmap when the work affects a card or milestone.
+  For a repair that restores documented behavior, reuse the existing requirement
+  and checks. For private requirements, keep the full map
   with the spec and include only what the README audience is authorized to see.
   Parent READMEs link to the owner; choose module boundaries by responsibility,
   not one directory per diagram box. If plausible answers differ materially,

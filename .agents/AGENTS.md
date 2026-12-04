@@ -39,6 +39,8 @@ Never stage, commit, push or discard changes without the required explicit appro
 
 ## Choose the trajectory
 
+Before choosing an implementation path for a change to user- or operator-visible behavior, read [Product change planning](skills/team-operating-model/references/phased-delivery.md#product-change-planning). Record the agreed change and acceptance checks in the project's own documents before editing code or tests or handing off implementation. This includes CLI flags and configuration defaults on the utility fast path. Follow `rules/code-quality.md` for which records to update.
+
 - **Production software:** `code-craft`; use MVP-first delivery and slicing proportionately. For rewrites, preserve/delete classification and consumer compatibility follow `rules/authority.md`.
 - **Scientific research and exploratory ideation:** the scientific discovery path in `research-discovery`; no production roadmaps, TDD, slicing or administrative terminology freezes. Favor literature-grounded hypotheses and falsifiable experiments.
 - **Utilities, dotfiles and bounded local fixes:** fast path after human stack approval. Resolve consequential uncertainty, reuse established tools, and verify observable behavior without compulsory phase files, DTO scaffolding or clean-room TDD. Small code is not automatically low risk.
