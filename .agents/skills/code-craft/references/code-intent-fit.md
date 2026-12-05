@@ -21,6 +21,8 @@ patch. Existing tests and abstractions describe current behavior; they can also
 encode legitimate undocumented data, domain, safety or consumer constraints.
 Discover those constraints rather than either obeying or discarding them by reflex.
 
+- **Gap vs. pre-baked patch & zero-base sunk-cost pivot:** Verify that a requested patch solves the actual *current → desired* gap rather than a surface symptom. When a fix path stalls into repeated workarounds, apply the **zero-base test** (*"if starting from scratch today with current facts, would I choose this approach?"*) and name one falsifiable pivot condition. Watch for **reinforcing rework loops** (*backlog ↑ → rush ↑ → bugs ↑ → rework ↑*)—break a link via narrower scope or verification rather than pushing faster.
+
 - **Patch:** Choose a local correction when it meets intent at the proper existing
   responsibility without concealing the underlying mismatch or expanding scope.
 - **Refactor:** Change the conflicting responsibility/design when needed to deliver
@@ -50,6 +52,8 @@ misunderstanding, with expected and actual results. Name preserved, removed and
 replaced behavior, affected consumers, executed proof and critical unknowns.
 Missing execution remains UNVERIFIED; tests derived from the patch do not establish
 the acceptance contract. Do not infer laziness or bad motives from a shortcut.
+
+- **Second-order proxy-gaming check:** Ask *"and then what?"*—verify that satisfying a test, linter, or adapter genuinely satisfies the behavioral requirement rather than optimizing the check while defeating real intent.
 
 If a decision is needed, supply intent versus located code conflict, consequences,
 options, recommendation and exact choice in the existing exception handoff.

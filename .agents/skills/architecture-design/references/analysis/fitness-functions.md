@@ -113,3 +113,11 @@ graph TD
 | **Resume-Driven Dev** | Bleeding-edge tools to pad resumes | Enforce production readiness checklist before adoption |
 | **Ivory Tower** | Specs disconnected from developer reality | Architects must code 20-30% time & review PRs |
 | **Analysis Paralysis** | Overthinking decisions indefinitely | Bezos 2-way door rule: reversible decisions = 70% info |
+
+---
+
+## 4. Systems Thinking & Uncertainty Resilience
+
+- **Stocks, flows, feedback loops & delays:** Identify accumulating stocks (queues, caches, tech debt, state—asymmetric drain vs. rebuild rates), map reinforcing (`+`) vs. balancing (`-`) loops (e.g., retry storms, rework spirals), and account for feedback delays so autoscalers or retry policies do not oscillate or overshoot.
+- **Leverage points:** Tuning numeric parameters (timeouts, pool sizes, quotas) is the weakest lever; durable architectural interventions target **rules/contracts, information flows, ownership boundaries, and system goals**.
+- **Outside view & 3-scenario optionality:** Anchor migration and capacity estimates in historical reference-class outcomes (*outside view*) rather than summing idealized step estimates. Under Knightian uncertainty (unproven load, adoption, or new technology), test candidate topologies across **Favorable**, **Base**, and **Adverse** scenarios; prefer moves that remain survivable across all three, preserve two-way-door optionality (staged rollouts, replaceable boundaries), and define observable early warning indicators.

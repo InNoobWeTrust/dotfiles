@@ -29,6 +29,7 @@ docs/research/INDEX.md        ← you are here
 | [→ quality gaps for Part 2 (leaf)](./thoughtworks-radar-vol34/details/quality-gaps-for-part2.md) | Mutation, a11y, sensors, CodeScene, metrics gaps | Enriching quality-tooling workshop |
 | [Open Code Review](./open-code-review/open-code-review.md) | Alibaba OCR hybrid architecture (deterministic gates + LLM), AACR-Bench, 1/9 token reduction | Adapting code review precision, anti-context-bleed, and bundling |
 | [→ architecture & mechanics (leaf)](./open-code-review/details/architecture-and-mechanics.md) | 6-gate filter, sliding window matcher, memory zones, rule resolution | Deep implementation mechanics of OCR |
+| [Four-level thinking roadmap](./four-level-thinking-roadmap/four-level-thinking-roadmap.md) | Complete 12-module catalog from `oFbxDwJyXWk` + verified 10-skill gap audit ([PDF](./four-level-thinking-roadmap/four-level-thinking-roadmap.pdf)) | Reviewing all video techniques before planning multi-skill updates |
 
 ## Promotion rules
 

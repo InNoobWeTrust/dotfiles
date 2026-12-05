@@ -21,6 +21,8 @@ access boundary. Close with a short readback: what is fixed, what the agent can
 vary, where it may act, and what comes back. Do not reopen settled choices; if
 there is no material gap, proceed to the agreed endpoint.
 
+**Socratic sequencing & operational definitions:** Ask clarification questions before *"why?"* (which triggers defensiveness); probe assumptions, evidence, rival perspectives, implications, and meta-questions only where they move the decision. When a conclusion depends on a fuzzy term (*"fast"*, *"clean"*, *"loyal"*), define it by observable criteria and test it with two-sided counterexamples (false exclusions and false inclusions).
+
 For a material behavior ambiguity, make the reverse interview concrete: show
 only the affected README branch, label the open decision, and give one situation
 where the alternatives produce different visible outcomes. Ask which outcome
@@ -92,6 +94,7 @@ status and scope before dependent work, not after a large delivery is generated.
   a solution. A plan request does not mean the solution is settled.
 - Research available facts before asking questions only the user can answer.
   Distinguish evidence, inference, reversible assumptions and unresolved decisions.
+- **Outside-view estimates:** Anchor effort, timeline, and risk expectations in comparable historical outcomes (*outside view*) before adjusting for local specifics rather than summing idealized step durations (*inside view*); label unavailable base rates `UNVERIFIED`.
 - Prefer the simplest adequate approach and existing capabilities. Respect real
   code, conventions, bounded contexts and data models; avoid hypothetical scale.
 - Explain consequential choices in plain language: relevant facts and unknowns,

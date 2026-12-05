@@ -1,20 +1,21 @@
 # Essential Policies for Every Project
 
-Eighteen narrow rule files were consolidated into **seven short policies**. Policies stay always-on constraints; detailed *methods* live in skills and load only when a workflow needs them. The `details/rule-*.md` leaves in this section are archived rationale — they explain why each policy cluster exists, and are no longer install targets.
+Eighteen narrow rule files were consolidated into **seven short policies**, later joined by an eighth reality-grounded policy (`reality-check.md`). To keep default context lean, `evidence.md`, `git-safety.md`, and `reality-check.md` stay `always_on`; the other five load progressively via `model_decision` and `rules/INDEX` before affected actions. Detailed *methods* live in skills and load only when a workflow needs them. The `details/rule-*.md` leaves in this section are archived rationale — they explain why each policy cluster exists, and are no longer install targets.
 
-## The seven policies
+## The eight policies
 
-| Policy | Covers | Load when |
-|---|---|---|
-| `rules/authority.md` | Decision ownership (autonomous/collaborative/approval-gated), consequence-first safety, resource bounds, informed alignment for material decisions | Always-on pointer; read body when ownership or a stop condition is in play |
-| `rules/evidence.md` | Self-grounded verification (priors before artifact), tool-call outcome verification, anti-gaslight circuit breaker | Always-on pointer; read body before completion claims or side-effecting tool calls |
-| `rules/skill-use.md` | Index-first skill discovery, inspection vs. activation, binding workflow execution | Always-on pointer; read body when routing or executing a skill |
-| `rules/execution-safety.md` | Pre-execution gate, sandbox routing, secrets, long-running processes | Before the first shell command, and for any process/resource question |
-| `rules/git-safety.md` | Staging, committing, pushing, destructive git actions | Any git operation |
-| `rules/code-quality.md` | Reuse-first baseline, design principles, fast-path proportionality, test selection/persistence, ubiquitous language | Before implementation planning and for every file written |
-| `rules/document-formats.md` | Typst/PDF default for human-facing documents, Markdown exceptions | Creating, revising, or sharing a document |
+| Policy | Loading | Covers | Load when |
+|---|---|---|---|
+| `rules/evidence.md` | `always_on` | Self-grounded verification, tool-call checks, anti-sycophancy, loop breaker | Always loaded; apply before completion claims, side-effect calls, or pushback |
+| `rules/git-safety.md` | `always_on` | Staging, committing, pushing, destructive git actions, path portability | Always loaded; apply to any Git operation |
+| `rules/authority.md` | `model_decision` | Decision ownership, direction gate, stack gate, autonomy, root compatibility | Before intake/design/implementation or when ownership/compatibility is in play |
+| `rules/skill-use.md` | `model_decision` | Index-first skill discovery, inspection vs. activation, binding workflows | When routing, activating, authoring, or auditing a skill |
+| `rules/execution-safety.md` | `model_decision` | Pre-execution gate, sandbox/push routing, secrets, long-running processes | Before the first shell command, and for any process/resource question |
+| `rules/code-quality.md` | `model_decision` | Reuse-first baseline, library-free score, structure/cleanup, tests | Before stack research, design/implementation, review, or test planning |
+| `rules/document-formats.md` | `model_decision` | Typst/PDF default for human-facing documents, Markdown exceptions | Creating, revising, or sharing a document |
+| `rules/reality-check.md` | `always_on` | Reality-grounded `When -> Do` efficiency & reasoning tripwires (MECE pruning, door rigor, sunk-cost/proxy checks) | Always loaded; apply to non-trivial framing, diagnosis, option selection, estimates/forecasts, or struggling paths |
 
-Keep an `INDEX`-first map (`rules/INDEX`) rather than loading all seven bodies; policies are short precisely so the always-on layer stays cheap.
+Keep an `INDEX`-first map (`rules/INDEX`) so the five `model_decision` policies load only when triggered and the always-on layer stays cheap.
 
 ## Methods that moved into skills
 
@@ -30,6 +31,7 @@ Keep an `INDEX`-first map (`rules/INDEX`) rather than loading all seven bodies; 
 | Phased delivery | `skills/team-operating-model/references/phased-delivery.md` | Multi-phase delivery; usable directly for solo work |
 | Vertical slicing | `skills/team-operating-model/references/slicing.md` | Feature decomposition; usable directly for solo work |
 | Document formats and templates | `skills/technical-communication/references/document-formats.md` | Authoring or auditing documents |
+| Reality-grounded thinking | `skills/working-principles/references/reality-grounded-thinking.md` | Non-trivial problem framing, hidden assumptions, sunk-cost checks, second-order effects, base rates, or scenario robustness |
 
 Skills never link back to rule files; the dependency is one-way so a skill stays portable outside a governed harness.
 

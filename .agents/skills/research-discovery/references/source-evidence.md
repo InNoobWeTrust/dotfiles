@@ -10,6 +10,15 @@ Use while selecting sources and reconciling claims. Scale detail to the learning
 4. Seek independent corroboration for consequential claims and a source/case that could contradict them. Two genuinely independent evidence lines are stronger than ten copies; absence of corroboration is a disclosed limit, not reason to manufacture consensus.
 5. Stop at the agreed budget or sufficient task coverage. Note what is still unknown and the smallest useful next source.
 
+### Evidence ladder & SIFT lateral reading
+
+- **5-tier evidence ladder** (weakest → strongest for causal claims): (1) personal anecdote, (2) expert opinion without data, (3) observational comparison, (4) randomized/controlled experiment (balances unknown confounders), (5) multi-study synthesis. Fluent AI prose and confident tone are tier 0, never evidence.
+- **SIFT lateral reading:** Before relying on a consequential external source: **Stop**, **Investigate** who stands behind the source laterally (outside the page itself), **Find** independent corroboration, and **Trace** quotes, figures, and statistics back to their original primary record.
+
+### Number & metric hygiene
+
+For every load-bearing statistic verify: (1) what is counted, (2) denominator (`N`), (3) comparison baseline, (4) who computed it from what data, and (5) practical magnitude. Watch for **relative-vs-absolute distortion** (show absolute baselines alongside multipliers), **mean-vs-median skew**, and **regression to the mean** after extreme outliers.
+
 ## Compact evidence ledger
 
 Record per decision-relevant claim, not every sentence:

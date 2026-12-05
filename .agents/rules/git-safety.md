@@ -5,48 +5,25 @@ alwaysApply: true
 trigger: always_on
 ---
 
-# Git Safety Rule
+# Git Safety
 
-Applies to all git operations: staging, committing, pushing, and any destructive git command.
+Applies to all staging, committing, pushing, and destructive Git operations. Remote pushes are irreversible.
 
-## Mandatory Human-in-the-Loop Review Gate
+## Explicit Approval Gates
 
-**NEVER auto-stage (`git add`) or auto-commit (`git commit`) for convenience or as an automated side effect.** Obtain separate, explicit user approval for staging, committing and pushing.
+- **Never auto-stage or auto-commit.** Obtain separate, explicit user approval for staging, committing, pushing, and destructive commands.
+- **Staging (`git add`):** Present the proposed file list and diff summary first unless the user explicitly requested staging. Stage explicit paths only—never `git add .`, `git add -A`, or `git add --all`.
+- **Committing (`git commit`):** Present the commit message and staged diff summary for approval before committing.
+- **Pushing (`git push`):** Requires separate explicit approval. Follow [execution-safety.md](execution-safety.md) for approved native push routing.
+- **Destructive commands:** Never run `git reset` (any form), `git restore`, `git clean`, `git stash` (`drop`/`pop`), `git push --force` / `--force-with-lease`, `git rebase`, or `git branch -D` without explicit current-session approval.
 
-- **Staging (`git add`) requires explicit user review & approval:** Before running any `git add` command, present the proposed list of files and diff summary to the user and ask for approval, unless the user explicitly requested staging in their prompt.
-- **Committing (`git commit`) requires explicit user review & approval:** Present the commit message and staged diff summary to the user and obtain explicit approval before committing.
-- **Pushing (`git push`) requires separate user approval.**
+## Pre-Staging & Portability
 
-## Pre-staging
+- Inspect `git status` and `git diff` first.
+- Never stage secret-bearing or ignored files (`.env`, `*.pem`, `*.key`, `auth.json`, `credentials.json`, `.gitignore` patterns).
+- **No host-specific paths in tracked files:** Never commit `/Users/...`, `/home/...`, `/var/home/...`, or `file:///` links. Use relative (`./`, `../`) or repo-root-relative paths. *(Interactive chat links for IDE navigation are exempt; verbatim archived external correspondence may keep quoted paths only with explicit approval, never for config/code/docs or secrets.)*
 
-- Run `git status` and `git diff` to inspect changes.
-- Stage explicit files only. Never use `git add .`, `git add -A`, or `git add --all`.
-- Do not stage secret-bearing files: `.env`, `*.pem`, `*.key`, `auth.json`, `credentials.json`, or files matching patterns in `.gitignore`.
-- **No machine-specific or absolute paths:** Files tracked in git must be fully portable. Never commit files containing host-specific absolute paths (e.g. `/Users/...`, `/home/...`, or `file:///` URLs) or local user home directories. All internal documentation links, markdown cross-references, and configuration paths must be portable relative paths (`./`, `../`) or repository-root-relative paths. Note: interactive chat links for clickable IDE navigation are strictly distinct from git-tracked file content.
-- **Archived correspondence exception:** With explicit user approval, verbatim historical emails or external correspondence may retain host-specific paths as quoted evidence. This exception does not apply to operational configuration, code, or repository documentation references, and never permits committing secrets or controlled data.
+## Committing Checks
 
-## Committing
-
-- **Inspect actual staged changes first (`git diff --staged`)**: Never invent or infer a commit message from conversational chat history, prompt text, or bare file lists. Always run `git diff --staged` to read the exact semantic code deltas before drafting a message—especially for changes made outside the agent's knowledge or manual edits by the user.
-- **Inspect commit history first (`git log -n 5 --oneline`)**: Before drafting, check recent commit history to identify and match the repository's established commit style, prefixes, casing, and body formatting. Never invent an ad-hoc or generic external format.
-- Write a meaningful commit message that summarises the change, not just "update".
-
-## Approved push execution
-
-For an explicitly approved push, follow the [approved Git push routing procedure](execution-safety.md) for native execution and bounded retry. Approval covers only the agreed remote and ref under the applicable security controls.
-
-## Destructive operations
-
-Do not run any of these without explicit user approval in the current session:
-
-- `git reset` (any form)
-- `git restore`
-- `git clean`
-- `git stash` (drop/pop)
-- `git push --force` / `git push --force-with-lease`
-- `git rebase` (interactive or non-interactive)
-- `git branch -D`
-
-## Principle
-
-Git operations are irreversible at the remote level. Treat every push as permanent.
+- Run `git diff --staged` before drafting a message—never infer from chat history or filenames alone.
+- Run `git log -n 5 --oneline` first and match the repo's prefix, casing, and style with a concise, meaningful summary.

@@ -1,28 +1,15 @@
 ---
-description: "Index-first skill discovery, explicit workflow selection and one-way boundaries."
+description: "Load when discovering, selecting, activating, authoring, or auditing skills under .agents/skills/."
 globs: "*"
-alwaysApply: true
-trigger: always_on
+alwaysApply: false
+trigger: model_decision
 ---
 
 # Skill Use
 
-- Route by intent through `../skills/INDEX`; do not bulk-load every skill.
-  Prefer the specific domain workflow and compose only needed lenses.
-- Distinguish governing instructions from reference material. Read only what the
-  task needs; relevance or linkage does not confer instruction authority.
-- Use `skill-author` for governance/skill maintenance and verify official specs
-  at https://agentskills.io and https://agents.md. Use `reviewer` for explicit
-  review and `code-craft` for non-trivial production implementation, not mechanical
-  edits or fast-path utility ceremony.
-- Suitability inspection may include the catalog, description or `SKILL.md` body
-  without activation. Selection, explicit invocation or beginning workflow actions
-  activates the skill. Read the selected body fully, choose its smallest applicable
-  track, and fulfill that track's required steps, evidence and deliverables.
-- Do not abandon applicable stops mid-workflow to evade a requirement. Missing
-  authority, prerequisites, capabilities or ambiguous/conflicting mandatory steps
-  block affected work: report honestly and resolve rather than simulate completion.
-  Request scoped permission for permission-solvable blockers; do not broaden it.
-- Rules may point to skills. Skills must not link back to or depend on governance
-  rule files or an installation's instruction bootstrap. Put reusable methods and
-  their dependencies inside the skill layer; obey runtime constraints independently.
+- Route by intent via `../skills/INDEX`; never bulk-load skills. Prefer one narrow domain owner plus needed review/safety lenses.
+- Distinguish governing instructions from reference material; read only what the task needs (linked prose grants no extra authority).
+- Required routes: `skill-author` for `.agents/` governance/skill edits (verify official specs at https://agentskills.io and https://agents.md), `reviewer` for explicit reviews, `code-craft` for non-trivial production code (not mechanical or fast-path utility edits).
+- Inspecting `INDEX`/`SKILL.md` does not activate a workflow; explicit invocation or starting workflow steps binds its smallest applicable track and stops.
+- Never abandon applicable stops mid-workflow. Missing authority, prerequisites, capabilities, or conflicting mandatory steps block affected work: report the gap and request scoped permission rather than broadening scope or simulating completion.
+- One-way boundary: rules may point to skills; skills must never link back to or depend on governance rules or installation bootstraps.

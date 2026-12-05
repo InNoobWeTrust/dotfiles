@@ -13,6 +13,8 @@ For delegated work, the primary supplies the worker with necessary source contex
 - **Proportionality**: Calibrate documentation depth strictly to the subject. Small utilities require concise, focused guides rather than multi-document sharding.
 - **Single Source of Truth**: Link to authoritative definitions and specifications rather than duplicating content across files where it can drift.
 - **Reader, Not Conversation Partner**: Establish who will use the artifact, what they need to do, and what knowledge or references they can reasonably have. Include necessary explanation; omit unrelated conversation history and preserve the scope of account-, deployment-, and investigation-specific claims. Read the draft as someone without the chat: neither unexplained shared assumptions nor a transcript dump is acceptable.
+- **Four Intellectual Standards & Operational Definitions**: Keep load-bearing claims *clear, accurate, specific, and relevant*; operationally define any critical term a conclusion depends on by observable criteria and test it against false inclusions and false exclusions.
+- **Jargon-Free Understanding Test**: Explain core conclusions plainly without unnecessary jargon; wherever plain explanation stalls, clarify the underlying gap before publishing.
 
 ### Operational Behavior
 

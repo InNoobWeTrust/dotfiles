@@ -29,6 +29,8 @@ Turn data into **decision-ready** narratives: goal-aligned, multi-lens, evidence
 - Visuals must not exceed the approved `claim_ceiling`; if certainty is weak, show caveats in text/caption.
 - Before rendering, check each quantitative claim against its source values, including period, direction, denominator, and any derived ratio. Check each material narrative sentence against its recorded `claim_ceiling`; hedges, labels, or disclaimers do not lower the language level. Rewrite unsupported explanations as observations or questions, and correct/remove any mismatched calculation.
 - At descriptive/temporal ceilings, naming a possible driver as an account of the observed pattern remains an explanatory claim even when hedged or listed among alternatives; retain it only as an evidence-seeking question that asks what observation or comparison would distinguish it, without asserting that it explains the pattern (for example, “may reflect X” versus “what evidence would distinguish X from Y?”).
+- **Five number questions & three traps:** For every quantitative claim verify what it counts, its denominator, comparison baseline, source/method, and practical magnitude; surface **relative-vs-absolute** framing (show absolute baselines alongside multipliers), **mean-vs-median** skew on heavy-tailed distributions, and **regression to the mean** after extreme periods.
+- **Calibrated uncertainty language:** Replace ambiguous probability adjectives (*"likely"*, *"high chance"*) with explicit numeric ranges or named scenarios when supported by evidence, without fabricating precision under deep uncertainty.
 
 ## Visual generation gate
 

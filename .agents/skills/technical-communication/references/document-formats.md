@@ -12,7 +12,7 @@ Load before creating, saving, substantially revising, or sharing a document. Ide
 |---|---|
 | Standalone human report, proposal, guide, or assessment | `.typ` source + compiled `.pdf` |
 | Repository index, topic entry, concise main points, GitHub issue or PR | Markdown; link comprehensive detail as a PDF when present |
-| Comprehensive repository narrative, chapters or appendices | `main.typ` including `details/*.typ` → one `main.pdf` |
+| Comprehensive repository narrative, chapters or appendices | `<topic>.typ` (descriptive topic slug, never a stub like `main.typ`) including `details/*.typ` → one `<topic>.pdf` |
 | Bibliographic source records and citation metadata | Prefer `.bib`; generate the reference list in Typst. Use `.typ` only where `.bib` is unsuitable or cannot represent the information adequately |
 | Documentation site/parser or mandated rendered-review workflow requiring Markdown detail | Its required native format; record the specific consumer |
 | Agent instructions and skill/governance references (`AGENTS.md`, `SKILL.md`, etc.) | Required Markdown and supported metadata |

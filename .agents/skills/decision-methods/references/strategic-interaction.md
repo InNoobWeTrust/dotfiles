@@ -86,6 +86,10 @@ reversibility. A stable or profitable arrangement is not automatically desirable
 Expose unresolved value choices to the legitimate decision owner. Vary plausible beliefs,
 preferences and constraints: prefer robust options over ones requiring perfect rationality.
 
+### Iterated cooperation & prophylaxis
+
+For repeated interactions, favor strategies combining four durable properties: **Nice** (never defect first), **Retaliatory** (respond promptly so exploitation does not pay), **Forgiving** (restore cooperation once behavior is repaired), and **Clear** (predictable triggers and boundaries). Before committing a move, ask what pivotal counterparts are trying to achieve (*prophylaxis*)—and never convert high-trust cooperative relationships into adversarial games.
+
 ## 5. Discriminate, then hand back
 
 Name the smallest useful evidence check: a record, measurement, authorized conversation

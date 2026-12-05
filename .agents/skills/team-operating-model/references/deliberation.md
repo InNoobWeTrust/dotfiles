@@ -85,6 +85,13 @@ missing mandatory expertise/evidence remains a blocker.
 For persistent work, a synthesized plan is only a candidate until the primary
 versions and approves it. Execute only the current approved revision/unit.
 
+### Anti-groupthink & independent ideation controls
+
+- **Blind opening drafts (silent brainwriting):** Collect independent written stances or numeric estimates from workers *before* cross-sharing so sequential anchoring and conformity do not compress variance.
+- **Authority speaks last:** Omit the primary's preferred solution from initial worker briefs until independent positions return.
+- **Dedicated flaw-finder:** Assign at least one perspective explicitly to hunt failure modes, hidden assumptions, and disconfirming evidence (Devil's Advocate / pre-mortem).
+- **AI co-thinking discipline:** Establish an independent baseline and acceptance criteria first, use delegated critiques adversarially to expose flaws rather than rubber-stamping fluent drafts, and verify critical facts/numbers against primary sources.
+
 ## Output shape
 
 Chat summaries need no file. Saved human-facing reports follow the receiving

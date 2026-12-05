@@ -78,6 +78,12 @@ For each finding, answer:
    code patterns. Verify the cited code actually says what the finding
    claims.
 
+### Step 2.5: Argument & Evidence Stress-Test
+
+- **Standard form + bridge & inversion tests:** Strip persuasive framing into `Premises → Conclusion`. Name the unstated bridge linking observed code/signal `A` to claimed defect/impact `B`, then negate the bridge—if the finding collapses, verify that hidden assumption directly. Reject **affirming the consequent** (*"pattern/symptom X exists → exploit/cause X exists"*).
+- **Five fallacy breakers:** Check for *Ad Hominem* (would this change if someone else wrote it?), *Straw Man* (does the artifact actually claim/do that?), *Bandwagon* (*"industry best practice"* is not evidence of fit here), *False Dilemma* (is there a simpler third option?), and *Correlation → Causation* (coincidence, reverse direction, or 3rd confounder?).
+- **AI fluency trap:** Polished prose, plausible citations, and dramatic severity labels are tier-0 evidence—verify raw sources, denominators, and comparison baselines directly.
+
 ### Step 3: Classify Each Finding
 
 ```

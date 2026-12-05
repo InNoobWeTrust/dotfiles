@@ -8,8 +8,8 @@ Standard scannable templates designed to prevent AI-generated discursive prose a
 
 | Document structure | Default source | Key sections |
 |---|---|---|
-| [Technical guide / how-to](../assets/templates/technical-guide.md) | `docs/guides/<topic>/README.md` + `main.typ`/`main.pdf` when substantial | Entry: purpose, quick start, caveats, PDF link; book: procedure, verification, failures, references |
-| [System overview](../assets/templates/system-overview.md) | `docs/architecture/<system>/README.md` + `main.typ`/`main.pdf` when substantial | Entry: boundary and mental model; book: topology, components, trade-offs, invariants |
+| [Technical guide / how-to](../assets/templates/technical-guide.md) | `docs/guides/<topic>/README.md` + `<topic>.typ`/`<topic>.pdf` when substantial | Entry: purpose, quick start, caveats, PDF link; book: procedure, verification, failures, references |
+| [System overview](../assets/templates/system-overview.md) | `docs/architecture/<system>/README.md` + `<system>.typ`/`<system>.pdf` when substantial | Entry: boundary and mental model; book: topology, components, trade-offs, invariants |
 | [Section index](../assets/templates/section-index.md) | `docs/<section>/INDEX.md` | Topic catalog and reader journeys |
-| [Deep detail](../assets/templates/deep-detail.md) | `docs/<section>/<topic>/details/<leaf>.typ` | Scope, context, mechanism, full schema; included in `main.pdf`, not a separate reading assignment |
+| [Deep detail](../assets/templates/deep-detail.md) | `docs/<section>/<topic>/details/<leaf>.typ` | Scope, context, mechanism, full schema; included in `<topic>.pdf`, not a separate reading assignment |
 | [Code module README](../assets/templates/module-readme.md) | `<module>/README.md` | Required repository-rendered entry point: purpose, flow, usage, public surface, invariants |

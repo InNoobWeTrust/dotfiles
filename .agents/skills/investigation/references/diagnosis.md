@@ -21,7 +21,8 @@ When context is uncertain or mixed, load [Cynefin](cynefin.md) to choose an appr
 |---|---|---|---|
 | Vague symptom | 5W → 5 Whys | Define → Analyze | [define and debug](define-and-debug.md), [root cause frameworks](root-cause-frameworks.md) |
 | Multiple causes | Ishikawa | Analyze | [root cause frameworks](root-cause-frameworks.md) |
-| Recurring / systemic | Iceberg | Analyze | [root cause frameworks](root-cause-frameworks.md) |
+| Multi-factor drop / broad search space | MECE Issue Tree (hypothesis pruning) | Analyze | [root cause frameworks](root-cause-frameworks.md) |
+| Recurring / systemic | Iceberg + feedback loops/delays | Analyze | [root cause frameworks](root-cause-frameworks.md) |
 | Stuck on assumptions | First Principles | Analyze | [root cause frameworks](root-cause-frameworks.md) |
 | Live incident | OODA | Solve | [solve and challenge](solve-and-challenge.md) |
 | Iterative improvement | PDCA | Solve | [solve and challenge](solve-and-challenge.md) |

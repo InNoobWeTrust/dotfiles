@@ -24,3 +24,7 @@
 | Satellite stack same factor | Hidden concentration | Stress co-failure |
 | Cut hedge to buy carry under collapse fear | Inverted priorities | Cash/hedge before satellite |
 | Analysis paralysis forever | No decision | Time-box; decision card with triggers |
+| Trusting gut feel on markets | Fails regular-environment & fast-feedback conditions | Base-rate + written process |
+| Anchoring on entry price + bullish confirmation | Holds broken thesis because price looks "cheap" | Zero-base cash test + 3 bear reasons |
+| Positive EV with ruinous left tail | One tail event wipes out capital | Hard survival/ruin floor first |
+| Fake precision under Knightian uncertainty | Exact % hides unknowable regimes | 3-scenario survival (favorable/base/adverse) + optionality |

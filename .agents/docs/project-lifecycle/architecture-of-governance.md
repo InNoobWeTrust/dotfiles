@@ -26,7 +26,7 @@ The project's `.agents/` directory follows this structure:
 
 ```
 <project-root>/.agents/
-├── rules/                    # Short always-on policies (7) + INDEX map
+├── rules/                    # Short policies (3 always-on, 5 triggered) + INDEX map
 │   ├── INDEX                 # Trigger table: load a policy body only when it fires
 │   ├── authority.md          # Decision ownership, consequence-first safety, alignment
 │   ├── evidence.md           # Self-grounded verification, tool-call checks, anti-gaslight
@@ -34,7 +34,8 @@ The project's `.agents/` directory follows this structure:
 │   ├── execution-safety.md   # Pre-execution gate, sandbox routing, secrets, processes
 │   ├── git-safety.md         # Staging, committing, pushing, destructive actions
 │   ├── code-quality.md       # Reuse-first baseline, design principles, test persistence
-│   └── document-formats.md   # Typst/PDF default, Markdown exceptions
+│   ├── document-formats.md   # Typst/PDF default, Markdown exceptions
+│   └── reality-check.md      # Reality-grounded When->Do reasoning tripwires
 │
 ├── skills/                   # Complete workflows loaded per-task
 │   ├── INDEX                 # Routing table: which skill fits which task

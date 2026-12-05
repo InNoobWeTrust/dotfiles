@@ -12,6 +12,12 @@ Establish a complete problem statement before analyzing anything.
 
 Produce a crisp statement: _"[Who] experiences [What] in [Where] since [When], causing [impact]."_
 
+### Gap vs. Symptom vs. Pre-Baked Solution & Observation Discipline
+
+- **Gap framing:** Define the explicit *current → desired* gap. Reject bare symptoms or pre-baked solutions (*"we need a cache/library"*) disguised as the problem statement—ask what outcome the proposed fix is meant to achieve. When stuck, reframe across 5 angles: broader, narrower, another stakeholder's viewpoint, inverted (*"what guarantees failure?"*), or dropping one assumed constraint.
+- **See / Think / Wonder & Ladder of Inference:** Record witnessable tool/log facts (**See**) separately from interpretations (**Think**, each anchored to a specific observation) and falsifying questions (**Wonder**). Before acting on a conclusion, climb back down the 7-rung ladder (`data pool → selected subset → assigned meaning → added assumption → conclusion → belief → action`) to inspect unselected evidence that contradicts your narrative.
+- **Affirming-the-consequent guard:** Matching symptom `X` does not prove cause `X`; check competing causes before patching.
+
 ### Kepner-Tregoe Situation Appraisal
 
 Use when facing a tangle of issues and you don't know where to start.

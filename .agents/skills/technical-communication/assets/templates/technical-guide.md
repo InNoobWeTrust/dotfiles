@@ -48,6 +48,6 @@
 ---
 
 ## 4. Deep Details & References
-- **Complete guide:** [Read the PDF](./main.pdf).
+- **Complete guide:** [Read the PDF](./<topic>.pdf).
 - Related specification, when applicable: [Authentication system](../../architecture/auth-system/README.md).
 ````

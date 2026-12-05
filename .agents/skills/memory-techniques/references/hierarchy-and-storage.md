@@ -78,6 +78,10 @@ The short-term entry must be self-contained enough to resume without the origina
 3. **Key Decisions** — decisions made this session with rationale. Mark `(finalised)` or `(fluid)` — only finalised ones consolidate.
 4. **Blockers** — concrete blockers.
 5. **Next Steps** — actionable, numbered.
+
+### Optional: Forecast & Calibration Log (4-Line Thinking Journal)
+
+For consequential predictions or high-stakes decisions where hindsight bias distorts later retrospectives, optionally append a 4-line entry in short-term or task notes: `(1) Facts observed` / `(2) Prediction or belief + % confidence` / `(3) Basis/evidence` / `(4) Actual outcome [filled once known]`. This supports honest monthly or Brier-style calibration review during requested consolidation without changing frontmatter schemas or triggering automatic dream cycles.
 6. **Open Questions** — need user input.
 7. **Files & Git Context** — modified files, key paths, useful commands, tool discoveries.
 8. **Quality & Compliance** — only when the project handles regulated / sensitive data. Trigger: `AGENTS.md` or `docs/engineering/quality-gates.md` lists regulated data, OR this session performed a data mutation on business entities. When applicable, record: quality gates passed/failed, security checks run, exceptions granted (with rationale), data mutations requiring audit logs, and unaddressed compliance gaps.

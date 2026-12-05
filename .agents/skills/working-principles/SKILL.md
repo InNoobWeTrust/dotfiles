@@ -40,6 +40,7 @@ Add a descriptive row to `assets/catalog.csv` and a reference only when an exist
 
 - [Catalog](assets/catalog.csv)
 - [Baseline](references/baseline.md)
+- [Reality-grounded thinking](references/reality-grounded-thinking.md) — 4-level reasoning toolkit and `When -> Do` reflexes for problem framing, hidden assumptions, sunk-cost checks, second-order effects, base rates, and scenario robustness
 - [Planning and shared understanding](references/planning.md) — lightweight discovery, bounded plans and consumer transitions; usable without formal specifications
 - [Multi-level planning orchestration](references/multi-level-planning.md) — for design before non-trivial implementation: the primary dispatches a separate author and a separate independent reviewer per level (outcome/stack → architecture → structure → slices), records approval, and descends only after each level passes
 - [Research](references/research.md)

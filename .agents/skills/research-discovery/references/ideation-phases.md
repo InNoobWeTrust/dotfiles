@@ -2,10 +2,11 @@
 
 Before generating ideas, ensure the opportunity or challenge is well-defined.
 
-1. **State the problem** in one clear sentence.
+1. **State the problem** as the explicit *current → desired* gap in one clear sentence (reject symptoms and pre-baked solutions).
 2. **Ask "Why?" 3 times** to uncover the core motivation or value (avoid surface symptoms).
 3. **Define success** — what does an outstanding concept look like?
 4. **Identify assumptions** — what are we taking for granted that could be wrong?
+5. **Double Diamond & 5-angle reframing** — complete the problem diamond (diverge then converge on the *real gap*) before opening the solution diamond; when stuck, reframe broader, narrower, from another stakeholder's viewpoint, inverted (*"what guarantees failure?"*), or with one assumed constraint dropped.
 
 > [!TIP]
 > - If the problem involves a tricky bug, complex debugging, or deep root-cause analysis, load a structured root-cause investigation capability instead to apply analytical diagnostic frameworks (5 Whys, Fishbone, OODA).
@@ -20,10 +21,11 @@ Choose one or more techniques based on the ideation context:
 | Technique | When to Use | How It Works |
 | :--- | :--- | :--- |
 | **Classic Brainstorm** | General ideation | Quantity over quality. Suspend judgment completely. Build on others' ideas. |
-| **SCAMPER** | Improving existing things | **S**ubstitute, **C**ombine, **A**dapt, **M**odify, **P**ut to other use, **E**liminate, **R**everse. |
+| **Silent Brainwriting** | Group or multi-worker ideation | Write ideas independently in silence first, share anonymously without anchoring, build silently on others' entries, then discuss (avoids turn-blocking, evaluation fear, and social loafing). |
+| **SCAMPER** | Improving existing things | **S**ubstitute, **C**ombine, **A**dapt, **M**odify, **P**ut to other use, **E**liminate, **R**everse/Invert (inversion and cross-domain structural borrowing yield non-obvious breakthroughs). |
 | **Worst Possible Idea** | Breaking creative blocks | Generate intentionally terrible ideas, then invert them to discover strong ones. |
 | **Random Entry** | Stuck in a rut | Pick a random word or image, and force semantic connections to the problem. |
-| **Analogy/Metaphor** | Gaining new perspectives | Ask: "How does nature or another industry/domain solve a similar problem?" |
+| **Analogy/Metaphor** | Gaining new perspectives | Cross-domain structural borrowing: ask *"Where has someone already solved a structurally identical problem?"* |
 | **What If...** | Exploring extremes | Remove constraints: "What if budget was unlimited? What if we had only 1 day?" |
 
 ---
@@ -49,7 +51,7 @@ When acting as a facilitator (either in an interactive command session or guidin
 
 ## Phase 4: Convergent Techniques (Focus & Refine)
 
-Once a volume of ideas is generated, organize and prioritize them:
+Once a volume of ideas is generated (strictly separate **Diverge** from **Converge**—exhaust obvious ideas first and never critique while generating), organize and prioritize them:
 
 1. **Affinity Mapping**: Group related ideas into cohesive themes and name the themes.
 2. **Elimination**: Remove duplicates or ideas that clearly violate hard constraints.
@@ -58,6 +60,7 @@ Once a volume of ideas is generated, organize and prioritize them:
    - **Effort**: How difficult, costly, or time-consuming is it to build?
    - **Risk**: What technical, operational, or security risks does this introduce?
 4. **Selection**: Choose the top 3-5 ideas for deeper exploration.
+5. **Rough Prototype**: Build the cheapest rough probe to test the top candidate before heavy commitment.
 
 ---
 

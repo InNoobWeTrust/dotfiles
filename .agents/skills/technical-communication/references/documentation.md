@@ -47,7 +47,7 @@ Preserve decision-relevant constraints, testable contracts, uncertainties and ne
 2. **Determine the Document Layer**:
     - **Index**: Repository router/catalog in `README.md`/`INDEX.md`; keep under 40 rows. A book's internal outline belongs in Typst.
     - **Entry**: Markdown topic overview (`<topic>.md` or `README.md`): main points, key caveats and a descriptive link to the full PDF when present (< 8 KB of source). A short topic can end here.
-    - **Leaf**: Substantial human-facing details, expansions and appendices in `details/<leaf>.typ`, included by `main.typ` and rendered together as `main.pdf`. Preserve genuinely required native formats for agent/parser references and documentation sites.
+    - **Leaf**: Substantial human-facing details, expansions and appendices in `details/<leaf>.typ`, included by a topic-named `<topic>.typ` (never a generic stub like `main.typ`) and rendered together as `<topic>.pdf`. Preserve genuinely required native formats for agent/parser references and documentation sites.
 3. **Establish the Reading Path**: Before visual formatting, follow [Reader path and supporting layers](reader-path.md): classify material as essential, optional, or unnecessary for the declared audience/task. Keep prerequisites and consequential caveats near their use; give optional support named, navigable destinations and remove material that serves no reader need.
 4. **Apply Size Limits & Progressive Splitting**: If an existing document exceeds **12 KB**, shard it into leaves (Pattern A) or ordered sequential files (Pattern B). For directory indexing ("index docs") or document sharding ("shard doc"), follow [`references/progressive-disclosure.md`](progressive-disclosure.md).
 

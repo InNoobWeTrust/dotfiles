@@ -12,10 +12,12 @@
 | `.agents/rules/git-safety.md` | Staging, committing, pushing, destructive git operations | Engineering lead |
 | `.agents/rules/code-quality.md` | Reuse-first baseline, design principles, test persistence boundary, ubiquitous language | Engineering lead |
 | `.agents/rules/document-formats.md` | Typst/PDF default, Markdown exceptions | Engineering lead |
+| `.agents/rules/reality-check.md` | Reality-grounded `When -> Do` reasoning tripwires | Engineering lead |
 | `.agents/skills/code-craft/references/testing.md` | Acceptance behavior (including spec-only examples), evidence, testing strategies, context isolation | Engineering lead |
 | `.agents/skills/code-craft/references/implementation-essentials.md` | Implementation contracts, errors, types and verification | Implementer |
 | [Reviewer maintainability route](../../skills/reviewer/references/maintainability.md) | Classify structural findings, optional improvements, defects and legacy debt | Independent assessor |
 | `.agents/skills/working-principles/references/planning.md` | Lightweight discovery, primary planning and tactical planning | Engineering lead |
+| `.agents/skills/working-principles/references/reality-grounded-thinking.md` | 4-level reasoning toolkit and `When -> Do` reflexes | Engineering lead |
 | `.agents/skills/research-discovery/references/ideation.md` | Product intent, outcomes and product briefs, including settled direction | Engineering lead |
 | `.agents/skills/architecture-design/SKILL.md` | Technical constraints, trade-offs and optional technical specification | Engineering lead |
 | `.agents/skills/team-operating-model/references/phased-delivery.md` | Proportionate phased delivery, usable directly for solo work | Engineering lead |

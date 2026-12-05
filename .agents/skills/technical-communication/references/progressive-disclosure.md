@@ -23,7 +23,7 @@ INDEX (Always loaded / Top-level overview)
 |---|---|---|---|
 | **Index** | Maps the domain; routes reader to topics based on intent | < 40 rows | `docs/README.md`, `<section>/INDEX.md` |
 | **Entry** | Main points, core workflow, caveats and link to comprehensive PDF | < 8 KB source | `<topic>.md`, `<topic>/README.md`, module `README.md` |
-| **Leaf** | Deep dive, edge cases, schema tables, parameter reference | < 16 KB source | `<topic>/details/<leaf>.typ`, included in `<topic>/main.pdf`; required native formats preserved |
+| **Leaf** | Deep dive, edge cases, schema tables, parameter reference | < 16 KB source | `<topic>/details/<leaf>.typ`, included in `<topic>/<topic>.pdf`; required native formats preserved |
 
 
 ---
@@ -42,7 +42,7 @@ A file qualifies as an Index only when it satisfies all four:
 
 When document source exceeds **12 KB** or addresses multiple distinct audiences / concerns, extract appropriate leaves. This is not a PDF-file-size limit; apply the Markdown recipes below only when Markdown is selected.
 
-For substantial human-facing detail, keep the Markdown entry concise and use `main.typ` to compose chapters with native includes, such as `#include "details/leaf.typ"`, into one `main.pdf`. Preserve valid markup/code boundaries rather than splitting on Markdown headings; the delivered book includes the chapters, contents and appendices so navigation does not depend on the author's checkout.
+For substantial human-facing detail, keep the Markdown entry concise and use a descriptively named `<topic>.typ` (never a generic stub like `main.typ`) to compose chapters with native includes, such as `#include "details/leaf.typ"`, into one `<topic>.pdf`. Preserve valid markup/code boundaries rather than splitting on Markdown headings; the delivered book includes the chapters, contents and appendices so navigation does not depend on the author's checkout.
 
 Patterns A/B below apply to existing or explicitly required Markdown detail, not the default for new comprehensive books. They do not authorize a bulk format migration.
 
@@ -133,9 +133,9 @@ docs/
 │   ├── INDEX.md                  # Section router
 │   ├── <short-topic>.md          # Main points; no book needed
 │   └── <comprehensive-topic>/
-│       ├── README.md             # Summary, caveats, link to main.pdf
-│       ├── main.typ              # Layout, contents and chapter includes
-│       ├── main.pdf              # Whole readable book, beside source
+│       ├── README.md             # Summary, caveats, link to <comprehensive-topic>.pdf
+│       ├── <comprehensive-topic>.typ # Layout, contents and chapter includes (not main.typ)
+│       ├── <comprehensive-topic>.pdf # Whole readable book, beside source
 │       └── details/
 │           ├── foundations.typ
 │           └── applications.typ

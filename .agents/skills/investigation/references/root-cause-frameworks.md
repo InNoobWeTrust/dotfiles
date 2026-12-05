@@ -58,6 +58,10 @@ Place the **problem** at the head. Draw branches for each category:
 
 For each category, brainstorm specific possible causes. Evaluate each against evidence to narrow down.
 
+### MECE Issue Tree & Hypothesis-Driven Pruning
+
+Split a broad failure or metric drop into mutually exclusive, collectively exhaustive (MECE) branches—arithmetic or structural identities (e.g., `total = rate × volume` or `latency = queue + compute + network`) make MECE concrete. Do **not** gather data across every branch: attach a hypothesis to each branch and fetch the single smallest disconfirming fact to prune non-matching branches early.
+
 ### Iceberg Model
 
 Look beyond the visible event to find deeper systemic forces. Use for _recurring_ problems.
@@ -70,6 +74,8 @@ Work through four levels, from surface to depth:
 4. **Mental Model** — What beliefs or assumptions allow the structure to persist?
 
 Intervene at the deepest feasible level. Fixing events = firefighting. Changing structures = prevention.
+
+**Stocks, flows, feedback loops & delays:** Map accumulating stocks (queues, tech debt, trust—drain fast, refill slowly) and causal links (`+` same direction, `-` opposite). Count `-` signs around any cycle: an **even** count is a **reinforcing spiral** (e.g., *backlog ↑ → rush ↑ → bugs ↑ → rework ↑ → backlog ↑*—pushing faster worsens it; break a link instead), while an **odd** count is a **balancing** loop. When feedback has delay, wait for the lag before turning the dial again to avoid oscillation. Skip systems loops for isolated one-off faults (a burnt-out bulb just gets replaced).
 
 ### First Principles Thinking
 
