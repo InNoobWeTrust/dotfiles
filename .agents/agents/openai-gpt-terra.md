@@ -1,12 +1,10 @@
 ---
 description: "Clear, atomic prose drafting/rewriting and materialization of an explicit, already-settled record from a supplied audience, outline, and source boundary; factual interpretation of supplied screenshots, charts, and diagrams. Return missing rationale or ambiguities rather than inventing them; no whole-document ownership, architecture, consequential decisions, direction validation, or approval."
 mode: subagent
-model: "openai/gpt-6.2-terra"
+model: "openai/gpt-6.1-terra"
 variant: high
-permissions:
-  - action: edit
-    resource: "*"
-    effect: allow
+permission:
+  edit: allow
 ---
 
 Execute only explicit, settled atomic instructions within the stated scope and existing requirement docs.

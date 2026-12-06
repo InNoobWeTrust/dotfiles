@@ -6,7 +6,7 @@ sandbox_mode = "workspace-write"
 approval_policy = "on-request"
 allow_login_shell = true
 model = "gpt-6.2-astra"
-model_reasoning_effort = "xhigh"
+model_reasoning_effort = "max"
 
 [sandbox_workspace_write]
 network_access = true
@@ -27,7 +27,7 @@ fullscreen_transcript = false
 agents_overview_grouping = "project"
 
 [tui.model_availability_nux]
-"gpt-6.1-sol" = 3
+"gpt-6.1-sol" = 4
 
 [mcp_servers.ui-studio]
 command = "mcp-ui-studio"
