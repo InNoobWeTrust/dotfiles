@@ -73,8 +73,8 @@
     "openrouter/recursive/flint-v1.1:free",
     "openrouter/z-ai/glm-4.7-flash"
   ],
-  "defaultProvider": "openai",
-  "defaultModel": "gpt-6.2-astra",
+  "defaultProvider": "radius",
+  "defaultModel": "recursive/flint",
   "defaultTools": [
     "+codemode",
     "+grep"
