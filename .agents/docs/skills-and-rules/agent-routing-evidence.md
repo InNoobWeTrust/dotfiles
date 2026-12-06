@@ -1,7 +1,7 @@
 ---
 metadata:
-  reviewed: "2026-10-29"
-  review-trigger: "Explicit user direction change or meaningful new evidence about task fit"
+  reviewed: "2026-12-06"
+  review-trigger: "Explicit user direction change; revise atomic task fit after meaningful local outcomes"
 ---
 
 # Agent routing evidence
@@ -16,6 +16,7 @@ metadata:
 
 | Profile group | Description emphasis | Basis and limit |
 |---|---|---|
+| GPT/Codex routes | Clear, atomic execution/materialization and factual verification against settled requirement docs and contracts; stop and return ambiguities or doc conflicts rather than inventing. Demoted from consequential decisions by operator policy | Operator policy (2026-12-06) after repeated local failures interpreting ambiguous intent, inventing requirements, and overriding requirement docs with poor choices; actual serving model governs aliases and hidden fallbacks |
 | Sonnet 4.6 | Settled-interface execution; source-faithful edits for a specified reader | Local failures and execution/planning anecdote; not inability to design |
 | MiMo / GLM Flash | MiMo discovery and implementation trials; GLM bounded screenshot-led implementation | One practitioner account and divergent benchmarks, not unconditional endorsement |
 | Less-evidenced routes | Extraction, comparisons, small checked trials | Conservative allocation, not evidence of inability; no comprehensive per-model survey |
@@ -25,30 +26,22 @@ metadata:
 
 Descriptions guide selection; the direction-eligibility policy separately bounds who may propose or decide consequential direction. Neither changes native permissions, model IDs, variants or primary-agent settings; existing read-only review/perception boundaries remain unchanged.
 
-## Direction eligibility
+## Local direction-eligibility policy (2026-12-06)
 
-Use the [direction gate](../../AGENTS.md) to assess the specific assignment.
-No model family is preferred or excluded by default. Require a usable route
-and evidence that it can perform the proposed role; profile labels and
-benchmarks alone are not enough. Record the serving model and any gaps in
-evidence, including uncertainty about aliases or fallbacks. Leave a role
-unfilled when the evidence does not support the assignment.
+Use the [direction gate](../../AGENTS.md) and `rules/authority.md` to assess each assignment. Under explicit operator policy, GPT/Codex and unidentified routes are demoted from consequential decisions, and non-GPT routes (including capable Chinese/open-weight models) are preferred over GPT for interpretation, design, validation, and decision roles.
 
-Consequential direction requires an eligible proposal, separate validation
-against the original sources, and a decision by the applicable authority.
-The proposer cannot validate its own proposal; a deciding architect or the
-user may validate if they did not author it. For direction validation and plan/design/audit challenges,
-prefer another model family when practical. A separate eligible instance of the
-same family satisfies the requirement. Its agreement carries somewhat less
-weight because both reviewers may share blind spots.
+| Route | Current local assessment | Basis and limit |
+|---|---|---|
+| GPT/Codex & unidentified routes (`openai/gpt-*`, `openrouter/~openai/gpt-*`, Codex/OpenAI harnesses without confirmed non-GPT serving model, `openrouter/auto`, `openrouter/free`, or unidentified aliases/fallbacks) | Clear, atomic execution and factual verification against settled requirement docs and contracts only; prohibited from ambiguity resolution, architecture/design proposals, independent direction validation/challenge, decisions, and approvals | Operator prohibition (2026-12-06) after repeated failures interpreting ambiguous intent, inventing unstated requirements, and overriding requirement docs; benchmarks or local successes do not restore eligibility. Only explicit user instruction changes this row |
+| Current-harness non-GPT main or subagent (Gemini 4, Claude, DeepSeek, GLM, or capable Chinese/open-weight models) | Preferred first when the current harness provides a capable non-GPT route, subject to task-fit evidence and primary non-self-ratification rules | Operator preference over GPT for consequential judgment; require a usable route and evidence for the specific role |
+| Cross-harness external delegation (`delegate` MCP) | Required fallback when the current harness runs on GPT or lacks a capable non-GPT route: delegate proposals, validation, or architectural decisions to a configured external harness checked via `delegate_status` / `delegate_models` exposing Gemini 4, Claude, DeepSeek, or GLM | Preserves non-GPT decision ownership across harnesses; configuration alone is not access or quota proof |
+| Decision-support capability | Advisory input or applicable authority for meaningful in-scope alternatives only when the call's documented `model` field is verified non-GPT; discard for direction if GPT, GPT-resolving alias, or unidentified | Cannot replace the direction proposal or original-source validation; internal provider mix creates no agent direction role |
 
-The primary records and executes the decision and cannot self-ratify.
-Decision support can be the applicable authority for meaningful in-scope
-alternatives but cannot replace the direction proposal or its validation.
-Neither route selection nor decision support grants permissions or replaces
-human approval for reserved decisions. Missing eligible roles block affected
-work; mechanical steps already settled by an explicit source need no
-direction round.
+Require a usable route and evidence that it can perform the proposed role; profile labels and benchmarks alone are not enough. Record the serving model and any gaps in evidence, including uncertainty about aliases or fallbacks. Leave a role unfilled when the evidence does not support the assignment; when no eligible non-GPT route is usable, block affected direction as `INCOMPLETE` rather than substituting GPT.
+
+Consequential direction requires an eligible proposal, separate validation against the original sources, and a decision by the applicable authority. The proposer cannot validate its own proposal; a deciding architect or the user may validate if they did not author it. Cross-family independence remains mandatory where the plan/design/audit challenge gate applies; for direction validation, prefer another eligible non-GPT family when available, and use a separate eligible non-GPT instance of the same family only when no other eligible family is usable (recording the limitation).
+
+The primary records and executes the decision and cannot self-ratify. A GPT/Codex primary may coordinate, gather verified facts, and execute settled atomic slices only after eligible non-GPT routes supply the proposal, validation, and decision, passing the original request and requirement docs without preselected framing; GPT-origin recommendations are evidence at most, never a direction proposal. Neither route selection nor decision support grants permissions or replaces human approval for reserved decisions. Mechanical steps already settled by an explicit source need no direction round.
 
 ## Practitioner evidence
 
