@@ -17,6 +17,7 @@ Verify the actual command, cwd/workspace and effective configuration. [Vite+ for
 - Bun-first does not mean Node-free: Vite+ currently documents Node.js as its tooling runtime and Bun as a separate package-manager choice. Verify the selected release's requirements; do not assume selecting Bun switches Vite+ tooling to the Bun runtime.
 - Always keep `tsc --noEmit` (or the framework equivalent) as a type-check gate unless an equivalent replacement is verified. Vite+ `check` requires both `lint.options.typeAware: true` and `lint.options.typeCheck: true` for full type checking; do not assume framework-specific checks are covered. Where Vite+ is unsuitable, use Vitest and Biome if their coverage is sufficient, otherwise ESLint plus Prettier; add overlapping tools only for demonstrated gaps.
 - Use platform `fetch`, Web APIs, and runtime-compatible built-ins when suitable. Use Zod for runtime schemas at external boundaries; do not use runtime validation for purely static internal values.
+- In TypeScript and compatible JavaScript runtimes, prefer `using` when the current scope owns a disposable resource. Prefer `await using` when cleanup is asynchronous. This RAII pattern keeps acquisition and cleanup together and releases the resource when the scope exits, including on early return or error. [TypeScript Handbook](https://www.typescriptlang.org/docs/handbook/variable-declarations.html#using-declarations)
 
 ## Standalone Bun Dependencies
 
