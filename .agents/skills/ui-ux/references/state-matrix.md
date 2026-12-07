@@ -17,6 +17,14 @@ This reference defines the 10 core states every interactive UI component must ac
 | 9 | Success | Operation completed | Green checkmark animation / confirmation banner | Toast auto-dismisses in 4s, or persistent until acknowledged | `aria-live="polite"` for transient, `role="alert"` for critical |
 | 10 | Permission/Locked | User role lacks access | Blur content or lock icon badge | Show upgrade/login CTA, don't just hide the feature | Explain what access is needed |
 
+## Consequence previews and staged learning
+
+When a choice changes access, ownership, cost or a batch of items, make the effect predictable at the point of commitment. Identify what will change, for whom, what will be skipped and which effects can be reversed. Name items or show a representative item with an exact count and a way to inspect exceptions. Use words or shapes alongside color. Let people adjust the selection while it is still a preview. After the operation, show the actual result, partial failures and the recovery actions that really exist.
+
+For an unfamiliar task, give the person a small, representative first action with a visible result and an easy way back where available. Introduce the next rule or cue when it affects their decision. A simple, familiar action can go straight to its result. A complex or irreversible action may need a demonstration or read-only preview before the first attempt. [Andersen and colleagues’ tutorial study across three games](https://grail.cs.washington.edu/projects/game-abtesting/chi2012/)
+
+**Example.** In a calendar editor, show whether a change affects one meeting or the rest of a series. Identify the first affected date and what happens to an individually rescheduled occurrence under the actual rules. After saving, show which meetings changed. To test the design, pause at the preview and ask a newcomer what will happen. Give them a different recurrence without the teaching hint and check whether their prediction matches the result. Record any assistance. A screenshot review can establish which cues are present. A session can reveal how someone interprets them.
+
 ## Applicability Guide
 
 Not every component needs all 10 states. Below is a mapping of component types to applicable states:

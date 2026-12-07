@@ -23,7 +23,7 @@ Return this to the owning workflow; analysis does not decide its values or autho
 
 **Short path:** frame the observation → identify relevant actors and their likely
 response → compare a rival explanation and name a check. A few sentences often suffice.
-If no relevant choice depends on another actor's behavior, skip this skill.
+For a question confined to a target or reward, go directly to [Test a success measure](#test-a-success-measure). The broader analysis applies when choices depend on other actors' behavior.
 Expand through the five steps below only as complexity and consequence require.
 
 Use supplied evidence first, then an authorized native capability or integration
@@ -85,6 +85,18 @@ outcomes into a fake scalar. Include externalities, rights, consent, unequal pow
 reversibility. A stable or profitable arrangement is not automatically desirable.
 Expose unresolved value choices to the legitimate decision owner. Vary plausible beliefs,
 preferences and constraints: prefer robust options over ones requiring perfect rationality.
+
+### Test a success measure
+
+Use when the measured result could improve while the intended benefit stays flat or gets worse. Get the goal from the person the rule is meant to serve. Establish who chooses the action, how credit is assigned, when the real outcome becomes observable, and who bears the cost of a bad result.
+
+1. Hold the opportunity, constraints and time window constant. Compare pursuing the intended outcome, taking the cheapest feasible action that still earns credit, and delaying or doing nothing where allowed.
+2. For each, record the action, credit earned, actual benefit and downstream cost. Work through the rule literally. A shortcut that delivers the same benefit at lower cost can be a genuine improvement. A counterexample where only the score improves shows a weakness in the measure. Determining whether anyone takes that shortcut requires observed behavior.
+3. Check the prediction against independent outcome evidence, including eligible cases and a follow-up window long enough for harm or rework to appear. Compare a rival explanation such as a change in workload or case mix. For a proposed rule change, replay the same cases and check that a legitimate low-cost route still earns credit.
+
+**Example.** A lending library credits a returned drill as soon as someone marks it ready. For the same drill with a flat battery, checking and charging it can earn one ready return. Shelving it immediately can earn the same credit while the next borrower receives an unusable tool. Compare credited returns with whether the drill worked at its next checkout and how long it sat waiting to be charged. That evidence can distinguish premature shelving from a shortage of chargers.
+
+When the only evidence is the written incentive, report feasible responses as hypotheses. In a controlled image-tagging study, adding familiar rewards raised output quantity without a corresponding measured gain in intrinsic motivation. Establish which outcome matters before treating a count as success. [Mekler and colleagues on performance and motivation](https://edoc.unibas.ch/entities/publication/ccec8ccc-aa54-417d-b205-334b518d6eed)
 
 ### Iterated cooperation & prophylaxis
 

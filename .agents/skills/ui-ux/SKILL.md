@@ -1,13 +1,13 @@
 ---
 name: ui-ux
-description: "Design, implement or polish user interfaces and their journeys, states and visual design. Covers UX-SPEC.md, DESIGN.md, frontend behavior and generative interfaces such as OpenUI."
+description: "Design, implement or polish user interfaces. Draft or critique interface copy, consequence previews and first-use cues. Covers journeys, states, UX-SPEC.md, DESIGN.md and generative UI such as OpenUI."
 ---
 
 # UI-UX Design Skill
 
-Design-driven UI development: discover → journey → layout → states → style → code → verify.
+For standalone copy or critique, use [Consequence previews and staged learning](references/state-matrix.md#consequence-previews-and-staged-learning) when someone needs to predict an action or learn it for the first time. For a whole confirmation flow, give the preview before commitment and the result message after the action. Finish with the requested wording or feedback.
 
-**Core principle**: No UI code before written design specs. Every design decision lives in `UX-SPEC.md`, not in the agent's context window.
+For UI implementation, record design decisions in `UX-SPEC.md` before writing code.
 
 Progressive disclosure — load refs only when the phase needs them:
 
@@ -26,7 +26,7 @@ Progressive disclosure — load refs only when the phase needs them:
 
 ## Phase 0 — Route & Scale
 
-Before starting, determine the track. Load `references/scaling-and-composition.md` if unsure.
+For a UI specification or build, choose the track that fits the requested deliverable. Load `references/scaling-and-composition.md` if unsure.
 
 Also select the rendering branch: **traditional UI** (developer-authored screens)
 or **generative UI** (a model composes registered components at runtime). Code
