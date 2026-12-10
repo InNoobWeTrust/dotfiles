@@ -25,12 +25,12 @@ Use the [pattern catalog](pattern-catalog.md) for bounded retrieval of schema ch
 
 Every database schema design delivered by an agent MUST pass these 7 gates:
 
-1. **Primary Key Choice**: Use **UUIDv7** or **ULID** for distributed/API entities (time-sortable + B-tree index friendly); `BigInt` auto-increment for internal-only lookup tables. Never random UUIDv4 as PKs.
+1. **Primary Key Choice**: Use UUIDv7/ULID for distributed identities or `BigInt` for internal lookup rows; avoid random UUIDv4 as a primary key. For an InnoDB table claimed by a stable group of columns, also evaluate a [composite primary key](schema-modeling.md#2-primary-key-selection-matrix) against identity, locking access paths and secondary-index cost.
 2. **Schema Normalization**: Design in **3NF** by default. Do not use JSONB/Document columns as a substitute for structured relational tables.
 3. **Indexing Strategy**: Every foreign key and query predicate (`WHERE`, `JOIN`, `ORDER BY`) MUST be evaluated for index coverage. Composite indexes must follow the leftmost prefix rule.
 4. **Data Integrity**: Enforce structural constraints at the database level (`NOT NULL`, `FOREIGN KEY ON DELETE RESTRICT/CASCADE`, `UNIQUE`). Use `CHECK` constraints selectively for stable physical invariants (e.g. non-negative amounts, start/end ordering), not as the default mechanism for ORM/application enums or mutable workflow states. For app-domain enums, prefer plain string storage plus application-level validation; justify the representation against current integrity/recovery needs, not automatic preservation of deprecated values. Rolling coexistence applies only to opted-in compatibility or actual availability needs.
 5. **State & History**: No naive `is_deleted` flags without partial indexes (`WHERE is_deleted = false`). Use append-only audit log tables or CDC for immutable historical tracking.
-6. **Concurrency**: High-contention entities MUST include an optimistic locking column (`version INT DEFAULT 1`).
+6. **Concurrency**: Decide whether competing callers need **the same entity** or **any eligible unit**. For a known entity, a version check fits a cheaply retryable conflict; a short transaction may instead need a row lock. If interchangeable units can satisfy the request, evaluate their [eligibility, hold and release model](schema-modeling.md#when-a-quantity-becomes-a-hot-row) before adding retries to a hot counter.
 7. **Strongly-Typed Repository Mapping**: Query results MUST map to explicit DTOs/Entities (e.g. `@dataclass`, Pydantic `BaseModel`, TS `interface`, Go/Rust `struct`). Returning raw tuples or untyped dicts is forbidden.
 
 ### Artifact Level Calibration
@@ -40,10 +40,10 @@ The 7 gates check the **schema design**, but the depth of evidence required depe
 | Artifact | What the gates check | What belongs elsewhere |
 |---|---|---|
 | **Engineering design doc (TRD)** | The design *specifies* PK strategy (e.g. "UUIDv7"), normalization level, audit model, concurrency approach, and typed contracts. ER diagram shows entities, relationships, key types. | Exact DDL, index definitions, migration scripts, repository method signatures — these are implementation details for the code phase. |
-| **Implementation / migration script** | The code *enforces* all 7 gates in actual DDL: `CREATE TABLE` with `NOT NULL`, `FK`, `UNIQUE`, selective invariant `CHECK`, `CREATE INDEX`, `version` column, typed repository returns. ORM/application enums may remain plain strings with app-level validation; old/new coexistence is conditional on root policy or actual availability needs. | Design rationale, ADR, alternative analysis — these belong in the TRD. |
+| **Implementation / migration script** | The DDL enforces the selected keys, constraints, indexes and any version field the chosen concurrency strategy needs. The repository implements that strategy and returns typed data. ORM/application enums may remain plain strings with app-level validation; old/new coexistence is conditional on root policy or actual availability needs. | Design rationale, ADR, alternative analysis — these belong in the TRD. |
 | **Code review (PR)** | The diff *implements* the gates correctly: no raw tuples, no missing indexes, no naive soft-delete, no missing FK. | Design-level questions — defer to TRD review. |
 
-**Do not fail a design doc for not containing implementation DDL.** A TRD that specifies "UUIDv7 PK, 3NF, append-only audit with polymorphic target, optimistic locking on mutable entities, typed repository DTOs" has passed the gates at the design level. The exact `CREATE INDEX` statements belong in the migration script.
+**Review design choices at design depth.** A TRD can specify the key, audit model, concurrency strategy for each affected write, and typed repository results without giving the exact `CREATE INDEX` statements. Those belong in the migration script.
 
 ---
 
@@ -60,7 +60,7 @@ The 7 gates check the **schema design**, but the depth of evidence required depe
 ## Deliverables
 
 - [ ] ER diagram (`mermaid erDiagram`) with explicit field types & nullability
-- [ ] Primary key strategy specified (UUIDv7 / ULID / BigInt)
+- [ ] Primary key preserves identity and supports the intended access path; composite-key costs considered where relevant
 - [ ] Foreign keys and UNIQUE indices defined
 - [ ] Any `CHECK` constraints are justified as stable invariants rather than default enum/status gates
 - [ ] Enum/storage integrity and recovery strategy; root compatibility scope recorded when enabled

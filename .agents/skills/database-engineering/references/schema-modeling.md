@@ -16,6 +16,20 @@ erDiagram
 - **2NF (Second Normal Form)**: All non-key attributes must depend on the *entire* primary key (no partial dependencies on composite keys).
 - **3NF (Third Normal Form)**: No transitive dependencies (non-key attributes must depend ONLY on the primary key, not on other non-key attributes).
 
+### When a quantity becomes a hot row
+
+Start with the caller’s entitlement. A named seat cannot be replaced without consent; a request for any two resources in an eligible region can use two different IDs. A global count says nothing about that region. Keep a single quantity row if its conditional updates already meet the workload. A directly stored work queue usually needs only a ready-to-claimed transition.
+
+**Worked example — inventory held during payment.** Here the authoritative balance, the fast selection and the temporary right are different state:
+
+| State | What a change means |
+|---|---|
+| Stock ledger | Quantity owned at the item/location. In this model only a completed **claim** deducts a sale. |
+| Available unit rows | A bounded subset of unheld stock that can be reserved now. A reserve moves eligible units into holds in one transaction. Counting these rows is not a stocktake. |
+| Outstanding holds | Temporary rights belonging to a buyer. After payment, claim consumes the active hold and deducts the ledger together. Release or expiry ends the right without a sale. |
+
+Check a claim racing expiry: only one terminal transition may win; retrying either must not deduct stock or release it twice. On a fixture with no other stock movements, pooled units plus active holds may be **less** than ledger stock because the pool is capped, but must never exceed it for that item/location. Refill must preserve that inequality. See [reserving any eligible unit](concurrency-locking.md#reserving-any-eligible-unit) for the locking and shortfall checks.
+
 ---
 
 ## 2. Primary Key Selection Matrix
@@ -25,6 +39,7 @@ erDiagram
 | **UUIDv7** (Recommended Default) | Distributed systems, public API IDs, multi-tenant DBs | Time-sortable, globally unique, index-friendly (preserves B-tree page locality), safe for public APIs | 16-byte storage (larger than 8-byte INT) |
 | **ULID** | Public APIs, microservices requiring lexicographical sorting | 128-bit, URL-safe, time-ordered | Requires custom database type extension or binary(16) |
 | **BigInt Auto-Increment** | Internal lookup tables, dimension tables, sequence-heavy DBs | Compact 8-byte storage, fast joins | Exposes sequence enumeration / table volume in APIs; bad for multi-region writes |
+| **Composite primary key** | Eligible units claimed by a stable partition such as `(tenant, item, location, unit_id)` | In InnoDB a locking lookup may reach eligible rows directly in the clustered index | Preserve identity and uniqueness; a wider PK enlarges secondary entries. Compare the [actual locking access paths](indexing-performance.md#locking-reads-in-innodb). |
 | **UUIDv4 (Random)** | **FORBIDDEN AS PK** | None for PKs | Causes massive B-tree index fragmentation and page thrashing under heavy write load |
 
 ---

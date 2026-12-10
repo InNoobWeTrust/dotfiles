@@ -108,6 +108,8 @@ stateDiagram-v2
 | Superseded | Replaced by a newer ADR (link to successor) |
 | Deprecated | No longer valid or applicable |
 
+**When to reopen a decision.** Record what the original evidence ruled out and which change would make it worth testing again. “One quantity row serialized buyers of a hot item” is a finding about that row model and workload; it does not rule out every relational design. If the engine adds a suitable locking primitive or the demand distribution changes, repeat the original hot-item test with the same correctness criteria. Record which premise changed, the new result, and what cost moves elsewhere. If the original constraint still binds, keep the decision. Apply the same reasoning to a years-old concurrency cap: find what it protected and measure current queueing and headroom before changing it. Age alone is not evidence to reverse a choice.
+
 ## File Conventions
 
 - Location: `docs/architecture/decisions/` or `docs/adr/`

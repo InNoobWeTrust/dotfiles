@@ -17,6 +17,12 @@ For queries matching multiple columns (`WHERE tenant_id = 'abc' AND status = 'AC
 2. **Range & Sorting Columns Last**: Put range/ordering columns (`created_at`) at the end.
 3. **Leftmost Prefix**: An index on `(tenant_id, status, created_at)` can serve queries filtering by `(tenant_id)` or `(tenant_id, status)`, but NOT queries filtering only by `(status)`.
 
+### Locking reads in InnoDB
+
+For `SELECT ... FOR UPDATE`, compare **which index records are locked**, not just which index makes the `SELECT` fast. An exclusive lookup through a secondary index also locks the corresponding clustered records. If every reservation filters by the same tenant, item and fulfillment group, a primary key starting with that prefix and ending in a unique unit identifier may avoid the second lookup.
+
+Compare both key shapes with the same data, predicates, isolation and competing request. Inspect the plan; while the transaction is open, use a separate session to inspect `INDEX_NAME`, lock type and mode in [`performance_schema.data_locks`](https://dev.mysql.com/doc/refman/8.4/en/performance-schema-data-locks-table.html). Compare the hot-key and empty-range cases, wait time and write cost. An empty wait list can mean locks were skipped, not that none were held. A reduction from two record locks to one on one lookup is not a target for other access paths. InnoDB also [stores primary-key columns in secondary entries](https://dev.mysql.com/doc/refman/8.4/en/innodb-index-types.html): check index size and the effect on other queries before widening the key.
+
 ---
 
 ## 2. Partial (Filtered) Indexes

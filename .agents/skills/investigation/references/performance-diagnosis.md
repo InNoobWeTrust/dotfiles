@@ -13,7 +13,7 @@ metadata:
 
 # Performance diagnosis: avoid work before adding workers
 
-For agents investigating slow batch jobs, pipelines or reductions. Input: expected
+For agents investigating stalled services, slow batch jobs, pipelines or reductions. Input: expected
 outputs (including audit/error behavior), current flow, representative input and
 retained-state size, observed timings, and authorized inspection/resource bounds.
 Output: evidence-ranked limiting-path hypothesis, a discriminating check, and a
@@ -36,6 +36,10 @@ blocked sending results; a full result queue points downstream, not automaticall
 to insufficient workers. Distinguish resource throttling, I/O, locks and useful
 compute. Trace the limiting dependency; overlapping stage times cannot simply be
 added into wall time. Aggregate CPU utilization alone can hide one saturated core.
+
+**If callers share a pool:** During the same busy interval, measure acquisition wait, timeouts and immediate pool-full refusals. A full pool can reject work with zero wait. Separately, sum time holding a slot (borrow to return, including gaps between operations) by caller or operation within that interval. One slow call or many short ones can occupy the most slots. Compare these observations with correctly completed outputs, not requests accepted. If acquisitions succeed without waiting throughout the stall, follow the next queue. If failures or borrowers are unobserved, request that evidence before ruling the pool out or blaming a caller.
+
+For an existing concurrency ceiling, identify the resource it protects. Consider a bounded change only if work waits or is turned away **at the ceiling** and the protected resource and its other users have headroom. Compare correct completions, end-to-end latency and neighboring callers under the same workload; low CPU alone settles none of these questions.
 
 ## 2. Audit the algorithm and required work
 

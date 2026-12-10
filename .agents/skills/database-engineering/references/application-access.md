@@ -31,7 +31,7 @@ For any write operation, verify before coding:
 2. **Entity/DTO boundary**: ORM entities, lazy proxies, and session-bound objects must not escape persistence adapters unless the contract explicitly permits it.
 3. **Aggregate synchronization mode**: Use reconciliation by stable key (default). Use replacement only when domain semantics are declared.
 4. **Idempotency**: No automatic write retries. Retries require an explicit idempotency policy, error classification, and replay in a fresh unit of work.
-5. **Concurrency**: Load [write contracts](write-contracts-idempotency-and-concurrency.md) for optimistic locking, version columns, and isolation choices.
+5. **Concurrency**: Does the caller need this specific record or [any eligible unit](concurrency-locking.md#reserving-any-eligible-unit)? For a specific record, use the [write contract](write-contracts-idempotency-and-concurrency.md#optimistic-concurrency) to choose a version/expected-state check or a short lock. For interchangeable records, verify eligibility and claim the required distinct rows together.
 
 ---
 

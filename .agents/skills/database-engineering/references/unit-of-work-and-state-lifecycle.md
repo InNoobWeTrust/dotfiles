@@ -25,6 +25,8 @@ class OrderService:
             return order.id
 ```
 
+If the reservation must survive a payment round trip, the `reserve` unit of work ends **before** waiting for payment. Completion uses another short transaction: validate and consume the active hold and deduct the ledger together. A timeout, cancellation or repeated payment notification must not both release and claim the same units. See the [hold lifecycle and terminal-transition check](schema-modeling.md#when-a-quantity-becomes-a-hot-row).
+
 ```python
 # Wrong: repository independently commits, replacing the caller's UoW boundary
 class OrderRepository:

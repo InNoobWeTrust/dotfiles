@@ -12,6 +12,12 @@ Raw SQL (via parameterized driver queries) is appropriate when:
 
 Raw SQL is **not** a workaround for ORM complexity. If the query is expressible cleanly in the ORM, prefer the ORM for its lifecycle integration.
 
+### Batch reads within one request
+
+Batch independent reads within one request without changing the result for any group. Keep its identity, filter, ordering and limit; a global `LIMIT` does not enforce a per-group limit. For example, an issue matching two saved searches belongs in both lists; either list may legitimately be short. Compare batched and individual results, including empty groups.
+
+For **exclusive allocation**, two result rows can name the same underlying resource, even under different IDs. Assign that resource only once. A [MySQL `UNION ALL`](https://dev.mysql.com/doc/refman/8.4/en/set-operations.html) preserves duplicate rows: verify distinct assignments, each group’s quantity, and the actual locks inside the [claim transaction](concurrency-locking.md#reserving-any-eligible-unit). Compare round trips, hold time and correct completions under the same mix. Batching unrelated requests with different deadlines and retry boundaries is a separate experiment.
+
 ---
 
 ## Parameterized Queries — Non-Negotiable

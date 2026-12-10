@@ -26,6 +26,7 @@ Do not collapse these properties:
 
 | Requirement | Candidate family | What it does not supply automatically |
 |---|---|---|
+| Two authoritative changes must become visible together (e.g. consume a stock hold and deduct inventory) | If one transactional database can own both records, commit both writes in one local transaction [S6]. | Check that the records share an actual transaction boundary. An external payment or a write on another shard still needs its own retry and recovery contract. |
 | Copy files/objects across controlled sites | Existing storage replication or sync plus snapshots/backups | Concurrent-edit semantics, protection from propagated deletion, or a tested restore. Specify writer ownership, conflict policy and failure domains first. |
 | Detect artifact changes; reproduce a research run | Cryptographic digests in manifests; signatures where origin matters | A hash alongside a mutable file can be replaced too. Trust the manifest/checkpoint through a separate authenticated channel; signatures need identity/key/revocation policy. |
 | Address immutable content across peers | IPFS/content-addressed storage [S1] | A CID identifies content, not a trusted author or durable hosting promise. Retention, replicas, access control and retrieval checks remain necessary. |
@@ -39,6 +40,7 @@ For large data, consider keeping bytes in approved object/file storage and recor
 
 ## 3. Conditional judgment and costly mistakes
 
+- **Split writes:** Trace a crash after each possible first write. If one order makes a sold unit available again and the other withholds sellable stock, a mutex on the reservation alone cannot preserve the ledger invariant. Test whether both changes can commit or roll back together before introducing another coordination service [S6].
 - **IPFS:** cached content can be garbage-collected; pinning or MFS protects local retention. `ipfs add` pins recursively by default, but one pinned node is not a network durability guarantee. If the last holder disappears, a correct CID cannot retrieve the bytes [S1].
 - **etcd:** choose read/transaction semantics explicitly. Its documented KV guarantees do not mean every API is linearizable; serializable reads may be stale and watches have separate guarantees [S3]. Majority of configured voters is required for Raft progress; two nodes are not a two-failure-domain availability solution. Do not claim safety and liveness are interchangeable.
 - **CRDTs:** two offline annotation edits are a plausible fit. Two offline approvals that must never jointly overspend a shared quota are a boundary case: merging alone does not enforce that invariant. Investigate coordination or a suitable bounded-allocation design before selecting a library [S2; application inference].
@@ -71,3 +73,4 @@ Primary documentation and the incident account are distinct origins concerning d
 - **S3** [etcd v3.5 API guarantees](https://etcd.io/docs/v3.5/learning/api_guarantees/). Recheck against the deployed version.
 - **S4** [Rekor overview and auditing](https://docs.sigstore.dev/logging/overview/): proofs, monitoring and witnessing; not a bulk-data store.
 - **S5** [Cloudflare incident account with corrected fault classification](https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/).
+- **S6** [Shopify Engineering: moving checkout reservations beside the inventory ledger](https://shopify.engineering/scaling-inventory-reservations), May 2026. A first-party case for a local stock claim; the payment itself is outside that transaction.

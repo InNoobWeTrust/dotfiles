@@ -76,6 +76,8 @@ reporting an unresolved diagnosis.
 
 **Silent failures:** If there are NO error messages — hanging processes, timing-dependent behavior, memory leaks, or silent data corruption — treat the absence of observable errors as the symptom to investigate. Define "correct behavior" first, then find where reality diverges.
 
+**When a wrapper hides the mechanism:** Compare the direct operation and the normal wrapped path with the same input, initial state and settings. Observe the actual input and result at the boundary; use a separate observer if timing or hidden state matters. A difference localizes where to look (for example, the wrapper's cache or transaction boundary). If both paths pass once on an intermittent failure, it did not reproduce; neither path is cleared. Without access, request the smallest authorized fixture and specify what to capture. This tests a mechanism, not production capacity.
+
 #### Phase 2: Pattern Analysis
 
 **Find the pattern before fixing:**

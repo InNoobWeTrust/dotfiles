@@ -10,6 +10,8 @@ Use any available authorized search/query capability. Prefer BM25 row retrieval 
 
 Select only the relevant CSV below and retrieve a few matching rows with IDs and source locators. Inspect applicability, exclusions, engine/version constraints and migration caveats before choosing; a high relevance score is not approval. Do not read entire CSV files into context. If querying is unavailable, use bounded header/known-ID lookup or the quick reference below and state the limitation. Do not install tools, create a memory store, or upload catalogs without authorization; keep any database/index temporary and leave source CSVs unchanged.
 
+For concurrent writes, `reason-concurrency-write` and `db-optimistic-locking` address edits to **the same record**. If callers may take different matching records, start with [claiming eligible rows](concurrency-locking.md#reserving-any-eligible-unit).
+
 ---
 
 ## Core domains
@@ -29,7 +31,7 @@ Select only the relevant CSV below and retrieve a few matching rows with IDs and
 - `db-uuidv7-pk`: **UUIDv7 / ULID Primary Keys** — Time-sortable 16-byte UUIDs; B-tree friendly, prevents enumeration attacks.
 - `db-3nf-normalization`: **3NF Normalization** — Model core transactional entities in relational tables; avoid JSONB bags for structured data.
 - `db-enum-storage`: **Plain String Enum Storage** — Store app-domain workflow states as plain strings with app-level validation to prevent migration locks.
-- `db-optimistic-locking`: **Optimistic Locking** — Add `version INT NOT NULL DEFAULT 1` to mutable entities; avoids holding DB connection locks.
+- `db-optimistic-locking`: **Optimistic locking** — Compare a version or expected state when editing one known record and conflicts are cheap to resolve. To take [any eligible unit](concurrency-locking.md#reserving-any-eligible-unit), select and claim by eligibility instead.
 - `db-audit-tables`: **Append-Only Audit Tables** — Preserve complete immutable mutation history (who, when, what) in dedicated audit tables.
 - `idx-composite-b-tree`: **Composite Leftmost Prefix** — Index order: 1. Equality filters, 2. Range filters, 3. Sort columns.
 - `idx-partial`: **Partial / Filtered Indexes** — Index only active/pending rows (e.g. `WHERE deleted_at IS NULL` or `WHERE status = 'PENDING'`).

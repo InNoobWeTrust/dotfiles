@@ -7,7 +7,7 @@ Every write path must answer these questions before code is written:
 1. **What is the UoW boundary?** (service method, explicit UoW class, or declared otherwise)
 2. **Is the operation idempotent by design?** If not, what is the idempotency key?
 3. **What happens on partial failure?** (rollback, compensating transaction, saga step)
-4. **Is optimistic locking required?** (any entity with concurrent write risk)
+4. **What must the write protect?** An edit to a specific record and a claim on any eligible record have different conflict conditions.
 5. **What is the aggregate sync mode?** (reconciliation-by-key default, or replacement with declared semantics)
 
 ## Idempotency
@@ -55,10 +55,7 @@ for attempt in range(max_retries):
 
 ### When to Use
 
-Use optimistic locking for any entity that:
-- Multiple users or processes may update concurrently.
-- Has a "check-then-act" pattern (read state → apply business rule → write).
-- Is a root aggregate with invariants that span multiple fields.
+Use a version or expected-state predicate when a caller edits a **known record** and a stale edit can be rejected or retried cheaply. If another caller holds that exact record, substituting a different one is not a successful edit. If **any matching record** will do, follow the [eligible-unit claim and shortfall checks](concurrency-locking.md#reserving-any-eligible-unit).
 
 ### Implementation Patterns
 

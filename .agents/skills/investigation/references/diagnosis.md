@@ -29,7 +29,7 @@ When context is uncertain or mixed, load [Cynefin](cynefin.md) to choose an appr
 | Stakeholder report | A3 | Solve | [solve and challenge](solve-and-challenge.md) |
 | Multi-concern mess | Kepner-Tregoe SA | Define | [define and debug](define-and-debug.md) |
 | Technical bug / test fail | Debug protocol (4 sub-phases) | All | [define and debug](define-and-debug.md) |
-| Slowness / poor scaling / stalled workers | Critical-path and repeated-work diagnosis | Define → Analyze | [Performance diagnosis](performance-diagnosis.md) |
+| Slowness / poor scaling / stalled workers | Trace completed work; at a shared pool, separate wait from time held by each caller | Define → Analyze | [Performance diagnosis](performance-diagnosis.md#1-locate-time-and-waiting-not-just-busy-resources) |
 
 Load **one** deep ref at a time. Elicitation second pass: [elicitation methods](elicitation-methods.md). Origins: [origins](origins.md).
 
