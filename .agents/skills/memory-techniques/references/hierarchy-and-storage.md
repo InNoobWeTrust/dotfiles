@@ -8,7 +8,7 @@ Every read or write goes through this file first. Storage layout, filename rules
 
 Before file access, apply [scope resolution](scopes.md#resolve-then-manage-files-directly), print the selected scope and absolute `MEMORY_DIR`, and stop affected persistence if its identity or root is unavailable. Use the [layout for that root](scopes.md#hierarchy-beneath-the-resolved-root) and create only the needed subtree. A private scope may include `archive/` when needed. In task templates, historical `tasks/<task-id>/` already denotes `TASK_DIR=MEMORY_DIR`. Preserve scope identity, provenance and approval state when migrating records.
 
-All authoritative entries remain Markdown with YAML frontmatter. Direct edits are supported; indexes are disposable and must be rebuilt/refreshed by the search capability. Text format permits human review, not permission to commit private/task/session notes. Never scan another scope merely because its directory is reachable. Discovery begins at the selected root's entry point and loads only relevant leaves; repair active pointers after moves, and report pre-existing missing sources separately.
+Markdown entries with YAML frontmatter hold scope, provenance and review metadata. Named blocks and linked native files can own formal assertions, rules or queries. Direct edits are supported; indexes are disposable and must be rebuilt/refreshed by the search capability. Text format permits human review, not permission to commit private/task/session notes. Never scan another scope merely because its directory is reachable. Discovery begins at the selected root's entry point and loads only relevant leaves; repair active pointers after moves, and report pre-existing missing sources separately.
 
 ---
 
@@ -215,7 +215,7 @@ When in doubt, leave it in short-term. Consolidate promotes only what clears thi
 
 ## Agent Coordination & Execution Storage (Plans, Phases, Consensus Boards)
 
-This storage area holds artifacts shared between agents and used internally to follow tasks, keeping `docs/` clean and dedicated to human-facing mental models.
+This storage area holds artifacts shared between agents and used internally to follow tasks, keeping private coordination in task memory. The project or subproject’s `docs/` owns its shared glossary, formal ontology and links to fact sources and guardrails.
 
 ### 1. Atomic Feature Plans (`MEMORY_DIR/plans/<feature-slug>/plan.md`)
 The orchestrator plan that coordinates vertical slices for a feature:
@@ -321,6 +321,8 @@ Use when the user explicitly asks to save a checkpoint, note, plan, or working s
 3. Create only required directories, append the capture with normal frontmatter plus scope identity, and register a scope-local pointer when needed. Keep raw task/private pointers out of the project index.
 4. Print scope, file paths, sections touched and whether consolidation is pending. Do not change accepted/consolidated markers as a side effect.
 
+For a domain claim, the receiving agent records the assertion or proposed rule using the owning vocabulary. Record evidence and revision, review status, native file or named block, plus the graph and inference setting. Keep project sources in the owning `docs/` and private interpretations in their selected scope. [Formal capture and replay](formal-capture.md)
+
 Never treat Capture as a Consolidate trigger. Consolidate has its own rules in `references/dream-cycle.md`.
 Never dump atomic feature plans, slice phase files, or consensus boards into `docs/` — they must always land in `MEMORY_DIR`.
 
@@ -337,6 +339,8 @@ Use when the user asks to restore, resume, load context, or lists prior notes.
 4. Verify matching Markdown sources and provenance, not just ranking. Report no matches explicitly. Load clearly relevant matches autonomously; ask only when unresolved user intent decides between distinct tasks/topics. Print minimal useful summaries (goal/status/decisions/next steps/blockers), not unrelated private context.
 5. Files in the resolved scope are authoritative; external/vendor indexes or model recollection cannot override their facts or approval gates.
 
+For a relationship-dependent answer, reopen the recorded revision in its scope and replay the selected query or shapes on the named facts. Cite the locator, inference profile, observed result and approval state. A missing match on incomplete data leaves the claim open. [Replay a scoped claim](formal-capture.md)
+
 ---
 
 ## Archiving short-term
@@ -351,7 +355,7 @@ Use when the user asks to restore, resume, load context, or lists prior notes.
 
 - `MEMORY_DIR` cannot be created or is unwritable → stop and report.
 - Attempting to write atomic plans, vertical slice phase files, or consensus boards into `docs/` → stop and redirect to `MEMORY_DIR`.
-- Attempting to store agent coordination in non-text or binary formats → stop; only plain Markdown with YAML frontmatter is allowed.
+- Keep coordination records in plain Markdown with YAML frontmatter. Keep formal companion sources directly readable in their declared syntax.
 - Multiple active short-term files match a Recall query and the user did not disambiguate → stop and list them.
 - Capture would overwrite a `status: done` file → stop; require the user to reopen or start a new topic.
 
@@ -361,7 +365,7 @@ Use when the user asks to restore, resume, load context, or lists prior notes.
 
 - [ ] `MEMORY_DIR` resolved and printed.
 - [ ] Bucket chosen and justified (short-term, plans, consensus, or long-term).
-- [ ] Agent-internal artifacts placed in `MEMORY_DIR`, leaving `docs/` strictly for human mental models.
-- [ ] Stored in file-based, human-traceable, git-committable plain Markdown.
+- [ ] Private coordination is in `MEMORY_DIR`. The shared, owner-auditable domain documents are under the project or subproject’s `docs/`.
+- [ ] Coordination records stored in file-based, human-traceable, git-committable plain Markdown; formal companion sources kept directly readable in their declared syntax.
 - [ ] File path + affected sections printed.
 - [ ] Frontmatter valid; `updated` bumped; `consolidated: false` on writes to short-term.

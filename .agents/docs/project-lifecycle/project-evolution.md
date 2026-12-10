@@ -6,8 +6,8 @@ Projects mature through predictable phases. Here's what to aim for at each stage
 
 ### Phase 1: Foundation (Ship with this)
 
-- AGENTS.md with source-of-truth hierarchy
-- GLOSSARY.md with domain terminology
+- `AGENTS.md` linking to the scope’s requirements and checks
+- A glossary/taxonomy and formal ontology under the scope’s `docs/`, linked to fact sources and guardrails
 - Quality gates with defined thresholds
 - CI/CD pipeline with environment separation
 - Full skill catalog for common task types
@@ -62,7 +62,7 @@ Quality gates get stricter over time. The progression:
 
 Onboarding timeline for new engineers in an AI-augmented project:
 
-1. **Day 1:** Read AGENTS.md and GLOSSARY.md. Walk through the setup commands. Verify the dev environment works.
+1. **Day 1:** Read the scoped agent instructions and follow the scoped glossary link through the four layers. Walk through the setup commands. Verify the dev environment works.
 2. **Week 1:** Make a first change following the quality gates. An existing team member reviews using the `reviewer` skill.
 3. **Week 2:** Own a vertical slice end-to-end using the full skill workflow (requirements → exploration → code-craft → reviewer).
 4. **Month 1:** Contribute to `.agents/` — either adding a project-specific skill or improving an existing rule based on their experience.

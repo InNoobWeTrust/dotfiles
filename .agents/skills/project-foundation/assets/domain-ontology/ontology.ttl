@@ -1,0 +1,18 @@
+@prefix shop: <http://example.org/shop#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+shop:Issue a skos:Concept ;
+    skos:prefLabel "Issue"@en .
+
+shop:Damaged a skos:Concept ;
+    skos:prefLabel "Damaged"@en ;
+    skos:altLabel "Arrived damaged"@en ;
+    skos:broader shop:Issue .
+
+shop:placed a rdf:Property ;
+    rdfs:domain shop:Customer ;
+    rdfs:range shop:Order .
+
+shop:Customer rdfs:subClassOf shop:Person .

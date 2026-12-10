@@ -1,7 +1,7 @@
 import { stat } from "node:fs/promises"
 import { delimiter, dirname, join, resolve } from "node:path"
+import { isExecutable } from "../../../../shared/process/native.ts"
 import type { Recipe } from "./contracts.ts"
-import { isExecutable } from "./executable.ts"
 import { recipes } from "./recipes.ts"
 
 export interface Discovered extends Recipe {

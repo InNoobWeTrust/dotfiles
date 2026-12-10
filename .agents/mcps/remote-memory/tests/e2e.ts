@@ -1,83 +1,11 @@
 import assert from "node:assert/strict"
-import {
-  mkdir,
-  mkdtemp,
-  readdir,
-  readFile,
-  realpath,
-  rm,
-  stat,
-  symlink,
-  writeFile,
-} from "node:fs/promises"
-import { tmpdir } from "node:os"
+import { mkdir, readdir, readFile, rm, stat, symlink, writeFile } from "node:fs/promises"
 import { join, resolve } from "node:path"
-import { Client } from "@modelcontextprotocol/sdk@1/client/index.js"
-import { StdioClientTransport } from "@modelcontextprotocol/sdk@1/client/stdio.js"
 import { runEngine } from "../src/retrieval/engine.ts"
 import { scratchpadCheck } from "./scratchpad.ts"
+import { call, decode, decodeError, stdioWorkspace } from "./stdio.ts"
 
-const workspace = await realpath(await mkdtemp(join(tmpdir(), "remote-memory-e2e-")))
-const home = join(workspace, "home")
-const xdg = join(workspace, "xdg")
-await mkdir(home, { recursive: true })
-await mkdir(xdg, { recursive: true })
-const entrypoint = resolve(import.meta.dir, "../bin/mcp-remote-memory")
-
-const transports: StdioClientTransport[] = []
-async function cleanup() {
-  await Promise.allSettled(transports.map((transport) => transport.close()))
-  await rm(workspace, { recursive: true, force: true })
-}
-
-type Response = Awaited<ReturnType<Client["callTool"]>>
-
-function decode<T>(response: Response): T {
-  const value = response as { content: { text: string }[] }
-  const first = value.content[0]
-  assert(first && typeof first.text === "string")
-  return JSON.parse(first.text) as T
-}
-
-function decodeError(response: Response, pattern: RegExp): string {
-  assert.equal(response.isError, true, `expected an error for ${pattern}`)
-  const value = response as { content: { text: string }[] }
-  const text = value.content[0]?.text ?? ""
-  let message = text
-  try {
-    message = (JSON.parse(text) as { error: string }).error
-  } catch {
-    // SDK schema-validation failures arrive as protocol error text, not our JSON envelope.
-  }
-  assert.match(message, pattern)
-  return message
-}
-
-async function connect(env: Record<string, string>) {
-  // An independent child cache makes a real cold-server startup test possible;
-  // reuse the same directory for a subsequent warm-cache offline suite run.
-  const cache = process.env.REMOTE_MEMORY_E2E_SERVER_CACHE_DIR ?? process.env.BUN_INSTALL_CACHE_DIR
-  const transport = new StdioClientTransport({
-    command: entrypoint,
-    args: [],
-    cwd: workspace,
-    env: {
-      PATH: process.env.PATH ?? "",
-      XDG_CACHE_HOME: process.env.XDG_CACHE_HOME ?? join(process.env.HOME ?? "", ".cache"),
-      ...(cache ? { BUN_INSTALL_CACHE_DIR: cache } : {}),
-      ...env,
-    },
-    stderr: "pipe",
-  })
-  transports.push(transport)
-  transport.stderr?.on("data", (chunk: Buffer) => process.stderr.write(chunk))
-  const client = new Client({ name: "remote-memory-e2e", version: "1" })
-  await client.connect(transport)
-  return client
-}
-
-const call = (client: Client, name: string, args: Record<string, unknown>) =>
-  client.callTool({ name, arguments: args })
+const { workspace, home, xdg, connect, cleanup } = await stdioWorkspace("remote-memory-e2e-")
 
 interface Resolved {
   path: string
@@ -116,6 +44,8 @@ async function protocolAndResolverCheck() {
     "resolve_root",
     "resolve_scratchpad",
     "search",
+    "shacl_validate",
+    "sparql_query",
   ])
   const base = join(xdg, "agent-memory")
   const cases: [Record<string, unknown>, string, string][] = [

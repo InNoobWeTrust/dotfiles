@@ -1,28 +1,7 @@
-# Rule 4: Ubiquitous Language (Domain Glossary)
+# Ubiquitous language and project context
 
-**Current policy:** `rules/code-quality.md` §6 — Ubiquitous Language & Domain Consistency.
+The current [code-quality rule](../../../rules/code-quality.md) covers domain vocabulary. The [project context workflow](../../../skills/project-foundation/references/domain-ontology.md#project-context-on-every-request) explains how an agent maintains and checks the four layers.
 
-*Archived leaf: the standalone `rules/ubiquitous-language.md` file was consolidated into `rules/code-quality.md`. The rationale below is unchanged.*
+Every project or subproject keeps a human-readable taxonomy/glossary and a formal ontology under its own `docs/`. At intake, the agent uses the relevant terms and relations, checks what the evidence actually establishes, and identifies applicable constraints. In a lightweight study, definitions can be provisional and measurements can still be missing.
 
-**What it prevents:** AI introducing naming drift that makes the codebase harder to understand over time.
-
-**Core components:**
-
-```
-1. Locate the glossary file (GLOSSARY.md) when one exists
-2. Extract existing domain definitions
-3. Align new code with glossary terms exactly
-4. Surface and resolve conflicts in critical business meaning before implementing
-5. Routine helper, variable, or method names need no glossary entry or approval
-6. Bootstrap protocol: offer to generate GLOSSARY.md if missing (existing critical concepts, not a fixed quota)
-```
-
-**Without this rule:** Over 10 AI-assisted tasks, the same domain concept will appear as `Supplier`, `Provider`, `Vendor`, `Client`, and `Seller` in different parts of the code. A human developer reading the codebase will waste time figuring out whether these are five different concepts or one concept with five names.
-
-**Bootstrap checklist for new projects:**
-1. Scan main entity files, class declarations, database schemas
-2. Collect the domain concepts that already recur across those sources
-3. Verify synonyms: check if identical concepts have different names
-4. Draft GLOSSARY.md with: term, domain definition, code reference, prohibited aliases
-
-The entry count is the domain's, not a quota. Add terms as conflicting names surface rather than pre-filling a target number.
+Use the glossary to distinguish true aliases from different concepts. For example, determine whether “supplier” and “vendor” identify the same role before using them interchangeably. Give a settled concept one identifier and record its synonyms. Surface conflicting meanings for the domain owner to audit. Ordinary variable and helper names need entries only when they carry shared domain meaning.

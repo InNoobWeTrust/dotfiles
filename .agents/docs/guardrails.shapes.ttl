@@ -1,0 +1,9 @@
+@prefix ctx: <urn:dotfiles:agent-context:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+
+ctx:DocumentedLayers a sh:NodeShape ;
+    sh:targetNode ctx:AgentFoundation ;
+    sh:property [ sh:path ctx:documentsLayer ; sh:hasValue ctx:Taxonomy ] ;
+    sh:property [ sh:path ctx:documentsLayer ; sh:hasValue ctx:Ontology ] ;
+    sh:property [ sh:path ctx:documentsLayer ; sh:hasValue ctx:KnowledgeGraph ] ;
+    sh:property [ sh:path ctx:documentsLayer ; sh:hasValue ctx:Guardrails ] .

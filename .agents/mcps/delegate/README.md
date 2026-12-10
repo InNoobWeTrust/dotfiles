@@ -5,6 +5,8 @@ scope: Harnesses that take the prompt as one command-line argument; not a multi-
 ---
 # Delegate MCP
 
+[Project glossary, ontology, facts and guardrails](docs/GLOSSARY.md)
+
 Spawn an **external AI subagent** through three stable tools: `delegate_status` discovers configured workers; `delegate_models` lists models explicitly; `delegate_run` executes one bounded task. CLI presence alone is not readiness; startup runs no model prompt. Any MCP-capable client or bridge can use this interface without hosting its own workflow in OpenCode.
 
 | Prerequisite | Notes |

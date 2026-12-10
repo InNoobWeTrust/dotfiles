@@ -8,6 +8,8 @@ Use when the user asks for product requirements, a PRD, or a brief for an alread
 4. **Expose uncertainty**: distinguish agreed intent, assumptions and open decisions; identify the evidence or authorized owner needed to resolve each consequential gap. Stop the affected specification on conflicting scope or missing owner decisions rather than silently choosing a new direction.
 5. **Deliver only the requested specification**: a concise product brief is enough by default; expand to a formal PRD when explicitly requested or when durable coordination requires it. Update affected intent when the direction changes, linking existing sources rather than duplicating them.
 
+When the conversation supplies a domain rule, give it a stable requirement ID or reuse its existing one. The agent drafts the applicable RDFS axiom in Turtle, SHACL shape or SPARQL query in a proposed revision of the project’s model, with a distinguishing example. Link the draft and example from the brief or its existing change proposal. For example, “only active members can reserve” needs an inactive-member case. Give the owner the exact draft and a replayable check to audit. A preference such as “welcoming” stays in the brief until there is an agreed observable meaning. Honor a brief-only or inline return point by including the draft there.
+
 The output must let a reader identify the problem, audience, outcome, scope/non-goals, core use cases and unresolved decisions without this chat. Missing evidence remains visible; a completed brief is not proof of product success or approval to build.
 
 ## Domain handoffs

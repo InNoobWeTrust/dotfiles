@@ -5,6 +5,8 @@ scope: OpenCode-only stateless decision API; not chat generation or agent delega
 ---
 # Decisions MCP
 
+[Project glossary, ontology, facts and guardrails](docs/GLOSSARY.md)
+
 A decision-support MCP backed by OpenCode Zen, with optional OpenRouter rate-limit fallbacks. Enabled only in OpenCode.
 
 | Property | Value |

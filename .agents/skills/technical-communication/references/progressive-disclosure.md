@@ -126,6 +126,9 @@ Use when a documentation folder needs an organized table of contents, a quick LL
 ## Directory Layout Standards
 
 ### Human-Facing Repository Documentation (`docs/`, Markdown entry + Typst book)
+
+The example uses default names. Follow the scope entry’s links to the required glossary and formal model when the project already uses other names under `docs/`.
+
 ```
 docs/
 ├── README.md                     # GitHub-readable map / reader journeys
@@ -139,7 +142,8 @@ docs/
 │       └── details/
 │           ├── foundations.typ
 │           └── applications.typ
-└── GLOSSARY.md                   # Optional repository glossary
+├── GLOSSARY.md                   # Scoped taxonomy and glossary
+└── ontology.ttl                  # Formal model linked from the glossary alongside its facts and checks
 ```
 
 ### Human-Facing Code Module Documentation (`<module>/README.md`)

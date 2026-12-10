@@ -6,8 +6,8 @@ weaken or bypass them without explicit user authorization.
 
 ## Behavior and acceptance
 
-Use the owning README as the working agreement for new or changed behavior.
-When a separate spec owns the requirement, reference it by an audience-safe ID or link.
+Follow the project entry to the source that owns the behavior. The README can
+hold the agreement or link to the governing spec by an audience-safe identifier.
 For private requirements, keep the full behavior and test map with the spec.
 If even its existence is private, omit the public entry. Use a statechart for
 lifecycle transitions, a decision table for combinations of conditions, or a

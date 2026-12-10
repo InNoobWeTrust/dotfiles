@@ -1,0 +1,19 @@
+@prefix dec: <urn:dotfiles:decisions:> .
+@prefix schema: <https://schema.org/> .
+@prefix ctx: <urn:dotfiles:agent-context:> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+dec:Server a ctx:ProjectScope, schema:SoftwareApplication ;
+    schema:name "decisions" ;
+    ctx:documentsLayer ctx:Taxonomy, ctx:Ontology, ctx:KnowledgeGraph, ctx:Guardrails ;
+    dct:source <../README.md> ;
+    schema:potentialAction dec:discover, dec:evaluate .
+
+dec:discover a dec:Discovery ; schema:name "discover" ;
+    dec:uses dec:LocalProviderRoute ; dct:source <../src/protocol/tools.ts> .
+dec:evaluate a dec:Evaluation ; schema:name "evaluate" ;
+    dec:uses dec:LocalProviderRoute ; dct:source <../src/protocol/tools.ts> .
+dec:LocalProviderRoute a dec:ProviderRoute .
+
+dec:evaluate dec:fallbackHttpStatus 429 ;
+    dct:source <../src/evaluation/api.ts> .

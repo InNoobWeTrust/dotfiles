@@ -1,21 +1,6 @@
 # Essential Policies for Every Project
 
-Eighteen narrow rule files were consolidated into **seven short policies**, later joined by an eighth reality-grounded policy (`reality-check.md`). To keep default context lean, `evidence.md`, `git-safety.md`, and `reality-check.md` stay `always_on`; the other five load progressively via `model_decision` and `rules/INDEX` before affected actions. Detailed *methods* live in skills and load only when a workflow needs them. The `details/rule-*.md` leaves in this section are archived rationale — they explain why each policy cluster exists, and are no longer install targets.
-
-## The eight policies
-
-| Policy | Loading | Covers | Load when |
-|---|---|---|---|
-| `rules/evidence.md` | `always_on` | Self-grounded verification, tool-call checks, anti-sycophancy, loop breaker | Always loaded; apply before completion claims, side-effect calls, or pushback |
-| `rules/git-safety.md` | `always_on` | Staging, committing, pushing, destructive git actions, path portability | Always loaded; apply to any Git operation |
-| `rules/authority.md` | `model_decision` | Decision ownership, direction gate, stack gate, autonomy, root compatibility | Before intake/design/implementation or when ownership/compatibility is in play |
-| `rules/skill-use.md` | `model_decision` | Index-first skill discovery, inspection vs. activation, binding workflows | When routing, activating, authoring, or auditing a skill |
-| `rules/execution-safety.md` | `model_decision` | Pre-execution gate, sandbox/push routing, secrets, long-running processes | Before the first shell command, and for any process/resource question |
-| `rules/code-quality.md` | `model_decision` | Reuse-first baseline, library-free score, structure/cleanup, tests | Before stack research, design/implementation, review, or test planning |
-| `rules/document-formats.md` | `model_decision` | Typst/PDF default for human-facing documents, Markdown exceptions | Creating, revising, or sharing a document |
-| `rules/reality-check.md` | `always_on` | Reality-grounded `When -> Do` efficiency & reasoning tripwires (MECE pruning, door rigor, sunk-cost/proxy checks) | Always loaded; apply to non-trivial framing, diagnosis, option selection, estimates/forecasts, or struggling paths |
-
-Keep an `INDEX`-first map (`rules/INDEX`) so the five `model_decision` policies load only when triggered and the always-on layer stays cheap.
+Eighteen narrow rule files were consolidated into seven policies. The reality-check policy was added later. The [rules index](../../rules/INDEX) lists the current files and their loading conditions. The `details/rule-*.md` pages preserve the rationale for the earlier arrangement.
 
 ## Methods that moved into skills
 

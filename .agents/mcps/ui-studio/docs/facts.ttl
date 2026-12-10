@@ -1,0 +1,19 @@
+@prefix ui: <urn:dotfiles:ui-studio:> .
+@prefix schema: <https://schema.org/> .
+@prefix ctx: <urn:dotfiles:agent-context:> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+ui:Server a ctx:ProjectScope, schema:SoftwareApplication ;
+    schema:name "ui-studio" ;
+    ctx:documentsLayer ctx:Taxonomy, ctx:Ontology, ctx:KnowledgeGraph, ctx:Guardrails ;
+    dct:source <../README.md> ;
+    schema:potentialAction ui:acquire_session, ui:get_catalog .
+
+ui:acquire_session a ui:SessionOperation ; schema:name "acquire_session" ;
+    ui:concerns ui:LocalDraftSession ; dct:source <../src/delivery/mcp/tools.ts> .
+ui:get_catalog a ui:CatalogLookup ; schema:name "get_catalog" ;
+    ui:concerns ui:LocalDraftSession ; dct:source <../src/delivery/mcp/tools.ts> .
+ui:LocalDraftSession a ui:DraftSession .
+
+ui:acquire_session ui:initialRevision 0 ;
+    dct:source <../src/delivery/mcp/tools.ts> .

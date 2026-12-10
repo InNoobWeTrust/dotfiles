@@ -1,0 +1,29 @@
+@prefix mem: <urn:dotfiles:remote-memory:> .
+@prefix schema: <https://schema.org/> .
+@prefix ctx: <urn:dotfiles:agent-context:> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+mem:Server a ctx:ProjectScope, schema:SoftwareApplication ;
+    schema:name "remote-memory" ;
+    ctx:documentsLayer ctx:Taxonomy, ctx:Ontology, ctx:KnowledgeGraph, ctx:Guardrails ;
+    dct:source <../README.md> ;
+    schema:potentialAction mem:sparql_query, mem:shacl_validate, mem:search .
+
+mem:sparql_query a mem:GraphQuery ; schema:name "sparql_query" ;
+    mem:reads mem:ExplicitSelectedSources ; dct:source <../src/protocol/tools.ts>, <../src/retrieval/graph.ts> .
+mem:shacl_validate a mem:ShapeCheck ; schema:name "shacl_validate" ;
+    mem:reads mem:ExplicitSelectedSources ; dct:source <../src/protocol/tools.ts>, <../src/retrieval/graph.ts> .
+mem:search a mem:TextSearch ; schema:name "search" ;
+    mem:reads mem:ExplicitSelectedSources ; dct:source <../src/protocol/targets.ts> .
+mem:ExplicitSelectedSources a mem:SelectedSources .
+
+mem:ExplicitSelectedSources mem:inferenceMode "none", "rdfs", "owlrl", "both" ;
+    dct:source <../docs/product/changes/context-graphs.md> .
+
+mem:ExplicitSelectedSources mem:includesSource mem:GraphToolsBlock .
+mem:GraphToolsBlock a mem:FormalSource ; dct:source <GLOSSARY.md#graph-tools>, <../src/retrieval/graph-sources.ts> .
+
+mem:PackageFacts a mem:DataGraph ; dct:source <facts.ttl> .
+mem:PackageShapes a mem:ShapesGraph ; mem:validates mem:PackageFacts ;
+    dct:source <guardrails.shapes.ttl> .
+mem:GraphToolsBlock a mem:Query ; mem:queries mem:PackageFacts .

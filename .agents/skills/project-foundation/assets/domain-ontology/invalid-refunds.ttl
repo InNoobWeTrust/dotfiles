@@ -1,0 +1,8 @@
+@prefix shop: <http://example.org/shop#> .
+
+shop:overLimit a shop:Refund ;
+    shop:forOrder shop:order7 ;
+    shop:amount 1200 .
+
+shop:missingAmount a shop:Refund ;
+    shop:forOrder shop:order7 .

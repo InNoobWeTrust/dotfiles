@@ -13,7 +13,7 @@ AI agent projects use two layers of configuration, kept strictly separate:
 
 **Layer 2: Project Contract** — The team-shared configuration lives in `<project-root>/.agents/`. This contains:
 
-- Rules that apply to every task in this project
+- Project policies and their loading conditions
 - Skills with workflows tailored to this project's stack and domain
 - Memory: short-term session checkpoints + long-term consolidated memory (see `memory-techniques` skill)
 - Project-specific infrastructure templates
@@ -26,7 +26,7 @@ The project's `.agents/` directory follows this structure:
 
 ```
 <project-root>/.agents/
-├── rules/                    # Short policies (3 always-on, 5 triggered) + INDEX map
+├── rules/                    # Policies + INDEX of loading conditions
 │   ├── INDEX                 # Trigger table: load a policy body only when it fires
 │   ├── authority.md          # Decision ownership, consequence-first safety, alignment
 │   ├── evidence.md           # Self-grounded verification, tool-call checks, anti-gaslight
@@ -72,7 +72,7 @@ Debugging: investigation (diagnosis) → code-craft → reviewer
 
 Use the code exploration branch when the relevant path is unknown. Diagnosis tests a candidate cause before the fix goes to implementation and review.
 
-**Rules** are always active — the AI must follow them on every task without being told. **Skills** are loaded on demand — the AI loads them only when the task matches the skill's trigger phrases, and activating one binds its workflow steps and stops.
+The [rules index](../../rules/INDEX) specifies when the agent loads each policy. **Skills** are loaded on demand — the AI loads them only when the task matches the skill's trigger phrases, and activating one binds its workflow steps and stops.
 
 ### Adapting to Harness Limitations
 
@@ -84,18 +84,18 @@ The governance model described in this guide assumes a full-featured harness. In
 
 | Capability | Full-featured harness | Minimal harness |
 |---|---|---|
-| Rules from separate `rules/*.md` files | ✅ Automatic, always active | ❌ Not supported |
+| Rules from separate `rules/*.md` files | Loads according to supported policy triggers | ❌ Not supported |
 | Skill index (INDEX) consulted for routing | ✅ Agent consults index before picking skill | ❌ Skills selected only by matching their `description` field |
 | Composition pathways (WIRING) | ✅ Used for multi-skill chains | ❌ Agent must infer from skill body or instructions file |
 | Single instructions file (AGENTS.md) injected as context | ✅ Full file injected | ✅ Full file injected |
 
 #### General Principle: Embed What the Harness Can't Load
 
-Any governance content the harness cannot load from separate files must be embedded into the one file it always can: the instructions file (AGENTS.md). The sections below show how to embed rules, routing, and composition content — each as a self-contained section within AGENTS.md.
+Point `AGENTS.md` to each governing file the agent can open. If the harness needs a local copy, identify its source and reviewed revision. Preserve the exact syntax of a modeled rule. An unavailable required source blocks the work that depends on it.
 
 #### Strategy: Embed Rules into the Instructions File
 
-When `rules/` files are not auto-loaded, embed the essential rule content directly into the instructions file.
+When the agent can open `rules/INDEX`, link it from the instructions file. For a single-file harness, carry the applicable policy content with its loading conditions and reviewed revision.
 
 **What to embed:**
 
@@ -104,7 +104,7 @@ When `rules/` files are not auto-loaded, embed the essential rule content direct
 3. **Evidence discipline** — Before declaring work done, state success criteria independent of the artifact (including a disconfirming check), then evaluate against them with cited evidence (`rules/evidence.md`).
 4. **Test persistence boundary** — What may be kept in the repository versus cleaned up, and the protection of existing suites (`rules/code-quality.md` §5).
 5. **Skill routing** — Index-first discovery, and that activating a skill binds the smallest applicable workflow track with its stops (`rules/skill-use.md`).
-6. **Project-specific hard rules** — Where business logic lives, data integrity constraints, rules against manipulating servers.
+6. **Project-specific constraints** — Local operating restrictions and the approved sources for data and business rules.
 
 **What NOT to embed** in the instructions file (keep in separate docs for human reference):
 

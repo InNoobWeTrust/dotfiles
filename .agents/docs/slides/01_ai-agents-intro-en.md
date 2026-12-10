@@ -127,22 +127,22 @@ AI agent = a junior engineer who is:
 | | Rules | Skills |
 |---|---|---|
 | **Purpose** | Prevent bad behavior | Direct good behavior |
-| **Activation** | Always active | Loaded on demand |
+| **Activation** | As specified by the policy trigger | Loaded on demand |
 | **Metaphor** | Coding standards + code review checklist | Standard operating procedures for each job type |
 | **Example** | "Never swallow errors silently" | "5-phase feature implementation workflow" |
 
 ---
 
-# The 7 Essential Rules
+# Seven engineering concerns
 
-> **Current layout note:** these seven concerns are still the right ones, but they now ship as seven short always-on policies (`authority`, `evidence`, `skill-use`, `execution-safety`, `git-safety`, `code-quality`, `document-formats`). The methods in the slides below — testing loops, clarification interviews, slicing — live inside skills and load when a workflow needs them. Mapping: [Essential policies](../skills-and-rules/essential-rules.md).
+> For the current policy files and their triggers, use the [rules index](../../rules/INDEX). The following slides give examples of issues those policies and skills address.
 
-Every AI-augmented project needs these:
+These examples cover common engineering decisions.
 
 1. **Code Quality Baseline** — Naming, nesting limits, prohibited patterns
 2. **TDD Enforcement** — Red → Green → Refactor for logic components
 3. **Grooming (Reverse Interview)** — AI asks YOU 3-5 questions before building
-4. **Ubiquitous Language** — Sync with GLOSSARY.md to prevent naming drift
+4. **Ubiquitous Language** — Use the scoped glossary and formal term identifiers
 5. **Vertical Slicing** — Build feature-by-feature, not layer-by-layer
 6. **Skill Compliance** — Loading a skill = binding commitment to full workflow
 7. **Self-Grounded Verification** — Elicit success criteria BEFORE examining artifact
@@ -199,14 +199,7 @@ If the AI skips questions → it's a rule violation. Stop and ask for them.
 
 Prevents naming drift that makes the codebase incomprehensible.
 
-Every domain concept gets **one canonical name** in `GLOSSARY.md`:
-
-| Term | Definition | Code Reference | Prohibited |
-|---|---|---|---|
-| PurchaseOrder | Internal procurement order | `PurchaseOrder` model | "Order", "Replenish.." |
-| Supplier | Product stock vendor | `supplier_id` column | "Vendor", "Client" |
-
-If GLOSSARY.md is missing → AI offers to bootstrap it from entity files and database schemas.
+Open the scope’s glossary and follow its term identifiers into the ontology. For example, `shop:Damaged` has a preferred label and an alias. Look them up by the same identifier. [Shop vocabulary in Turtle](../../skills/project-foundation/assets/domain-ontology/ontology.ttl)
 
 ---
 
@@ -519,7 +512,7 @@ Track: **AI cost per sprint, quality of AI output, delivery velocity.**
 # The Maturity Model
 
 **Phase 1: Foundation** (ship with this)
-AGENTS.md, GLOSSARY.md, quality gates, automated build pipeline, skill catalog, architecture doc, security scanning
+AGENTS.md, scoped glossary and ontology, quality gates, automated build pipeline, skill catalog, architecture doc, security scanning
 
 **Phase 2: Intelligence** (as project grows)
 Coverage reporting, graduated warnings, automated dependency alerts, AI usage dashboard, performance budgets
@@ -535,9 +528,9 @@ Predictive quality suggestions, cross-project knowledge sharing, skill effective
 
 # Getting Started: Checklist
 
-1. Create `AGENTS.md` with source-of-truth hierarchy
-2. Create `GLOSSARY.md` with domain terminology
-3. Set up `.agents/rules/` with the 7 always-on policies (see [Essential policies](../skills-and-rules/essential-rules.md))
+1. Link `AGENTS.md` to the approved requirements and checks for this scope
+2. Open the scoped glossary and ontology under `docs/`, or create missing sources there
+3. Install the policies listed in the [rules index](../../rules/INDEX)
 4. Set up `.agents/skills/INDEX` and `WIRING`
 5. Define quality gates with thresholds
 6. Set up automated build & deploy pipeline with environment separation

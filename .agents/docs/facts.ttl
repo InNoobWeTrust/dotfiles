@@ -1,0 +1,12 @@
+@prefix ctx: <urn:dotfiles:agent-context:> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ctx:AgentFoundation a ctx:ProjectScope ;
+    dct:source <README.md>, <../AGENTS.md> ;
+    ctx:documentsLayer ctx:Taxonomy, ctx:Ontology, ctx:KnowledgeGraph, ctx:Guardrails .
+
+ctx:Taxonomy rdfs:seeAlso <GLOSSARY.md> .
+ctx:Ontology rdfs:seeAlso <ontology.ttl> .
+ctx:KnowledgeGraph rdfs:seeAlso <facts.ttl> .
+ctx:Guardrails rdfs:seeAlso <guardrails.shapes.ttl> .

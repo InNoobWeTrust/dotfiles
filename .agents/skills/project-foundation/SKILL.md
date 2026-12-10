@@ -1,6 +1,6 @@
 ---
 name: project-foundation
-description: "Set up or repair a repository or module’s agent foundation. Use for pack-level changes, missing indexed skills, project tooling or harness config sync. Excludes edits confined to one skill or rule."
+description: "Set up or repair a repository or module’s agent foundation. Use for pack-level changes, missing indexed skills, a project’s formal domain ontology, project tooling or harness config sync. Excludes edits confined to one skill or rule."
 ---
 
 # Project Foundation
@@ -22,11 +22,12 @@ Progressive disclosure: this file is the workflow. Pack membership and checklist
 |---|---|
 | No `AGENTS.md` / no `.agents/` / "set up new project" | **A — Bootstrap** |
 | "audit foundation", "evolve", "sync .agents", missing skill at runtime, stale architecture/glossary | **B — Audit/Evolve** |
+| Add or audit a formal domain model in an existing project | **B — Audit/Evolve**, scoped to the [ontology and its checks](references/domain-ontology.md) |
 | Existing repo foundation; a module/package/sub-project needs its own lint/format/typecheck wiring, quality commands, or foundation artifacts | **B — Audit/Evolve**, scoped to that module (inherit repo rules; no whole-repo re-bootstrap) |
 | Core skills only as INDEX stubs; teammate can't load skills | **C — Materialize core pack** (often inside A or B) |
 | "sync mcp", "update mcp config" | **MCP Sync** (load `references/mcp-sync.md`) |
 
-State the chosen mode in one line before acting.
+For a research kickoff or a request limited to domain context, run A3 or its scoped audit directly. A small study can use its own docs and study note without an application bootstrap. For a full foundation assignment, state the chosen mode in one line before acting.
 
 ---
 
@@ -49,7 +50,7 @@ Language/stack   :
 Database         :
 External services:
 Build system     :
-Domain concepts  : [10–15 nouns]
+Domain concepts  : [terms and identifiers needed for this scope]
 Existing foundation files:
 Materialization preference: symlink | copy | ask
 ```
@@ -58,13 +59,15 @@ If materialization preference is unknown and the repo is shared: **default to co
 
 ### A2 — AGENTS.md
 
-Create/update project `AGENTS.md` with: product one-liner, source-of-truth hierarchy, project rules, tooling, agent operating rules (default implementation skill, full-skill commitment), **Structure Contract** (from `references/structure-contract-template.md`: feature-first layout, forward-only layer order, 1–3 exemplar modules, checkable golden principles, project limit overrides, and structure-gate command), verify commands, and security (no secrets; secret scan expectation).
+Create/update project `AGENTS.md` with: product one-liner, link to the scoped requirements and their approved checks, project rules, tooling, agent operating rules (default implementation skill, full-skill commitment), **Structure Contract** (from `references/structure-contract-template.md`: feature-first layout, forward-only layer order, 1–3 exemplar modules, checkable golden principles, project limit overrides, and structure-gate command), verify commands, and security (no secrets; secret scan expectation).
 
 Stop: if comprehensive, leave it; if incomplete, patch sections only.
 
-### A3 — GLOSSARY.md
+### A3 — Domain terminology and ontology
 
-Honor an existing glossary. Bootstrap a small domain glossary only when requested or when recurring business ambiguity justifies it; no term-count quota. Resolve conflicting critical meanings before renaming canon; routine code names need no approval ritual.
+Every project and subproject has a taxonomy/glossary and a formal ontology under its own `docs/`, including lightweight research. The agent creates or updates them from the conversation and project sources. Link both from the scoped entry point. For maintained MCPs, link each server’s dedicated glossary, ontology, knowledge base and guardrails. Verify them when a capability moves or changes. Follow the [four-layer context workflow](references/domain-ontology.md#project-context-on-every-request) for fact sources, guardrails, inheritance and missing evidence.
+
+When a project requirement states or changes a relationship, eligibility rule or constraint that determines an answer, the agent drafts the formal delta from the conversation. Reuse the project’s model and link the candidate from the owning requirement or change proposal for owner audit. The [formal ontology guide and runnable fixtures](references/domain-ontology.md) show how to prepare replayable evidence. Record where to find the model and its source facts. For a terminology lookup, narrow the inspection of the other layers to the term and its intended use.
 
 ### A4 — Rules
 
@@ -106,7 +109,9 @@ Use the presence checklist in `references/drift-checks.md` section A. All critic
 
 ## Mode B — Audit/Evolve
 
-Use when the foundation already exists. **Do not re-bootstrap from scratch.** For a module, package, or sub-project inside an established repository, scope the audit and fixes to that module: inherit repository-level rules and commands, materialize only module-local artifacts justified by its manifest and conventions, and report repo-level gaps separately. Do not duplicate the repository pack or treat the module as a second repository. For module scope, read the repository `.agents/FOUNDATION.md` as inherited identity; update it only if repo-level artifacts changed, and never rewrite it for module-local work. Tool, linter or dependency additions still require human stack approval; before approval, report the existing native tools and the proposed smallest set.
+Use when the foundation already exists. **Do not re-bootstrap from scratch.** For a module, package, or sub-project inside an established repository, scope the audit and fixes to that module: inherit repository-level rules and commands, keep the subproject glossary and formal ontology in its own `docs/`, link inherited definitions, scope other module-local artifacts to its manifest and conventions, and report repo-level gaps separately. Do not duplicate the repository pack or treat the module as a second repository. For module scope, read the repository `.agents/FOUNDATION.md` as inherited identity; update it only if repo-level artifacts changed, and never rewrite it for module-local work. Tool, linter or dependency additions still require human stack approval; before approval, report the existing native tools and the proposed smallest set.
+
+For an ontology-only request, use the [formal model workflow](references/domain-ontology.md), check its source pointer and affected examples, and report those results. The steps below apply to a broader foundation audit.
 
 1. Read `.agents/FOUNDATION.md` (if missing → treat as an identity gap). An authoring
    source pack uses `mode: source`, its actual source/revision and checked scope;
@@ -169,7 +174,7 @@ Edit the target harness's dedicated MCP config file directly — no shared canon
 **Mode A**
 
 - [ ] Context summary
-- [ ] AGENTS.md + GLOSSARY.md
+- [ ] Scoped entry point links the required glossary and formal ontology under `docs/`. All four layers are accounted for in A3.
 - [ ] Required rules materialized
 - [ ] Required skills materialized (full trees)
 - [ ] (optional) Project-local `setup` skill materialized if stack is non-trivial (§A5.1)

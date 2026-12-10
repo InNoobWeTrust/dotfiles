@@ -1,0 +1,21 @@
+@prefix delg: <urn:dotfiles:delegate:> .
+@prefix schema: <https://schema.org/> .
+@prefix ctx: <urn:dotfiles:agent-context:> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+delg:Server a ctx:ProjectScope, schema:SoftwareApplication ;
+    schema:name "delegate" ;
+    ctx:documentsLayer ctx:Taxonomy, ctx:Ontology, ctx:KnowledgeGraph, ctx:Guardrails ;
+    dct:source <../README.md> ;
+    schema:potentialAction delg:delegate_status, delg:delegate_run, delg:delegate_models .
+
+delg:delegate_status a delg:ReadinessCheck ; schema:name "delegate_status" ;
+    delg:concerns delg:LocalWorkerHarness ; dct:source <../src/protocol/tools.ts> .
+delg:delegate_run a delg:DelegatedRun ; schema:name "delegate_run" ;
+    delg:concerns delg:LocalWorkerHarness ; dct:source <../src/protocol/tools.ts> .
+delg:delegate_models a delg:ModelDiscovery ; schema:name "delegate_models" ;
+    delg:concerns delg:LocalWorkerHarness ; dct:source <../src/protocol/tools.ts> .
+delg:LocalWorkerHarness a delg:WorkerHarness .
+
+delg:delegate_run delg:maximumDepth 2 ;
+    dct:source <../src/execution/run.ts> .

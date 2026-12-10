@@ -7,6 +7,43 @@ scope: Repository-local Bun MCP launchers and dependency conventions
 
 These MCPs run directly from source with **Bun-resolved, versioned imports**. They are not separately installed Node projects: users must not need `bun install`, `npm install`, or a local `node_modules` directory to launch them.
 
+## Project context
+
+Each MCP maintains four files under its own `docs/`. Start at its glossary to find the formal vocabulary, the knowledge base in `facts.ttl`, the sources behind those facts and the SHACL constraints. When a capability changes, update the owning files and replay their check before handing it to another agent.
+
+| MCP | Scope entry |
+| --- | --- |
+| Decisions | [Glossary and formal sources](decisions/docs/GLOSSARY.md) |
+| Delegate | [Glossary and formal sources](delegate/docs/GLOSSARY.md) |
+| LSP | [Glossary and formal sources](lsp/docs/GLOSSARY.md) |
+| Remote memory | [Glossary and formal sources](remote-memory/docs/GLOSSARY.md) |
+| Sandbox | [Glossary and formal sources](sandbox/docs/GLOSSARY.md) |
+| UI Studio | [Glossary and formal sources](ui-studio/docs/GLOSSARY.md) |
+
+## RDF runtime
+
+LSP syntax diagnostics and remote-memory graph operations use the installed `uv`
+with managed Python 3.15 and the [pinned requirements](shared/rdf/requirements.txt).
+From this directory, provision the cache and verify every MCP's context bundle.
+
+```sh
+uv run --no-config --no-env-file --no-project --isolated --managed-python \
+  --python 3.15 --with-requirements shared/rdf/requirements.txt \
+  -- python -IB shared/tests/context.py
+```
+
+Setup can download Python and the pinned libraries. MCP requests use the same cache
+offline. Run setup as the user and in the cache environment that launches the MCPs.
+The context test removes declared capabilities in memory and checks that each
+package's guardrail detects the omission.
+
+From a package's `docs/` directory, run its shapes directly with
+
+```sh
+uvx --managed-python --python 3.15 --with-requirements ../../shared/rdf/requirements.txt \
+  pyshacl -s guardrails.shapes.ttl -i none facts.ttl
+```
+
 ## Run
 
 Configure the harness to invoke the server's executable, such as `mcp-lsp` or `mcp-ui-studio`. The shell setup in [`.sh.d/path.sh`](../../.sh.d/path.sh) adds deployed `~/.agents/mcps/*/bin` directories to `PATH`; a new directory needs a fresh shell environment before launching the harness.

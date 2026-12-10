@@ -1,0 +1,18 @@
+@prefix ctx: <urn:dotfiles:agent-context:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+
+ctx:ContextLayer a skos:Concept ; skos:prefLabel "Context layer"@en .
+ctx:Taxonomy a skos:Concept ; skos:broader ctx:ContextLayer ;
+    skos:prefLabel "Taxonomy"@en ; skos:altLabel "Glossary"@en .
+ctx:Ontology a skos:Concept ; skos:broader ctx:ContextLayer ;
+    skos:prefLabel "Ontology"@en .
+ctx:KnowledgeGraph a skos:Concept ; skos:broader ctx:ContextLayer ;
+    skos:prefLabel "Knowledge graph"@en .
+ctx:Guardrails a skos:Concept ; skos:broader ctx:ContextLayer ;
+    skos:prefLabel "Guardrails"@en .
+
+ctx:ProjectScope a rdfs:Class .
+ctx:documentsLayer a rdf:Property ;
+    rdfs:domain ctx:ProjectScope ; rdfs:range skos:Concept .

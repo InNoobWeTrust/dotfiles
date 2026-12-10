@@ -1,9 +1,8 @@
 # Project Delivery & Governance Memory
 
-Canonical project governance policies, delivery contracts, and planning protocols for this repository.
+These notes record an earlier delivery and planning workflow. For a current project, use the [active delivery workflow](../../skills/team-operating-model/references/phased-delivery.md) and its [approved requirements and checks](../../skills/team-operating-model/references/phased-delivery.md#from-conversation-to-owner-verification).
 
 ## 1. Phased Delivery & Delivery Contracts
-- **Canonical Source**: `rules/phased-delivery.md` is the sole canonical source for delivery lifecycle, compromise schema, trajectory decisions, and the Delivery Contract.
 - **Active Milestone Packet**: Multi-step delivery requires an Active Milestone Packet; a roadmap is required only for multi-milestone initiatives.
 - **Delivery Contract before Delegation**: Before delegating work, establish a bounded Delivery Contract specifying: outcome, Must Ship, May Defer, Never Defer, verification evidence, review/change budgets, finding classification, and stop/trajectory behavior.
 - **Closed-Scope Protection (Never Defer Gate)**: Only an evidence-backed Never Defer issue reopens closed scope. Non-blocking issues must be deferred to a named future milestone rather than creeping into current work.

@@ -5,6 +5,8 @@ scope: Local UI Studio usage, safety boundaries and maintenance entrypoints
 ---
 # UI Studio MCP
 
+[Project glossary, ontology, facts and guardrails](docs/GLOSSARY.md)
+
 Turn a vague interface idea into a shared **live OpenUI canvas**, then discuss revisions in the existing agent conversation. The page focuses on the generated content, with optional revision history on the left—not a second chat. Drafts and browser reports stay only in server memory; discussion is **not approval to implement production changes**.
 
 | Requirement | Boundary |

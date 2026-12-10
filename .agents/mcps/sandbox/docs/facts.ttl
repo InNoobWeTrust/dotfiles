@@ -1,0 +1,20 @@
+@prefix sb: <urn:dotfiles:sandbox:> .
+@prefix schema: <https://schema.org/> .
+@prefix ctx: <urn:dotfiles:agent-context:> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+sb:Server a ctx:ProjectScope, schema:SoftwareApplication ;
+    schema:name "sandbox" ;
+    ctx:documentsLayer ctx:Taxonomy, ctx:Ontology, ctx:KnowledgeGraph, ctx:Guardrails ;
+    dct:source <../README.md> ;
+    schema:potentialAction sb:sandbox_pure, sb:container_exec .
+
+sb:sandbox_pure a sb:HostCommand ; schema:name "sandbox_pure" ;
+    sb:runsIn sb:Host ; dct:source <../src/host/protocol/tools.ts> .
+sb:container_exec a sb:ContainerCommand ; schema:name "container_exec" ;
+    sb:runsIn sb:Container ; dct:source <../src/containers/protocol/tools.ts> .
+sb:Host a sb:ExecutionContext .
+sb:Container a sb:ExecutionContext .
+
+sb:sandbox_pure sb:networkAllowed false ;
+    dct:source <../src/host/protocol/tools.ts> .

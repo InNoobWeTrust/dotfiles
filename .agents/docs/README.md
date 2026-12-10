@@ -14,6 +14,8 @@ docs/README.md          ← you are here (always-loaded map)
 
 Wiki docs outside `slides/` are **English-first** (agent-searchable). Slides keep EN/VI pairs for delivery.
 
+For work on this shared agent-instructions project, start with its [domain glossary and context sources](GLOSSARY.md). In a consuming project, use that project or subproject’s own `docs/`.
+
 ## Reading and authoring formats
 
 Keep indexes, topic entries and concise main points in **Markdown** for GitHub web reading. For comprehensive human-facing detail, keep **Typst chapters assembled into one PDF**, alongside their editable source; the Markdown entry links to the PDF and retains the key conclusions and caveats.
@@ -86,7 +88,7 @@ The [chirality research source](./research/chirality_agent_guardrails/main.typ) 
 | **Installing skills** | Quick install via `npx skills add` + pairing with `.agents/rules` | [skills-and-rules](./skills-and-rules/installing-skills.md) |
 | **LSP MCP** | Installed language-server tools for code navigation and diagnostics | [LSP guide](../mcps/lsp/README.md) |
 | **Remote-memory MCP** | External memory paths and scoped text/CSV BM25 search | [Remote-memory guide](../mcps/remote-memory/README.md) |
-| **Rules** | Short always-on policies on every task; methods live in skills | [skills-and-rules](./skills-and-rules/why-rules-and-skills.md) |
+| **Rules** | Policy files and their loading conditions | [Rules index](../rules/INDEX) |
 | **Skills** | Full workflows loaded on demand | [skills-and-rules](./skills-and-rules/why-rules-and-skills.md) |
 | **AI as junior engineer** | Fast junior who needs explicit guidance | [project-lifecycle](./project-lifecycle/guiding-philosophy.md) |
 | **Quality layers** | Format → lint → type → test → risk → governance | [quality-tooling](./quality-tooling/mental-model.md) |

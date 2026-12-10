@@ -13,7 +13,7 @@ metadata:
 
 # Implementation Dispatch Payload and Preflight
 
-Read this reference before dispatching to a code implementer. The main orchestrator selects one approved functional unit; a full plan may be provided only as context and is never executable scope.
+Read this reference before dispatching to a code implementer. The main orchestrator selects one approved functional unit and links its section in the shared plan or change record. That unit defines the worker’s executable scope.
 
 ## Accepted dispatch basis
 
@@ -26,9 +26,9 @@ Use exactly one basis:
 
 ## Required unit payload
 
-Bound all fields before launch:
+Before launch, verify that the worker can reach the unit’s governing files. Put the fields below in the owning spec, plan, change or study note. Send its path, revision and unit along with action limits, required evidence and stop conditions. The recipient opens the relevant sections and checks their currency before its first code write.
 
-1. Approved plan-unit citation or explicit inline atomic contract.
+1. Approved plan-unit citation or scoped file and section containing the atomic contract.
 2. Unit ID and one-sentence outcome.
 3. Approved writable surface, exclusions and cleanup: use exact file deltas when ownership needs them; otherwise a bounded directory/component surface may suffice.
 4. Approved behavior and affected consumer contracts: concrete signatures/schema/errors where consumers need them. Internal helper choices need not be frozen; business semantics and public contracts cannot be invented.
@@ -43,7 +43,7 @@ Bound all fields before launch:
 
 ## Structural context — part of the unit handoff
 
-For new or changed responsibilities/boundaries/dependencies, include the relevant slice of the current source-boundary contract and map: settled capability home paths and public boundary, split-or-keep rationale, allowed dependency direction, proposed edge delta, state/lifetime and consumer/normal-error flow, and source revision/coverage. Settle this before the worker's first affected source write or generator invocation; a broad writable directory is not a placement decision. Link an accessible scoped source-map record or provide a compact inline map; require freshness checks before reuse. No mandatory full-repo inventory or new memory store. If these surfaces are unchanged, briefly name the existing owner instead.
+For new or changed responsibilities/boundaries/dependencies, include the relevant slice of the current source-boundary contract and map: settled capability home paths and public boundary, split-or-keep rationale, allowed dependency direction, proposed edge delta, state/lifetime and consumer/normal-error flow, and source revision/coverage. Settle this before the worker's first affected source write or generator invocation; a broad writable directory is not a placement decision. Link the accessible source map or the relevant section of the shared contract and check its revision before reuse. No mandatory full-repo inventory or new memory store. If these surfaces are unchanged, briefly name the existing owner instead.
 
 Workers return actual placement and edge changes, relevant source/check evidence, unknowns and invalidated map entries. An architectural defect or needed out-of-scope extraction returns to the primary; do not evade it by growing an allowed file. The primary checks the combined graph and reader-visible flow, not just individual worker PASS labels. Internal helper choices remain flexible within the approved responsibility/contract.
 
@@ -51,7 +51,7 @@ Workers return actual placement and edge changes, relevant source/check evidence
 
 Core logic and interface signatures are not enough: specify which established capabilities must implement them. The primary researches existing/native/standard-library and established choices using current sources and task constraints; the **human explicitly approves the presented stack before any design or implementation**. Read-only discovery/research/review may precede it, not interfaces, schemas, module plans or prototypes. Carry approved unit-relevant rows and the human receipt into dispatch; never infer selections from skill names, broad plans or remembered patterns.
 
-Record these fields in the existing plan/phase file (inline for an atomic patch); no separate registry is required:
+Record the applicable fields in the existing plan or approved unit section. Link prior decisions that still apply.
 
 | Field | Required content |
 |---|---|
@@ -107,7 +107,7 @@ Do not dispatch without one coherent approved unit, scope, acceptance evidence, 
 ## Preflight
 
 - [ ] The decision gate permits delegation.
-- [ ] One approved functional unit is selected; a broad plan is context only.
+- [ ] One approved unit is selected. Its governing file, revision and verification sources are accessible to the assigned worker.
 - [ ] Exactly one accepted dispatch basis is declared.
 - [ ] Material cross-component design has the current independent challenge receipt (responsibility/dependency direction, consumers and simpler alternative examined by a separate instance), regardless of author; or no material design is changed. Primary approval alone is insufficient.
 - [ ] Every required unit-payload field is bounded.

@@ -1,0 +1,8 @@
+@prefix shop: <http://example.org/shop#> .
+
+shop:anna shop:placed shop:order7 .
+
+shop:refund42 a shop:Refund ;
+    shop:forOrder shop:order7 ;
+    shop:reason shop:Damaged ;
+    shop:amount 50 .

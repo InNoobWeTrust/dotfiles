@@ -41,7 +41,7 @@ Your project's `AGENTS.md` should have these sections, adapted to your stack and
 
 | Section | Purpose | What to Include |
 |---|---|---|
-| **Source of Truth Order** | Resolve conflicts between docs and code | Ranked list of canonical documents |
+| **Governing files** | Find the approved behavior for this change | Scoped requirement ID and revision, formal rule and acceptance check |
 | **Project Rules** | Hard constraints that must never be violated | Business logic location, data integrity rules, system-critical constraints |
 | **Tooling Rules** | How to run things, what tools NOT to use | Package managers, build systems, environment isolation |
 | **Data Access Contract** | What the data layer supports and how it must be used | Read this section in AGENTS.md first; if it links a dedicated document (e.g. `docs/data-access.md`), read that second. Covers: facade type (ORM / Active Record / raw SQL / ODM), transaction guarantees, unit-of-work ownership, entity/DTO boundary, retry and idempotency policy, and any declared optional extensions (tenancy, soft-delete, replicas). If no contract exists, ask before risky writes. See the discovery template in the `.agents` pack at [`../../skills/database-engineering/references/capability-contract.md`](../../skills/database-engineering/references/capability-contract.md). |
@@ -53,33 +53,17 @@ Your project's `AGENTS.md` should have these sections, adapted to your stack and
 | **Debugging Protocol** | Structured investigation approach | Steps to follow when diagnosing a bug |
 | **Verification Commands** | Test/build/lint commands | Every `make` target the AI should run before declaring work done |
 
-### The GLOSSARY.md
+### Find the project’s domain context
 
-Every project with non-trivial domain logic needs a `GLOSSARY.md`. This prevents term drift — when one concept gets called by three different names across the codebase as different people (and AI sessions) work on it.
+Open the owning project or subproject’s `docs/GLOSSARY.md` and formal `docs/ontology.ttl`, or their established names under `docs/`. These documents are required for a small scientific study as well as a production service. The agent drafts and maintains them from conversations and sources. The domain owner audits interpretations and verifies the proposed revision.
 
-**Structure:**
+| Start with | Example question |
+|---|---|
+| Taxonomy and glossary | Does “vendor” mean the same thing as “supplier” here? Which identifier represents it? |
+| Ontology | What relationship makes a supplier the counterparty to an order? |
+| Knowledge graph | Which supplier is actually named on this order and where was that recorded? |
+| Guardrails | What evidence must the order carry, and what happens if it is missing? |
 
-```
-| Term | Domain Definition | Backend Code Reference | Frontend Code Reference | Prohibited Aliases |
-|---|---|---|---|---|
-| PurchaseOrder | An internal procurement order sent to a supplier | PurchaseOrder (orm/models.py) | OrderCreateDialog.vue | "Order", "ReplenishmentOrder" |
-| Supplier | A vendor supplying product stock | supplier_id (purchase_order table) | SupplierList.vue | "Vendor", "Client", "Provider" |
-```
-
-**Rules for the glossary:**
-
-1. Every domain concept that already recurs in the code gets exactly one canonical name
-2. If a concept has multiple names in the existing code, pick one and list the rest as "Prohibited Aliases"
-3. Before implementing a feature, check whether its domain terms exist in GLOSSARY.md; surface conflicts in critical business meaning rather than inventing silently
-4. Routine variable, method, or helper names need no glossary entry — the glossary tracks shared domain meaning, not every identifier
-5. If the project lacks a GLOSSARY.md, the AI should offer to generate one by scanning entity files, class declarations, and database schemas
-
-**Bootstrap protocol for new projects:**
-1. Scan main entity files, class declarations, and database schemas
-2. Collect the domain concepts that already recur across those sources
-3. Verify synonyms: check if identical logical concepts appear under different names
-4. Draft the glossary table with canonical names, definitions, code locations, and prohibited aliases
-
-Let the entry count follow the domain's real vocabulary rather than a target number; add terms as conflicting names surface.
+A subproject records its local definitions under its own `docs/` and links the shared parent terms it uses. On a first research request, the glossary can link a short study note recording that no observations have been collected. An agent can prepare a synthetic counterexample for a rule while the empirical outcome stays open. [Project context workflow](../../skills/project-foundation/references/domain-ontology.md#project-context-on-every-request)
 
 ---

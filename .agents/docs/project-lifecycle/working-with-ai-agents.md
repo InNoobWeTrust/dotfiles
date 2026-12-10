@@ -5,39 +5,19 @@
 When you prompt an AI agent, think of it as delegating to a junior engineer who:
 
 - **Is extremely fast and never gets tired** — but doesn't have judgment
-- **Has read every line of your codebase** — but doesn't understand business context
+- Needs pointers to the current requirements, domain terms and evidence for the assigned scope
 - **Will follow explicit rules mechanically** — but will invent answers to ambiguous questions
 - **Can produce 500 lines of code in seconds** — which means 500 lines of technical debt if unguided
 
 This mental model guides everything about how you interact with the AI: how you scope tasks, how you review its output, and how you design the rules that govern it.
 
-### How to Give Good Prompts
+### What you get before coding
 
-The quality of AI output correlates directly with the quality of the prompt. Like delegating to a junior:
+Describe the behavior in your own words. For example, “Remember which columns I hide in each workspace.” The agent finds the governing files, records the proposed change and identifies a case you can audit, such as opening a second workspace. If the original request leaves the expected result there open, the agent brings you that question.
 
-```
-BAD:  "Add user preferences to the dashboard"
-      ↑ Ambiguous. The AI will guess. You will spend time fixing.
+Before coding, you get links to the owning change or capability section, its revision and decision status, and the relevant domain files and checks. The change or study note is the entry point. It links the scoped glossary, ontology, facts and guardrails at the sections or identifiers the request uses. Current sources can be reused as written.
 
-GOOD: "Add column visibility preferences to the data grid on the dashboard page.
-      The preferences are saved per-user, per-workspace, persisted to the backend.
-      Use the existing preferences API pattern (see the preferences module).
-      Frontend should store preference state in a workspace-scoped composable,
-      not in a global store or in localStorage.
-      Acceptance criteria:
-      - Columns can be toggled visible/hidden
-      - Preference persists across page reloads
-      - Preference respects workspace scope
-      - Default state is 'all columns visible'"
-      ↑ Scoped, references existing patterns, defines acceptance criteria, specifies data ownership.
-```
-
-A good prompt has these properties:
-1. **Clear scope**: Exactly what to build and, equally important, what NOT to build
-2. **Pattern reference**: Points to existing code that does something similar
-3. **Data ownership**: Where the data lives, who owns it, how it's persisted
-4. **Acceptance criteria**: Specific, verifiable outcomes that define "done"
-5. **Architectural constraints**: Where things go, what patterns to follow, what patterns to avoid
+For example, a builder can receive `C17 r2 · docs/product/changes/C17.md#column-visibility`, its allowed write paths and the acceptance case to run. The builder opens the linked files. A reviewer or replacement follows the same entry. If you change the requirement, the agent updates the affected draft and checks there so the next person sees the correction. [Before coding or handoff](../../skills/project-foundation/references/domain-ontology.md#before-coding-or-handoff)
 
 ### The Skill System: What It Is and How to Use It
 

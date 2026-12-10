@@ -6,6 +6,7 @@ import { BaseResolver } from "./scopes/scope.ts"
 // Resolve the SDK graph before the engine graph. Bun 1.4.2 can fail to resolve
 // csv-parse's versioned /sync subpath on a cold cache when both graphs load together.
 const { runEngine } = await import("./retrieval/engine.ts")
+const { ScopedGraphs } = await import("./retrieval/graph.ts")
 
 const instructions = `Scoped external-memory resolver and read-only BM25 search. resolve_root returns the
 absolute path of one external scope so the agent reads/edits Markdown and YAML there directly; this server
@@ -19,15 +20,24 @@ MiniSearch BM25+ index per call, so direct edits appear on the next call. Target
 never parents.
 Custom walks skip and count hidden/build/dependency entries; memory walks fail closed on symlinks and
 non-UTF-8 Markdown. fields/filters apply to explicitly selected CSV files only; filters are exact case-sensitive
-equality ANDed before ranking. Host-local paths require the same filesystem namespace or a user-supplied
+equality ANDed before ranking.
+sparql_query and shacl_validate evaluate the explicitly selected files or named Markdown blocks in one
+target. Select a native .ttl, .rq or .sparql source, or a Markdown path#block-id with a turtle or sparql
+fence whose first line is "# id: block-id". Supply dataFiles and an explicit inference mode.
+Host-local paths require the same filesystem namespace or a user-supplied
 mount. Scope conventions are not filesystem ACLs; normal filesystem permissions still apply.`
 
 const server = new McpServer({ name: "remote-memory", version: "0.1.0" }, { instructions })
 const baseResolver = new BaseResolver()
-registerMemoryTools(server, baseResolver, runEngine)
+const graphs = new ScopedGraphs()
+registerMemoryTools(server, baseResolver, runEngine, graphs)
 
 async function close() {
-  await server.close()
+  try {
+    await graphs.close()
+  } finally {
+    await server.close()
+  }
 }
 process.stdin.once("end", () => void close())
 process.once("SIGTERM", () => void close())

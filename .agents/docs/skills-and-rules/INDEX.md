@@ -13,7 +13,7 @@
 | [LSP MCP](../../mcps/lsp/README.md) | Installed language-server discovery and native LSP tools | Configuring code navigation and diagnostics |
 | [Remote-memory MCP](../../mcps/remote-memory/README.md) | External memory paths and scoped text/CSV BM25 search | Configuring optional external-memory and retrieval capabilities |
 | [Why rules and skills exist](./why-rules-and-skills.md) | Mental model: rules constrain, skills direct | Starting the section |
-| [Essential policies](./essential-rules.md) | The seven always-on policies, plus the methods that moved into skills | Implementing a baseline rule set |
+| [Essential policies](./essential-rules.md) | Policy loading and the methods that moved into skills | Implementing a baseline rule set |
 | [Nice-to-have rules](./nice-to-have-rules.md) | Memory, discovery, routing optional rules | Expanding beyond baseline |
 | [Failure → rule evolution](./failure-pattern-evolution.md) | How failures become durable rules | Improving rule quality |
 | [Failure patterns catalog](./failure-patterns-catalog.md) | Catalog A–E of AI failure modes | Debugging bad AI output |

@@ -127,22 +127,22 @@ AI agent = một lập trình viên junior:
 | | Rules | Skills |
 |---|---|---|
 | **Mục đích** | Ngăn chặn hành vi xấu | Định hướng hành vi tốt |
-| **Kích hoạt** | Luôn hoạt động | Tải khi cần |
+| **Kích hoạt** | Theo điều kiện ghi trong từng policy | Tải khi cần |
 | **Ẩn dụ** | Coding standards + checklist review | Quy trình chuẩn cho từng loại công việc |
 | **Ví dụ** | "Không bao giờ nuốt lỗi âm thầm" | "Quy trình 5 pha viết feature mới" |
 
 ---
 
-# 7 Rules Thiết Yếu
+# Bảy vấn đề thường gặp trong phát triển phần mềm
 
-> **Ghi chú về layout hiện tại:** 7 mối quan tâm này vẫn đúng, nhưng hiện được triển khai thành 7 policy ngắn luôn bật (`authority`, `evidence`, `skill-use`, `execution-safety`, `git-safety`, `code-quality`, `document-formats`). Các phương pháp trong các slide dưới đây — vòng lặp kiểm thử, phỏng vấn làm rõ yêu cầu, slicing — nằm trong skill và chỉ tải khi workflow cần. Ánh xạ: [Essential policies](../skills-and-rules/essential-rules.md).
+> Xem [danh mục chính sách](../../rules/INDEX) để biết các tệp hiện hành và điều kiện kích hoạt. Các slide sau minh họa những vấn đề mà các chính sách và skill này giải quyết.
 
-Mọi dự án AI-augmented đều cần:
+Các ví dụ sau minh họa những quyết định thường gặp.
 
 1. **Code Quality Baseline** — Quy tắc đặt tên, giới hạn nesting, patterns bị cấm
 2. **TDD Enforcement** — Red → Green → Refactor cho logic components
 3. **Grooming (Phỏng vấn ngược)** — AI hỏi BẠN 3-5 câu trước khi code
-4. **Ubiquitous Language** — Đồng bộ với GLOSSARY.md để tránh lệch thuật ngữ
+4. **Ubiquitous Language** — Dùng bảng thuật ngữ và mã định danh của từng khái niệm trong phạm vi dự án
 5. **Vertical Slicing** — Xây dựng theo feature, không theo tầng kỹ thuật
 6. **Skill Compliance** — Tải một skill = cam kết ràng buộc toàn bộ workflow
 7. **Self-Grounded Verification** — Xác định tiêu chí thành công TRƯỚC khi xem xét kết quả
@@ -199,14 +199,7 @@ Nếu AI bỏ qua câu hỏi → vi phạm rule. Dừng lại và yêu cầu đ�
 
 Ngăn lệch thuật ngữ khiến codebase không thể đọc hiểu.
 
-Mỗi khái niệm nghiệp vụ có **một tên chuẩn duy nhất** trong `GLOSSARY.md`:
-
-| Thuật ngữ | Định nghĩa | Tham chiếu code | Tên cấm |
-|---|---|---|---|
-| PurchaseOrder | Đơn mua hàng nội bộ | `PurchaseOrder` model | "Order", "Replenish.." |
-| Supplier | Nhà cung cấp hàng | `supplier_id` column | "Vendor", "Client" |
-
-Nếu thiếu GLOSSARY.md → AI đề xuất tạo từ entity files và cấu trúc cơ sở dữ liệu.
+Mở bảng thuật ngữ của dự án hoặc dự án con rồi tra mã định danh trong ontology. Ví dụ, `shop:Damaged` có một nhãn ưu tiên và một tên gọi khác. Cả hai cùng dùng một mã định danh. [Từ vựng của cửa hàng ở dạng Turtle](../../skills/project-foundation/assets/domain-ontology/ontology.ttl)
 
 ---
 
@@ -502,7 +495,7 @@ Theo dõi: **chi phí AI mỗi sprint, chất lượng đầu ra AI, vận tốc
 # Mô Hình Trưởng Thành
 
 **Giai đoạn 1: Foundation** (bắt buộc có)
-AGENTS.md, GLOSSARY.md, quality gates, pipeline build tự động, skill catalog, architecture doc, security scanning
+AGENTS.md, bảng thuật ngữ và ontology của dự án, quality gates, pipeline build tự động, skill catalog, architecture doc, security scanning
 
 **Giai đoạn 2: Intelligence** (khi dự án phát triển)
 Coverage reporting, warnings chuyển thành hard-fail, cảnh báo phụ thuộc tự động, dashboard AI usage, performance budgets
@@ -518,9 +511,9 @@ Gợi ý cải thiện cấu trúc tự động, chia sẻ kiến thức xuyên 
 
 # Bắt Đầu: Checklist
 
-1. Tạo `AGENTS.md` với source-of-truth hierarchy
-2. Tạo `GLOSSARY.md` với thuật ngữ domain
-3. Thiết lập `.agents/rules/` với 7 policy luôn bật (xem [Essential policies](../skills-and-rules/essential-rules.md))
+1. Trong `AGENTS.md`, liên kết đến yêu cầu đã duyệt và phép kiểm tra của dự án
+2. Mở bảng thuật ngữ và ontology trong `docs/` của dự án, bổ sung tệp còn thiếu
+3. Cài các chính sách trong [danh mục chính sách](../../rules/INDEX)
 4. Thiết lập `.agents/skills/INDEX` và `WIRING`
 5. Định nghĩa quality gates với ngưỡng
 6. Thiết lập pipeline build & deploy tự động với phân tách môi trường

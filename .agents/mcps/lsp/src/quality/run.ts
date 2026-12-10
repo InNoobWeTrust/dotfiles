@@ -1,16 +1,18 @@
-import { type ChildProcess, spawn } from "node:child_process"
 import { constants } from "node:fs"
 import { access, readFile, stat } from "node:fs/promises"
 import { delimiter, dirname, isAbsolute, join, relative, resolve } from "node:path"
-import { isExecutable } from "../language-service/discovery/executable.ts"
+import {
+  isExecutable,
+  NativeProcesses,
+  stderrLimit,
+  stdoutLimit,
+} from "../../../shared/process/native.ts"
+import { findRdfLauncher, rdfCommand, rdfUnavailable } from "../../../shared/rdf/command.ts"
 import { resolveWorkspacePath, within } from "../workspace/paths.ts"
-import type { ProviderResult, QualityOutput, QualityProvider } from "./contracts.ts"
-import { checkApplicability, providersForFile } from "./registry.ts"
+import type { ProviderResult, QualityProvider } from "./contracts.ts"
+import { checkApplicability, checkNativeOutput, providersForFile } from "./registry.ts"
 
-const stdoutLimit = 4 * 1024 * 1024
-const stderrLimit = 64 * 1024
 const diagnosticLimit = 100
-const timerLimit = 2_147_483_647
 
 function validateTimeout(timeoutMs?: number): void {
   if (timeoutMs !== undefined && (!Number.isSafeInteger(timeoutMs) || timeoutMs <= 0))
@@ -19,12 +21,11 @@ function validateTimeout(timeoutMs?: number): void {
 
 /** Owns native CLI children only; project jobs share a single serial queue. */
 export class QualityRunner {
-  private closing = false
+  private readonly native = new NativeProcesses("Quality runner")
   private projectTail: Promise<unknown> = Promise.resolve()
   private fileRunning = 0
   private readonly fileWaiters: (() => void)[] = []
-  private readonly active = new Set<Promise<ProviderResult>>()
-  private readonly children = new Set<ChildProcess>()
+  private readonly active = new Set<Promise<unknown>>()
 
   constructor(private readonly cwd: string) {}
 
@@ -52,15 +53,23 @@ export class QualityRunner {
     options?: { timeoutMs?: number },
   ): Promise<ProviderResult> {
     validateTimeout(options?.timeoutMs)
-    if (this.closing) throw new Error("Quality runner is closed")
-    const operation = (async () => {
+    return this.track(async () => {
       const paths = await this.paths(file, root)
       const run = () => this.execute(provider, paths.file, paths.root, options?.timeoutMs)
       if (provider.scope !== "project") return this.runFile(run, provider, options?.timeoutMs)
-      const queued = this.projectTail.then(run)
-      this.projectTail = queued.catch(() => {})
-      return queued
-    })()
+      return this.runProject(run)
+    })
+  }
+
+  private runProject<T>(run: () => Promise<T>): Promise<T> {
+    const queued = this.projectTail.then(run)
+    this.projectTail = queued.catch(() => {})
+    return queued
+  }
+
+  private async track<T>(run: () => Promise<T>): Promise<T> {
+    if (this.native.closed) throw new Error("Quality runner is closed")
+    const operation = run()
     this.active.add(operation)
     try {
       return await operation
@@ -75,7 +84,7 @@ export class QualityRunner {
     options?: { tools?: string[]; timeoutMs?: number },
   ): Promise<ProviderResult[]> {
     validateTimeout(options?.timeoutMs)
-    if (this.closing) throw new Error("Quality runner is closed")
+    if (this.native.closed) throw new Error("Quality runner is closed")
     const paths = await this.paths(file, root)
     const providers = providersForFile(paths.file, paths.root).filter(
       (provider) => !options?.tools || options.tools.includes(provider.id),
@@ -94,9 +103,10 @@ export class QualityRunner {
     provider: QualityProvider,
     override?: number,
   ): Promise<ProviderResult> {
-    while (!this.closing && this.fileRunning >= 4)
+    while (!this.native.closed && this.fileRunning >= 4)
       await new Promise<void>((resolve) => this.fileWaiters.push(resolve))
-    if (this.closing) return this.result(provider, override, "error", "Quality runner is closed")
+    if (this.native.closed)
+      return this.result(provider, override, "error", "Quality runner is closed")
     this.fileRunning++
     try {
       return await run()
@@ -127,13 +137,14 @@ export class QualityRunner {
     }
   }
 
-  private async executionDirectory(provider: QualityProvider, file: string, root: string) {
-    if (provider.scope === "file") return dirname(file)
+  private async executionContext(provider: QualityProvider, file: string, root: string) {
+    if (provider.feedStdin) return { directory: root, input: await readFile(file) }
+    if (provider.scope === "file") return { directory: dirname(file) }
     const manifest = provider.needs.includes("cargo-manifest") ? "Cargo.toml" : "go.mod"
     let dir = dirname(file)
     while (within(root, dir)) {
       try {
-        if ((await stat(join(dir, manifest))).isFile()) return dir
+        if ((await stat(join(dir, manifest))).isFile()) return { directory: dir }
       } catch {}
       if (dir === root) break
       dir = dirname(dir)
@@ -146,6 +157,7 @@ export class QualityRunner {
     directory: string,
     root: string,
   ): Promise<string | undefined> {
+    if (name === rdfCommand[0]) return findRdfLauncher(this.cwd)
     let dir = directory
     while (within(root, dir)) {
       for (const bin of ["node_modules/.bin", ".venv/bin", "venv/bin", ".pixi/envs/default/bin"]) {
@@ -171,43 +183,33 @@ export class QualityRunner {
   ): Promise<ProviderResult> {
     const result = this.result(provider, override, "error")
     try {
-      if (this.closing) throw new Error("Quality runner is closed")
+      if (this.native.closed) throw new Error("Quality runner is closed")
       const applicable = await checkApplicability(provider, file, root)
       if (applicable !== "ready") return { ...result, ...applicable }
-      const directory = provider.feedStdin
-        ? root
-        : await this.executionDirectory(provider, file, root)
       const argv = provider.argv(file)
       const executable = await this.executable(argv[0], dirname(file), root)
       if (!executable)
         return {
           ...result,
           status: "unavailable",
-          note: "executable not found in workspace bins or PATH",
+          note:
+            provider.id === "rdflib"
+              ? rdfUnavailable
+              : "executable not found in workspace bins or PATH",
         }
       const timeoutMs = override ?? provider.defaultTimeoutMs
       validateTimeout(timeoutMs)
-      const output = await this.spawn(
+      const { directory, input } = await this.executionContext(provider, file, root)
+      const output = await this.native.spawn(
         executable,
         argv.slice(1),
         directory,
         timeoutMs,
         override !== undefined,
-        provider.feedStdin ? await readFile(file) : undefined,
+        input,
       )
-      if (provider.id === "stylelint" && output.code === 78)
-        return {
-          ...result,
-          status: "not-applicable",
-          note: `native stylelint configuration unavailable: ${output.stderr.slice(0, 4096)}`,
-        }
-      if (output.code !== 0 && !provider.findingsExitCodes.includes(output.code ?? -1))
-        throw new Error(`exited ${output.code}: ${output.stderr.slice(0, 4096)}`)
-      if (
-        ["ruff", "eslint", "shellcheck", "stylelint"].includes(provider.id) &&
-        !(output.stdout.trim() || (provider.id === "stylelint" && output.stderr.trim()))
-      )
-        throw new Error("native JSON output was empty")
+      const status = checkNativeOutput(provider, output)
+      if (status) return { ...result, ...status }
       // Native relative paths are execution-directory-relative, not workspace-relative.
       const parsed = provider.parse(output, { root: directory, absoluteFile: file })
       if (output.code !== 0 && parsed.length === 0)
@@ -253,93 +255,9 @@ export class QualityRunner {
     }
   }
 
-  private kill(child: ChildProcess): void {
-    if (!child.pid) return
-    try {
-      process.kill(-child.pid, "SIGKILL")
-    } catch {
-      child.kill("SIGKILL")
-    }
-  }
-
-  private spawn(
-    executable: string,
-    args: readonly string[],
-    directory: string,
-    timeoutMs: number,
-    overridden: boolean,
-    input?: Buffer,
-  ): Promise<QualityOutput & { code: number | null }> {
-    if (this.closing) return Promise.reject(new Error("Quality runner is closed"))
-    return new Promise((resolve, reject) => {
-      // Every invocation owns a group, including file tools that launch helper processes.
-      const child = spawn(executable, [...args], {
-        cwd: directory,
-        shell: false,
-        detached: true,
-        stdio: [input === undefined ? "ignore" : "pipe", "pipe", "pipe"],
-      })
-      this.children.add(child)
-      const stdout: Buffer[] = [],
-        stderr: Buffer[] = []
-      let stdoutBytes = 0,
-        stderrBytes = 0
-      let failure: Error | undefined
-      const fail = (message: string) => {
-        failure ??= new Error(message)
-        this.kill(child)
-      }
-      const started = performance.now()
-      let timer: ReturnType<typeof setTimeout>
-      // Node timers overflow above 2^31-1. Re-arm bounded timer segments, never clamp the deadline.
-      const arm = () => {
-        const remaining = timeoutMs - (performance.now() - started)
-        if (remaining <= 0)
-          fail(
-            `timed out after ${timeoutMs}ms (bound: ${overridden ? "caller override" : "provider default"})`,
-          )
-        else timer = setTimeout(arm, Math.min(remaining, timerLimit))
-      }
-      arm()
-      if (input !== undefined) {
-        child.stdin?.on("error", (cause) => fail(`stdin write failed: ${cause.message}`))
-        child.stdin?.end(input)
-      }
-      child.stdout.on("data", (chunk: Buffer) => {
-        stdoutBytes += chunk.length
-        if (stdoutBytes > stdoutLimit) fail("stdout exceeded 4MiB")
-        else stdout.push(chunk)
-      })
-      child.stderr.on("data", (chunk: Buffer) => {
-        stderrBytes += chunk.length
-        if (stderrBytes > stderrLimit) fail("stderr exceeded 64KiB")
-        else stderr.push(chunk)
-      })
-      child.once("error", (cause) => {
-        failure ??= cause
-      })
-      child.once("close", (code, signal) => {
-        clearTimeout(timer)
-        // Reap remaining descendants even if the native launcher exited first.
-        this.kill(child)
-        this.children.delete(child)
-        if (failure) reject(failure)
-        else if (this.closing) reject(new Error("Quality runner is closed"))
-        else if (signal) reject(new Error(`terminated by ${signal}`))
-        else
-          resolve({
-            code,
-            stdout: Buffer.concat(stdout).toString("utf8"),
-            stderr: Buffer.concat(stderr).toString("utf8"),
-          })
-      })
-    })
-  }
-
   async close(): Promise<void> {
-    this.closing = true
+    this.native.close()
     for (const resume of this.fileWaiters.splice(0)) resume()
-    for (const child of this.children) this.kill(child)
     await Promise.allSettled([...this.active])
   }
 }

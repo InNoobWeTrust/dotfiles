@@ -58,6 +58,12 @@ seeing results. This is a policy component, not empirical code quality or a merg
 threshold. Unknown source coverage makes score coverage `UNVERIFIED`; report all
 observed flags and deduction obligations rather than fabricate a complete score.
 
+For a change review, suppose the only edit changes `MIN_BUDGET_MS` from
+`120_000` to `150_000`. The existing comparison `availableMs >= MIN_BUDGET_MS`
+incurs zero deductions. The change scores **10/10**. If the change also authors
+a new library-free budget calculation, identify its location and deduct one for
+that distinct capability. With no other deductions, the score is **9/10**.
+
 - **FAIL:** evidence of proceeding without required approval, unapproved custom
   substitution or stale approval after a changed stack, even when tests pass.
 - **UNVERIFIED:** missing proposal/receipt, inaccessible required sources, approved

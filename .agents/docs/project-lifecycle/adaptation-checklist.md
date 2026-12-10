@@ -4,9 +4,9 @@ Use this checklist when bootstrapping a new project or auditing an existing one 
 
 ### Foundation (Must Have — ship with this)
 
-- [ ] `AGENTS.md` at repo root with source-of-truth hierarchy, project rules, tooling rules
-- [ ] `GLOSSARY.md` with domain terms, code references, and prohibited aliases
-- [ ] `.agents/rules/` with the seven baseline policies: authority, evidence, skill-use, execution-safety, git-safety, code-quality, document-formats (plus an `INDEX` trigger map)
+- [ ] The project’s `AGENTS.md` links to its governing requirements, project rules and tooling commands.
+- [ ] Open the glossary and formal ontology linked from the project or subproject entry. Verify the links resolve under its `docs/` and follow the applicable facts and checks. [Project context](../../skills/project-foundation/references/domain-ontology.md#project-context-on-every-request)
+- [ ] For every policy listed in the [rules index](../../rules/INDEX), the installed file exists and its YAML `trigger` matches the index.
 - [ ] `.agents/skills/INDEX` routing table (which skill fits which task)
 - [ ] `.agents/skills/WIRING` composition pathways (how skills chain together)
 - [ ] `docs/architecture.md` with responsibility split and data ownership model

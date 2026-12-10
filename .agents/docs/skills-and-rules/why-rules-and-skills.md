@@ -19,10 +19,10 @@ Think of `.agents/` as the project's **engineering handbook for its AI workforce
 
 | Artifact | Purpose | Analogy |
 |---|---|---|
-| **Rules** (`rules/*.md`) | Non-negotiable constraints active on every task | Coding standards + code review checklist |
+| **Rules** (`rules/*.md`) | Constraints that apply when the indexed trigger matches | Coding standards + code review checklist |
 | **Skills** (`skills/*/SKILL.md`) | Complete workflows loaded per-task | SOPs for specific job types |
 
-Rules are always active. Skills are loaded on demand. Selecting a skill binds its workflow: once activated, the agent must complete every step and stop of the track it selected.
+The [rules index](../../rules/INDEX) specifies when each policy is loaded. Skills are selected on demand. Selecting a skill binds its workflow: once activated, the agent must complete every step and stop of the track it selected.
 
 ### Two Critical Design Principles
 

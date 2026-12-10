@@ -9,6 +9,7 @@ const level = z.enum(["error", "warning", "info", "note", "help", "hint", "failu
 const point = z.object({ row: positive, column: positive })
 // Native tools add metadata across releases. Validate consumed fields without
 // rejecting unrelated native metadata (fixes, snippets, source, end positions).
+const rdfFindings = z.array(z.object({ line: positive, column: positive, message: text }))
 const ruff = z.array(
   z.object({
     filename: text,
@@ -131,6 +132,18 @@ function jsonLines(text: string): unknown[] {
     .split(/\r?\n/)
     .filter((line) => line.trim())
     .map((line) => JSON.parse(line))
+}
+
+export function parseRdfSyntax(
+  { stdout }: QualityOutput,
+  { absoluteFile }: ParseContext,
+): DiagnosticRecord[] {
+  return rdfFindings.parse(JSON.parse(stdout)).map(({ line, column, message }) => ({
+    location: `${absoluteFile}:${line}:${column}`,
+    severity: "Error",
+    message,
+    tool: "rdflib",
+  }))
 }
 
 export function parseRuff(output: QualityOutput, ctx: ParseContext): DiagnosticRecord[] {

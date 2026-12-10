@@ -1,0 +1,15 @@
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix ui: <urn:dotfiles:ui-studio:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix schema: <https://schema.org/> .
+
+ui:Model a owl:Ontology ; owl:versionInfo "1" ;
+    rdfs:seeAlso <../../../docs/ontology.ttl>, <GLOSSARY.md> .
+ui:SessionOperation a rdfs:Class ; rdfs:subClassOf schema:Action ; rdfs:comment "An operation on a disposable draft session."@en .
+ui:CatalogLookup a rdfs:Class ; rdfs:subClassOf schema:Action ; rdfs:comment "A read of the renderer catalog for a session."@en .
+ui:DraftSession a rdfs:Class ; rdfs:comment "The in-memory lifetime of a shared UI draft."@en .
+ui:concerns a rdf:Property ; rdfs:domain schema:Action ; rdfs:range ui:DraftSession ; rdfs:comment "The session that owns the board or its renderer catalog."@en .
+ui:initialRevision a rdf:Property ; rdfs:domain ui:SessionOperation ; rdfs:range xsd:integer ;
+    rdfs:comment "The board revision returned when a new session is acquired."@en .

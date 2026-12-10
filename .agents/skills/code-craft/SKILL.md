@@ -26,6 +26,8 @@ the human stack-approval receipt and agreed failure-handling scope, the governin
 structure standard and authorized checks. **Outputs:** working change, gate and check evidence, change map, and the
 cleanup result or pending status.
 
+Before a build or fix, open the owning requirement, change or study note and its linked `docs/` glossary, ontology, relevant facts and guardrails. Record any new requirement, correction or missing source there within the authorized write scope before the first dependent code edit. The primary shows the user the governing paths and revision before coding. A delegated builder reports its sources to the primary. If existing files already settle the change, cite and reuse them. A fresh or resumed implementer reads the same files and checks that the unit and revision are authorized. Missing or conflicting sources block only the affected work.
+
 ## Specifications
 
 For a proposal to change specified behavior, a requirement delta, or a request to sync or archive that change, use [Spec-driven changes](references/spec-changes.md). For acceptance criteria and BDD examples, use [Behavior and acceptance](references/testing.md#behavior-and-acceptance). Stop at the requested spec unless implementation is authorized.
@@ -70,7 +72,7 @@ material API/runtime constraints or custom exceptions need reapproval. Missing
 evidence is UNVERIFIED and stops affected work. An unavailable approved tool
 is not authority for a custom or mock fallback.
 
-- Clarify observable success and consequential unknowns; inline intent is enough.
+- Clarify observable success and consequential unknowns in the existing scoped spec or task unit. A link to an already sufficient section is enough.
 - Inspect the existing path using the tool preference above; reuse platform/repository
   capabilities and the project's exemplar modules.
 - **Structure plan first.** Before the first source write that adds a capability,

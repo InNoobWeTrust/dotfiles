@@ -3,7 +3,8 @@
 | File | What It Contains | Who Maintains It |
 |---|---|---|
 | `AGENTS.md` | Agent instructions, project rules, tooling commands, debugging protocol | Engineering lead |
-| `GLOSSARY.md` | Domain terminology, code references, prohibited aliases | Engineering lead + domain experts |
+| `docs/GLOSSARY.md` | Scoped taxonomy, definitions, aliases, parent vocabulary and links to all four context layers | Agent drafts from sources. Domain owner audits meaning. |
+| `docs/ontology.ttl` | Formal classes and relations for this scope. The glossary links the applicable fact graph, guardrails and replay instructions. | Agent maintains the model. Domain owner verifies revisions. |
 | `.agents/rules/INDEX` | Rules map: trigger per policy, load on fire | Engineering lead |
 | `.agents/rules/authority.md` | Decision ownership, consequence-first safety, resource bounds, informed alignment | Engineering lead |
 | `.agents/rules/evidence.md` | Self-grounded verification, tool-call outcome checks, anti-gaslight circuit breaker | Engineering lead |

@@ -28,7 +28,7 @@ Omit `create` or pass `false` for lookup. Nothing is created; a missing scope or
 
 ### Requirement: Retrieve from one explicit, bounded target
 
-A target is a memory scope with exact identity and optional existing relative `subdirectory`, or an absolute directory with optional exact relative `files` (not patterns). Memory retrieval verifies metadata, reads Markdown only, and excludes `.scope.md`; paths stay contained. Directory roots are canonicalized, but are not an authorization boundary. Each call rebuilds the corpus: at most 2,000 files, 10,000 entries, 1 MiB/file, 32 MiB total and 20,000 chunks/CSV rows. Recursive walks are limited to depth 16; the depth limit does not apply to an exact `files` list.
+A target is a memory scope with exact identity and optional existing relative `subdirectory`, or an absolute directory with optional exact relative `files` (not patterns). Lexical indexing and search in a memory scope verify metadata, read Markdown only, and exclude `.scope.md`; paths stay contained. Directory roots are canonicalized, but are not an authorization boundary. Each call rebuilds the corpus: at most 2,000 files, 10,000 entries, 1 MiB/file, 32 MiB total and 20,000 chunks/CSV rows. Recursive walks are limited to depth 16; the depth limit does not apply to an exact `files` list.
 
 A recursive directory scan skips and counts hidden/build entries, symlinks, binary or non-UTF-8 content, and unreadable or changed files. An exact file list skips binary or non-UTF-8 content but errors on symlinks and unreadable or changed files. A memory walk errors on symlinks or on unreadable, changed or non-UTF-8 Markdown.
 
@@ -38,6 +38,8 @@ Both retrieval tools return JSON text. `index` returns counts, bytes, skips and 
 
 - **WHEN** a caller searches an existing task scope with `subdirectory: "decisions"`,
 - **THEN** only notes inside `decisions` can match; a note elsewhere in that task is not returned.
+
+To replay a formal claim, use the [graph contract](../changes/context-graphs.md). Its explicit operands select native RDF files or named Markdown blocks in the same scope.
 
 ### Requirement: Apply query and CSV filters consistently
 

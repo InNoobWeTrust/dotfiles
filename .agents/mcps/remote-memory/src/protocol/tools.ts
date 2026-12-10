@@ -1,6 +1,7 @@
 // Register memory tools and preserve their existing validation/response behavior.
 import { existsSync, mkdirSync } from "node:fs"
 import type { McpServer } from "@modelcontextprotocol/sdk@1/server/mcp.js"
+import type { ScopedGraphs } from "../retrieval/graph.ts"
 import {
   assertBaseOutsideGit,
   type BaseResolver,
@@ -10,6 +11,8 @@ import {
 import { resolveScratchpad } from "../scopes/scratchpad.ts"
 import {
   DEFAULT_LIMIT,
+  graphInput,
+  type graphShape,
   indexInput,
   type indexShape,
   MAX_QUERY_CHARS,
@@ -26,6 +29,45 @@ import {
 import { prepareTarget, toIdentifiers } from "./targets.ts"
 
 type RunEngine = typeof import("../retrieval/engine.ts").runEngine
+
+const graphTools = [
+  {
+    name: "sparql_query",
+    operation: "query",
+    description:
+      "Run a local read-only SPARQL query over the selected Turtle data. Returns an ASK boolean, typed SELECT bindings or CONSTRUCT/DESCRIBE triples, up to 100 rows or triples. Select a .rq/.sparql file or a named sparql fence for the query.",
+  },
+  {
+    name: "shacl_validate",
+    operation: "validate",
+    description:
+      "Validate selected Turtle data against SHACL Core shapes. Returns conformance and up to 100 structured validation results. A violation is a completed check. Select a .ttl file or a named turtle fence for the shapes.",
+  },
+] as const
+
+function registerGraphTools(server: McpServer, baseResolver: BaseResolver, graphs: ScopedGraphs) {
+  for (const tool of graphTools) {
+    server.registerTool(
+      tool.name,
+      {
+        description: tool.description,
+        inputSchema: graphInput as unknown as typeof graphShape,
+        annotations: { readOnlyHint: true, destructiveHint: false, openWorldHint: false },
+      },
+      async (request) => {
+        try {
+          return result(
+            await graphs.run(tool.operation, request, () =>
+              prepareTarget(request.target, baseResolver),
+            ),
+          )
+        } catch (cause) {
+          return error(cause)
+        }
+      },
+    )
+  }
+}
 
 function registerSearchTool(
   server: McpServer,
@@ -114,6 +156,7 @@ export function registerMemoryTools(
   server: McpServer,
   baseResolver: BaseResolver,
   runEngine: RunEngine,
+  graphs: ScopedGraphs,
 ): void {
   server.registerTool(
     "resolve_root",
@@ -162,4 +205,5 @@ export function registerMemoryTools(
 
   registerSearchTool(server, baseResolver, runEngine)
   registerScratchpadTool(server)
+  registerGraphTools(server, baseResolver, graphs)
 }

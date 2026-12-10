@@ -8,7 +8,7 @@ Installation boundary: this map intentionally binds capabilities to concrete ski
 
 - Code-logic work defaults to `code-craft` unless a narrower skill owns the design dimension; it can support another primary as a design lens. Simple formatting/config/rename edits need no skill; otherwise prefer the narrowest owner.
 - Non-trivial work requires `team-operating-model` alongside the domain owner before substantive execution; activation means a real primary plus separate worker with current evidence. Exclude trivial tasks first; unavailable permission/capability/evidence blocks affected work, never solo/simulated fallback.
-- Specifications use only the needed owner: `research-discovery` product, `architecture-design` technical, `code-craft` behavior, `ui-ux` journeys/states; `technical-communication` presents established meaning. Start with [lightweight planning](working-principles/references/planning.md) when useful, not a PRD→TRD→BDD ladder. Research/specification does not authorize implementation.
+- Specifications use only the needed owner: `research-discovery` product, `architecture-design` technical, `code-craft` behavior, `ui-ux` journeys/states; `technical-communication` presents established meaning. Start with [lightweight planning](working-principles/references/planning.md) when useful, not a PRD→TRD→BDD ladder. For requirements stated or corrected in conversation, [product planning](team-operating-model/references/phased-delivery.md#from-conversation-to-owner-verification) owns the change record and owner review. Use the [four-layer context method](project-foundation/references/domain-ontology.md#project-context-on-every-request) in the owning project or subproject. A lightweight research note can hold the agent’s interpretation and the owner’s audit. Research/specification does not authorize implementation.
 - Preserve domain ownership on every handoff. Deep references are on demand; paths resolve from this skills directory. Project indexes retain core + used skills only. Management reporting uses `../docs/ai-augmented-project-setup-and-evolution.md` §9 for topics and an audience-appropriate ad-hoc template, not a dedicated skill.
 
 ## Cross-Cutting Contracts
@@ -33,7 +33,7 @@ For cumulative request continuity, `memory-techniques` resolves the originating 
 
 ### Spec-driven changes
 
-`code-craft` owns [change proposals, requirement deltas and sync](code-craft/references/spec-changes.md). Use the project’s existing spec location. For tracked project memory, follow the project entry directly. For a designated external spec, use [remote-memory](../mcps/remote-memory/README.md#tools) with `resolve_root({scope: "repository", repo_id, create: false})` and authorized file tools under `structuredContent.path`. Task-scoped plans and checkpoints stay with `memory-techniques`.
+For a spec-driven change, `code-craft` [writes the behavioral delta and syncs accepted changes](code-craft/references/spec-changes.md) in the owning record. When product planning is active, it records the owner’s decision there. Use the project’s existing spec location. For tracked project memory, follow the project entry directly. For a designated external spec, use [remote-memory](../mcps/remote-memory/README.md#tools) with `resolve_root({scope: "repository", repo_id, create: false})` and authorized file tools under `structuredContent.path`. Task-scoped plans and checkpoints stay with `memory-techniques`.
 
 ### Intent and Input Assurance
 

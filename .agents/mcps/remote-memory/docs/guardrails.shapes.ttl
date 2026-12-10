@@ -1,0 +1,30 @@
+@prefix mem: <urn:dotfiles:remote-memory:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <https://schema.org/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+mem:ToolOwnership a sh:NodeShape ;
+    sh:targetNode mem:Server ;
+    sh:property [ sh:path schema:potentialAction ; sh:hasValue mem:sparql_query ] ;
+    sh:property [ sh:path schema:potentialAction ; sh:hasValue mem:shacl_validate ] ;
+    sh:property [ sh:path schema:potentialAction ; sh:hasValue mem:search ] .
+
+mem:ToolEvidence a sh:NodeShape ;
+    sh:targetObjectsOf schema:potentialAction ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dct:source ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path mem:reads ; sh:minCount 1 ; sh:class mem:SelectedSources ] .
+
+mem:InferenceModeCheck a sh:NodeShape ;
+    sh:targetNode mem:ExplicitSelectedSources ;
+    sh:property [ sh:path mem:inferenceMode ; sh:hasValue "none" ] ;
+    sh:property [ sh:path mem:inferenceMode ; sh:hasValue "rdfs" ] ;
+    sh:property [ sh:path mem:inferenceMode ; sh:hasValue "owlrl" ] ;
+    sh:property [ sh:path mem:inferenceMode ; sh:hasValue "both" ] .
+
+mem:PackageQueryTarget a sh:NodeShape ;
+    sh:targetNode mem:GraphToolsBlock ;
+    sh:property [ sh:path mem:queries ; sh:hasValue mem:PackageFacts ; sh:class mem:DataGraph ] .
+mem:PackageValidationTarget a sh:NodeShape ;
+    sh:targetNode mem:PackageShapes ;
+    sh:property [ sh:path mem:validates ; sh:hasValue mem:PackageFacts ; sh:class mem:DataGraph ] .

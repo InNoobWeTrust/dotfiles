@@ -1,0 +1,20 @@
+@prefix sb: <urn:dotfiles:sandbox:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <https://schema.org/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+sb:ToolOwnership a sh:NodeShape ;
+    sh:targetNode sb:Server ;
+    sh:property [ sh:path schema:potentialAction ; sh:hasValue sb:sandbox_pure ] ;
+    sh:property [ sh:path schema:potentialAction ; sh:hasValue sb:container_exec ] .
+
+sb:ToolEvidence a sh:NodeShape ;
+    sh:targetObjectsOf schema:potentialAction ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dct:source ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path sb:runsIn ; sh:minCount 1 ; sh:class sb:ExecutionContext ] .
+
+sb:NetworkAllowedCheck a sh:NodeShape ;
+    sh:targetNode sb:sandbox_pure ;
+    sh:property [ sh:path sb:networkAllowed ; sh:hasValue false ] ;
+    sh:property [ sh:path sb:networkAllowed ; sh:maxCount 1 ] .

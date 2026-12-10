@@ -22,7 +22,7 @@ export function registerDiagnosticsTool(server: McpServer, context: ToolContext)
     "diagnostics",
     {
       description:
-        "Diagnostics for a file as one array: the selected server's row first, then one row per applicable native linter. Filter CLI tools with tools, force a server, or raise timeoutMs for slow project checks.",
+        "Diagnostics for a file as one array: the selected server's row first, then applicable native checks. Includes RDFLib syntax for .ttl, .rq and .sparql. Filter CLI tools with tools, force a server, or raise timeoutMs for slow project checks.",
       inputSchema: {
         ...fileShape,
         server: z.string().min(1).optional().describe("Optional installed recipe ID to force."),

@@ -1,0 +1,15 @@
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dec: <urn:dotfiles:decisions:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix schema: <https://schema.org/> .
+
+dec:Model a owl:Ontology ; owl:versionInfo "1" ;
+    rdfs:seeAlso <../../../docs/ontology.ttl>, <GLOSSARY.md> .
+dec:Discovery a rdfs:Class ; rdfs:subClassOf schema:Action ; rdfs:comment "An operation that checks whether an advisory provider route is usable."@en .
+dec:Evaluation a rdfs:Class ; rdfs:subClassOf schema:Action ; rdfs:comment "An advisory answer for the supplied state and questions."@en .
+dec:ProviderRoute a rdfs:Class ; rdfs:comment "An upstream model route available to the decision server."@en .
+dec:uses a rdf:Property ; rdfs:domain schema:Action ; rdfs:range dec:ProviderRoute ; rdfs:comment "The provider route whose availability the operation checks or consumes."@en .
+dec:fallbackHttpStatus a rdf:Property ; rdfs:domain dec:Evaluation ; rdfs:range xsd:integer ;
+    rdfs:comment "An upstream response status that permits trying the next provider."@en .

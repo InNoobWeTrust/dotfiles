@@ -4,6 +4,12 @@
 
 The engineering process should be visible to non-technical leadership without requiring deep technical dives. Expose these dimensions:
 
+### Audit a proposed business rule
+
+Open the change linked from the active milestone or delivery board. The agent prepares the requirement, formal model delta and runnable examples from the conversation. The FRD or story tells you who is affected. The change shows the proposed wording beside the exact rule, its revision and the case that would behave differently.
+
+For example, “up to 1000” includes exactly 1000. “Below 1000” excludes it. The proposal shows what happens to the same record under both revisions. You can rerun the supplied command, inspect the result, or give the agent another case to try. Accept, correct, reject or defer the interpretation for the named revision. The agent records your decision, revises the affected documents and checks, and updates the accepted baseline only with the required authority. You can see a passing model check and a pending owner audit on the same card. [Requirements handoff](../../skills/team-operating-model/references/phased-delivery.md#from-conversation-to-owner-verification)
+
 ### Quality Metrics Dashboard
 
 Track quantifiable metrics that management can understand:
@@ -46,7 +52,7 @@ The `.agents/` directory IS your engineering process documentation. Point audito
 1. **`.agents/rules/`** — What rules govern code quality, testing, and AI behavior
 2. **`docs/engineering/quality-gates.md`** — How quality is measured and enforced
 3. **`AGENTS.md`** — How AI agents are constrained and governed
-4. **`GLOSSARY.md`** — How domain terminology is controlled across the codebase
+4. The glossary and formal ontology linked from the owning scope’s `docs/` identify the terms, facts and checks used for the decision.
 5. **`docs/delivery/verification/`** — Audit trails of verification runs
 
 ### Cost Tracking

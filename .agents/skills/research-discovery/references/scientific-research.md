@@ -9,6 +9,12 @@ Scientific discovery, literature synthesis, hypothesis generation, and research 
 > **Mindset: First-Principles & "What-If" Exploration**
 > Do not let software engineering bureaucracy (TDD, slicing, implementation workflow gatekeeping, premature glossary freezing) paralyze research ideation. In the proposal and hypothesis phase, explore boldly, challenge assumptions, and break conventional silos. Anchor ideas in mechanistic reality, not administrative red tape.
 
+### Start the study’s domain record
+
+At the start of a request, read the study or subproject’s `docs/GLOSSARY.md` and `docs/ontology.ttl` (or their established equivalents under `docs/`), followed by the relevant knowledge-graph facts and guardrails. The agent drafts missing local docs from the conversation and sources within write scope. Link parent terms and reuse their IDs. Record study-specific definitions, synonyms and units in the glossary, and classes and measurement relationships as SKOS/RDFS in Turtle. Keep provisional meanings visible to the owner.
+
+A pilot can keep the source and status of its observations and checks in its study note linked from the glossary. Before writing analysis code, give the owner the study note’s path and revision with links to the applicable terms, data and checks. A new analyst opens the same sources. For example, a trial of a search algorithm may define latency as elapsed time to its first answer. Until timed trials exist, an improvement remains a hypothesis. A SHACL shape can require a unit on each timing measurement. Run it on labeled synthetic cases to verify the shape and report the empirical check as pending. Reuse the same docs on promotion to production and recheck against actual data and the owner’s accepted criteria.
+
 ## The 4-Phase Scientific Discovery Pipeline
 
 ```

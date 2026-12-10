@@ -14,6 +14,8 @@ Identify the affected capability, its authoritative document or section, and the
 
 If the selected store is inaccessible, the identity mismatches, or the reader lacks write access, report which action is blocked. Keep private contents and locators within their authorized audience. Keep internal work plans and checkpoints in their task scope. The templates below stay in the skill. No initializer, config file or top-level framework directory is required. Create a project artifact only when the request and its audience need it.
 
+If conversational requirements change a domain rule, draft the corresponding formal delta under the same requirement ID. Link the affected RDFS axiom in Turtle, SHACL shape or SPARQL query and its inputs from the proposed scenario. Give the owner the revision, a command to rerun and the expected and observed outcomes, including the nearest case that should fail. Check model conformance and implemented behavior separately. A correction reopens the affected checks and owner decision. At authorized sync, compare both text and model to their reviewed baselines before updating either.
+
 ## Choose the action
 
 - **Explore or check status.** Read the current requirement, any pending change and available evidence. Identify the open question or next unfinished action. Exploration and status checks are read-only.
@@ -39,12 +41,12 @@ Copy only the sections that serve the requested change, in the destination's exi
 
 ### Capability and requirement delta
 
-Identify each existing requirement by its exact name or stable ID. Give a new capability a short purpose. Use **ADDED** for a new requirement. For **MODIFIED**, include its full resulting text and all scenarios that still apply. For **RENAMED**, record the old and new names and preserve the content. For **REMOVED**, record the reason and any replacement or migration. Use only the operations the change needs.
+Identify each existing requirement by its exact name or stable ID. Give a new capability a short purpose. Use **ADDED** for a new requirement. For **MODIFIED**, give the complete resulting requirement and retain its applicable scenarios. Represent each modeled clause by its formal identifier and proposed revision. Keep any additional user-visible obligations in the requirement. For **RENAMED**, record the old and new names and preserve the content. For **REMOVED**, record the reason and any replacement or migration. Use only the operations the change needs.
 
 ```markdown
 ## <ADDED or MODIFIED> Requirements
 ### Requirement: <requirement ID or name>
-<The actor or system must do what, under which conditions?>
+<Required outcome. For each modeled clause, link its identifier, revision and check.>
 
 #### Scenario: <observable boundary>
 - WHEN <trigger and relevant preconditions>

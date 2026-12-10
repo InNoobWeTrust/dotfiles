@@ -1,8 +1,7 @@
 # Optional Implementation Intent
 
 Use only when a concise contract helps clarify consequential behavior, ownership
-or a handoff. Inline intent is enough; this is not Phase 1, a required form or an
-upfront maintainability assessment. Reuse an existing approved plan when present.
+or a handoff. Put the needed detail in the existing project record or link its approved section before a code write. The form below is optional.
 
 ```text
 Outcome: <observable useful behavior; relevant failure outcome>

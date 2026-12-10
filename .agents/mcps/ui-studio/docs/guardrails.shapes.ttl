@@ -1,0 +1,20 @@
+@prefix ui: <urn:dotfiles:ui-studio:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <https://schema.org/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+ui:ToolOwnership a sh:NodeShape ;
+    sh:targetNode ui:Server ;
+    sh:property [ sh:path schema:potentialAction ; sh:hasValue ui:acquire_session ] ;
+    sh:property [ sh:path schema:potentialAction ; sh:hasValue ui:get_catalog ] .
+
+ui:ToolEvidence a sh:NodeShape ;
+    sh:targetObjectsOf schema:potentialAction ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dct:source ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path ui:concerns ; sh:minCount 1 ; sh:class ui:DraftSession ] .
+
+ui:InitialRevisionCheck a sh:NodeShape ;
+    sh:targetNode ui:acquire_session ;
+    sh:property [ sh:path ui:initialRevision ; sh:hasValue 0 ] ;
+    sh:property [ sh:path ui:initialRevision ; sh:maxCount 1 ] .

@@ -1,6 +1,6 @@
 # Task-Role Records
 
-Canonical schema for task records, role records, session-binding contracts, and checkpoint format. Applies beneath the selected `TASK_DIR=MEMORY_DIR` for the repository-task pair, whether supplied by an external-memory capability or direct-file configuration. Historical `tasks/<task-id>/` headings denote this logical subtree, not an extra directory to append. All files are plain Markdown with YAML frontmatter; the file-based/human-traceable/Git-committable invariant applies.
+Canonical schema for task records, role records, session-binding contracts, and checkpoint format. Applies beneath the selected `TASK_DIR=MEMORY_DIR` for the repository-task pair, whether supplied by an external-memory capability or direct-file configuration. Historical `tasks/<task-id>/` headings denote this logical subtree, not an extra directory to append. Task and role records are plain Markdown with YAML frontmatter. They may point to a formal source in the same scope or contain a named formal block. These records remain directly editable and auditable.
 
 ---
 

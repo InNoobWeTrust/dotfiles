@@ -298,7 +298,7 @@ export function resolveDirectoryTarget(target: DirectoryTarget): {
   return { root, files }
 }
 
-function containFile(root: string, file: string): string {
+export function containFile(root: string, file: string): string {
   if (file === "") throw new Error("files entries must not be empty")
   if (isAbsolute(file)) throw new Error(`files entries must be relative: ${file}`)
   const parts = normalize(file)

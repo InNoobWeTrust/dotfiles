@@ -1,0 +1,3 @@
+PREFIX shop: <http://example.org/shop#>
+
+ASK { shop:anna a shop:Person }

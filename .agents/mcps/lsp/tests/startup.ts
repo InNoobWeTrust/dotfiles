@@ -45,11 +45,12 @@ try {
 
   // Simulate an unavailable client dependency without touching the user's Bun cache.
   const isolatedRoot = join(cwd, "mcps/lsp")
-  await mkdir(join(cwd, "mcps/shared/startup"), { recursive: true })
-  await cp(
-    join(import.meta.dir, "../../shared/startup/coordination.ts"),
-    join(cwd, "mcps/shared/startup/coordination.ts"),
-  )
+  const sharedRoot = join(cwd, "mcps/shared")
+  for (const directory of ["startup", "process", "rdf"]) {
+    await cp(join(import.meta.dir, "../../shared", directory), join(sharedRoot, directory), {
+      recursive: true,
+    })
+  }
   await cp(join(import.meta.dir, "../src"), join(isolatedRoot, "src"), { recursive: true })
   const failure = "LSP client dependency unavailable (startup fixture)"
   await writeFile(

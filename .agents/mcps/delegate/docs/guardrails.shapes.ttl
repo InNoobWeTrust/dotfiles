@@ -1,0 +1,21 @@
+@prefix delg: <urn:dotfiles:delegate:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <https://schema.org/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+delg:ToolOwnership a sh:NodeShape ;
+    sh:targetNode delg:Server ;
+    sh:property [ sh:path schema:potentialAction ; sh:hasValue delg:delegate_status ] ;
+    sh:property [ sh:path schema:potentialAction ; sh:hasValue delg:delegate_run ] ;
+    sh:property [ sh:path schema:potentialAction ; sh:hasValue delg:delegate_models ] .
+
+delg:ToolEvidence a sh:NodeShape ;
+    sh:targetObjectsOf schema:potentialAction ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dct:source ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path delg:concerns ; sh:minCount 1 ; sh:class delg:WorkerHarness ] .
+
+delg:MaximumDepthCheck a sh:NodeShape ;
+    sh:targetNode delg:delegate_run ;
+    sh:property [ sh:path delg:maximumDepth ; sh:hasValue 2 ] ;
+    sh:property [ sh:path delg:maximumDepth ; sh:maxCount 1 ] .

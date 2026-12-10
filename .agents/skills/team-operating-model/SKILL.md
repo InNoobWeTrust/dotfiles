@@ -42,7 +42,7 @@ worker quota. Distinguish runtime main/worker capability from permanent job role
 On complex tasks, prefer keeping the primary thread focused on the user’s goal, acceptance criteria, and dependencies between assignments. Ask workers to return the result, evidence for it, and any gap that affects the plan. When that evidence answers the question, use it rather than retracing the implementation. Prefer returning local follow-up fixes to their owner.
 
 Before every launch, apply an available dispatch/worker-contract capability, or this
-inline contract: supply the goal, sources, scope, READ/WRITE/RUN/network boundaries,
+bounded handoff: supply the goal, shared entry and unit revision, scope, READ/WRITE/RUN/network boundaries,
 evidence/output contract, job/resource limits, stop behavior, and accessible guidance.
 An absent dispatch capability blocks the affected launch; do not emulate a worker
 in the primary context. Parallelize only
@@ -83,7 +83,7 @@ current revision's receipt; mechanical edits with no changed design are exempt.
 
 The primary retains architecture stewardship across workers: maintain the bounded source-backed map, pass relevant structure/flow knowledge in handoffs, and verify combined placement, dependency deltas and human understandability at integration under that design-acceptance reference. Consequential architecture direction follows the eligibility gate.
 
-For software work, library/tool/API selections require the human stack gate (researched proposal presented, explicit user approval obtained, receipt recorded); the eligibility gate does not substitute for this human-owned approval. Local mechanics within the human-approved stack remain with the implementer. Keep the materialization contract in the existing plan/phase file (inline for an atomic patch): for each affected capability, record the selected library/tool/API, compatibility, accessible reference source, dependency-edit scope, justified exceptions, prohibited substitutions and actual reuse evidence. Carry its unit-relevant rows into worker handoffs, and revalidate changed choices on replacement/revision. Acceptance checks actual API use and behavior, not imports alone; workers report missing/incompatible choices rather than silently reverting to learned patterns.
+For software work, library/tool/API selections require the human stack gate (researched proposal presented, explicit user approval obtained, receipt recorded); the eligibility gate does not substitute for this human-owned approval. Local mechanics within the human-approved stack remain with the implementer. Keep the materialization contract in the existing plan/phase file (an existing approved file section suffices for an atomic patch): for each affected capability, record the selected library/tool/API, compatibility, accessible reference source, dependency-edit scope, justified exceptions, prohibited substitutions and actual reuse evidence. Carry its unit-relevant rows into worker handoffs, and revalidate changed choices on replacement/revision. Acceptance checks actual API use and behavior, not imports alone; workers report missing/incompatible choices rather than silently reverting to learned patterns.
 
 Load [Delivery](references/delivery.md) before authorized build/fix/work-until-done loops.
 It governs autonomous/collaborative/HITL mode, bounded jobs, criteria, correction, and release.
@@ -125,6 +125,6 @@ At handoff, distinguish evidence from source inspection, worker reports and runt
 - [Deliberation](references/deliberation.md) — panel method, finance cast, persona discovery
 - [Persistent coordination](references/persistent-coordination.md) — binding, restoration, replacement, checkpoints, plans, consolidation
 - [Branch-graft synthesis](references/branch-graft-synthesis.md) — preserve competing branches
-- [Subagent dispatch capability] — permitted launches and bounded handoffs; use an available dispatch interface or the inline §2 contract, and block the launch if neither exists
+- [Subagent dispatch capability] — permitted launches and bounded handoffs; use an available dispatch interface or the handoff instructions in §2, and block the launch if neither exists
 - [Scoped memory/checkpoint capability] — storage and task-role record schema; use the selected store or this bundle's persistent-coordination records, and report an unwritable required scope
 - [Delivery](references/delivery.md) — ownership, evaluator–optimizer loop, release gates, and stops

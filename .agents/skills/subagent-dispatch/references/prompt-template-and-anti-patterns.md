@@ -2,16 +2,16 @@
 
 Use this as a default contract shape, not a mandatory execution strategy. Fit the detail and reporting format to the task while retaining scope, action boundaries, evidence, obstacles, uncertainty, and completion state. Establish [discovery access](worker-contract.md#discovery-access) once per worker context. Workers infer and load useful working principles; references and short hints are optional, not required personality payloads. See [Context Stewardship](context-stewardship.md) for allocation principles and compact execution receipts.
 
-Populate the common fields below. Supply the completed contracts in the worker's prompt so it can act with its own available sources.
+Use these fields to bound the assignment. Link to the governing files at the approved revision. Keep the worker’s message to the unit, source pointers, permitted actions, checks and stops.
 
 | Field | Supply |
 |---|---|
 | Task and authority | One deliverable, assignment type, agreed outcome and permissions, open questions and what the result will establish. Research and design authorize no implementation. Keep to the assigned scope and prohibit nested delegation. |
-| Context | Relevant excerpts or accessible source paths, decisions and prerequisites. An optional working-style hint can point to an accessible reference. |
-| User requirements | Stable IDs, original sources, any supersessions or disputes, audience, prior knowledge, style, format and constraints. For a [dedicated conformance check](worker-contract.md#dedicated-user-requirement-conformance), include the full source range and baseline, artifact revision, prior receipt and changes. |
+| Context | Shared scope entry, current revision and necessary sections, examples and dependencies. An optional working-style hint can point to an accessible reference. |
+| User requirements | Requirement IDs and their governing file locations, including supersessions, disputes, audience and constraints relevant to this unit. For a [dedicated conformance check](worker-contract.md#dedicated-user-requirement-conformance), include the full source range and baseline, artifact revision, prior receipt and changes. |
 | Code implementation only | Populate the [required unit payload](implementation-payload-and-preflight.md#required-unit-payload) and apply the [preflight](implementation-payload-and-preflight.md#preflight) for exactly one approved plan unit or bounded atomic patch. Resolve design and materialization choices before dispatch. |
-| Phased delivery only | Include the populated delivery contract or inline outcome, units, writable scope, evidence, stops and continuation state. Retain the contract's classifications, budgets, compromises and trajectory. Classify adjacent findings and report them without implementing them. |
-| Allowed actions | Name allowed READ/WRITE paths, RUN commands, and network destinations and operations, with their permitted effects or `NONE`. Bind writes to the approved spec/plan revision and unit (or approved inline contract); otherwise state `WRITE: NONE` or `no product writes` and name any permitted scratch outputs. List exclusions: no changes to approved specs, approval records, or evidence unless explicitly authorized, and no destructive commands by default. Give the stop and return point. |
+| Phased delivery only | Link the populated delivery contract and identify the assigned unit, writable scope, evidence, stops and continuation state. Retain the contract's classifications, budgets, compromises and trajectory. Classify adjacent findings and report them without implementing them. |
+| Allowed actions | Name allowed READ/WRITE paths, RUN commands, and network destinations and operations, with their permitted effects or `NONE`. Bind writes to the approved spec/plan revision and unit (or the approved atomic contract in its owning file); otherwise state `WRITE: NONE` or `no product writes` and name any permitted scratch outputs. List exclusions: no changes to approved specs, approval records, or evidence unless explicitly authorized, and no destructive commands by default. Give the stop and return point. |
 | Result | Supply the [report and relevant findings format](pillars-and-templates.md#pillar-2--structured-output-contract) or compact execution receipt. For phased work, classify each finding as Never Defer blocker, Must Ship defect, May Defer or Out of Scope. |
 | Incomplete handoff | Return `INCOMPLETE` with completed work, current location, remaining steps, evidence, blockers and next safe action. Identify a Never Defer blocker, remaining Must Ship work, or only deferred or out-of-scope items. |
 
@@ -126,11 +126,11 @@ When the delegated worker returns:
 | No decision-relevant return contract | Worker returns either a dump or unsupported verdict | Specify needed evidence and completion state; use the default report or a proportionate receipt |
 | Omitting obstacle information | Workarounds get lost → main agent rediscovers | Preserve obstacles and missing capabilities regardless of report headings |
 | "Use any tools you need" | Accidental writes or destructive commands | Always include Allowed Actions block |
-| Delegating the entire conversation context | Expensive, distracting, often wrong | Paste only the surgical slice |
+| Delegating the entire conversation context | Expensive, distracting, often wrong | Link the governing section and revision. Give original wording only to a role authorized to resolve or audit the interpretation. |
 | Treating a missing TASK_COMPLETE as success | Silent partial results slip through | Always scan for the Done Signal |
 | Forcing a retry just to obtain `TASK_COMPLETE` | Wastes work when partial evidence already supports the decision | Accept `INCOMPLETE` with a continuation state; retry only for decision-blocking evidence |
 | Delegating phased work without a bounded contract | Worker optimizes for a future state or expands scope | When the phased-delivery trigger applies, include the canonical Delivery Contract and delegation-only behavior |
-| Sending a whole multi-unit plan to code implementer | Worker absorbs adjacent units, expands scope, and returns partial work that cannot be verified against any single acceptance criterion | Dispatch exactly ONE functional unit per code implementer call (approved-plan basis or explicit atomic-patch exception); paste the plan as context only |
+| Sending a whole multi-unit plan to code implementer | Worker absorbs adjacent units, expands scope, and returns partial work that cannot be verified against any single acceptance criterion | Give each implementer one authorized unit and a link to its recorded scope and checks. |
 | Treating "You are a Python expert" as proof of expertise | A short hint cannot establish credentials, evidence, or authority | Allow hints, but have the worker discover useful guidance and obey the bounded task |
 | Assuming parent skills or old profile bodies reach the worker | Dynamic/fallback worker may lack a usable discovery entry point | Establish accessible guidance discovery once per worker context; do not require copied personalities |
 | Passing only core logic or “follow an unnamed domain method” | Worker reconstructs library/API choices from training memory | Pass the approved capability/provider contract and accessible sources; verify real API use, not just imports |
@@ -144,7 +144,7 @@ When the delegated worker returns:
 | Dispatching implementer with prose-only contracts | Worker invents DTO fields and method shapes, breaking consistency across units and causing compiler/runtime hallucination loops | Lock concrete DTO schemas, method signatures, and error variants as code in the plan/payload before dispatch |
 | Implementer silently altering declared interfaces | Subtle contract drift breaks callers across the repository; cascading compiler errors | Enforce frozen contract rule; worker must report INCOMPLETE: CONTRACT_DEFECT instead of modifying signatures |
 | Dispatching a full-repo dump or omitting scope | Excess context obscures ownership and permits unrelated edits | State writable/excluded paths and cleanup; use exact file deltas when disjoint ownership needs them |
-| Dispatching an unbounded plan as executable scope | Worker absorbs adjacent phases | Select one coherent unit; use a focused excerpt/inline contract, or a separate phase file when independently resumable |
+| Dispatching an unbounded plan as executable scope | Worker absorbs adjacent phases | Select one coherent unit; link its section in the shared contract or its independently resumable phase file |
 
 ---
 

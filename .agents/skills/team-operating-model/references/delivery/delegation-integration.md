@@ -1,6 +1,6 @@
 # Delegated research, building, and release evaluation
 
-Before every worker launch, apply the main skill's inline bounded-handoff contract or an available dispatch capability's worker contract. Real workers are mandatory: primary plus at least one separately executed worker with current task-relevant evidence. Crowd deliberation remains optional within that team, not permission for solo delivery. Apply [Persistent coordination](../persistent-coordination.md). Unavailable delegation or missing required worker evidence blocks affected work; no simulated fallback or permission bypass.
+Before every worker launch, apply the handoff instructions in §2 of the main skill or an available dispatch capability's worker contract. Real workers are mandatory: primary plus at least one separately executed worker with current task-relevant evidence. Crowd deliberation remains optional within that team, not permission for solo delivery. Apply [Persistent coordination](../persistent-coordination.md). Unavailable delegation or missing required worker evidence blocks affected work; no simulated fallback or permission bypass.
 
 ## Division of responsibility
 
@@ -27,12 +27,10 @@ sources, alternatives and custom insufficiency; explicit HUMAN approval is requi
 Read-only discovery/research/review may precede it, not schemas/interfaces/module
 plans/prototypes. Primary plan approval, architect decisions and consultation cannot
 replace it. A concise prose/no-new-dependency proposal still needs approval.
-Keep the materialization contract in existing task context: task/scope, proposal
+Link the materialization contract from the approved scoped unit. It records task/scope, proposal
 revision, human approval source/conditions, capability → tool/library/API, current
 version/runtime suitability, accessible sources, dependency-edit scope, justified
-custom exceptions, prohibited substitutions and reuse evidence. Carry unit-relevant
-rows/receipt through design and implementation handoffs, atomic patches and route
-replacements. Reuse unchanged same-task approval; changed providers/material API/
+custom exceptions, prohibited substitutions and reuse evidence. Link the applicable rows and approval receipt on handoff or replacement, including for atomic patches. Reuse unchanged same-task approval; changed providers/material API/
 runtime constraints or custom exceptions require HUMAN reapproval. Missing approved
 tool means stop affected work, not custom/mock fallback; AFK needs approved fallbacks
 or a halt. Installation/network effects still need scoped authority. Evaluators

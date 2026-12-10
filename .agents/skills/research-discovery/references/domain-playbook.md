@@ -30,6 +30,8 @@ Load [Source evidence](source-evidence.md). Build a small map of prerequisites, 
 
 Prefer relevant primary/authoritative material and inspect practitioner cases for applicability. Preserve source locators and origin chains. Seek independent corroboration for consequential advice; multiple retellings of one origin are one evidence line. Single-source or unsupported claims stay provisional, never silently upgraded. Stop gathering when the agreed scope is covered or budget reached; report remaining gaps.
 
+If a decision turns on a relationship, frame one question about specific entities. Use the project's formal model and record the source facts and term identifiers that answer it. When authoring a model is in scope, encode accepted relationships as RDF Schema axioms in Turtle, record requirements as SHACL Core shapes, and repeatable questions as SPARQL queries. Check an ordinary case and a case where a required fact is missing. Keep disputed rules provisional. A naming answer can be brief after checking the term against the scoped ontology, relevant facts and guardrails.
+
 ## 3 — Extract practitioner judgment (mandatory when available)
 
 Load [Practitioner elicitation](practitioner-elicitation.md). Use an authorized conversation or supplied/public accounts of actual incidents. Capture cues, decisions, alternatives, trade-offs, failures, exceptions and context; distinguish quoted/paraphrased experience from the curator's inference.
@@ -47,7 +49,7 @@ An executed task, expert feedback, desk analysis and a synthetic walkthrough are
 Deliver the smallest useful domain brief or checklist. It may contain all outputs below; separate files are optional and persistence requires authorized scope. For human-facing saved documents, follow applicable format rules and use a document format and presentation capability when document design is needed.
 
 - [ ] Task, audience/baseline, constraints and success criteria.
-- [ ] Minimal concept/decision map and glossary where necessary.
+- [ ] Scoped taxonomy/glossary and formal ontology under the project or subproject’s `docs/`. Link the relevant facts and guardrails or record their current gaps.
 - [ ] Source-linked conditional judgment cards and costly mistakes.
 - [ ] Disagreements, origin dependencies, unknowns and advice limits.
 - [ ] Check receipt: planned versus performed, outcomes and unresolved risks.

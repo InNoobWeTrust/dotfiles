@@ -18,6 +18,8 @@ metadata:
 Use before launching a named worker, a fallback route, or a worker defined on the fly. The model route selects execution capability; the worker interprets the assignment and discovers useful working principles. This is prompt guidance, not a permissions implementation or a new orchestration framework.
 
 **Inputs:** assignment intent, settled decisions and open uncertainty, authoritative sources, required evidence, available tools, native permissions, authorized actions, the declared delivery phase and exposure (prototype, MVP/first real users, production, or explicitly unknown), core real-user outcomes and non-goals, known safety/privacy/data/legal/recovery/public-contract obligations, and an optional working-style reference or short hint.
+For project work, give the worker the unit, the shared scope-relative entry and approved revision, permitted actions, expected evidence and stop conditions. Link the applicable parent definitions and relevant vocabulary, ontology, facts and guardrails from that entry. The worker opens those sources and cites the revision or identifiers it used. On resume it rechecks the current decision and affected files. Where checkouts differ, verify the same file content is available within the worker’s permissions. An authorized snapshot of the exact revision can supply an otherwise unavailable file. Report an inaccessible or superseded source before dependent work.
+
 **Output:** a bounded task prompt and a usable guidance-discovery entry point. A full personality definition is not required. Use supported harness fields only; do not invent a system/description field or rely on undocumented inheritance.
 **Stop:** missing authority, inaccessible required task sources or safety instructions, incompatible route limits, or an unresolved implementation contract. Missing optional personality guidance alone need not block safe work. Missing phase/exposure blocks only the affected phase-dependent judgment and must be recorded; it is not a global stop by itself.
 
@@ -49,7 +51,7 @@ This is a discovery instruction, not a personality setting. Do not repeat it in 
 3. Check discovery access. A working-style reference or short hint is optional; omit it when the assignment already gives the worker enough to infer a useful approach. Do not dump full skills or make the parent compose a complete personality.
 4. For planning/implementation, carry human-approved [materialization choices](implementation-payload-and-preflight.md#materialization-choices--part-of-the-implementation-contract) and accessible task-relevant language/API reference sources. Library/API choices are mandatory task constraints, not optional working-style hints. Implementers confirm sources before coding and report incompatible selections rather than silently substituting. Keep the same choices and exceptions on route fallback; re-resolve source access, not the architecture.
    For coding/review units, also reuse one resolved style input: guide/profile scope, formatter/version, actual check command/cwd and effective config/options, syntax/dialect/edition/target version, affected files and exceptions/manual status. Supply the applicable source-backed record as runtime input; do not require sibling guidance or let a replacement worker/reviewer choose a competing style. Preserve existing project tooling; missing tools or source access is unverified, not installation authority or a fabricated pass.
-5. Carry the applicable cumulative user requirements with source identifiers, including audience, assumed knowledge, tone/writing style, format, exclusions, and prohibitions. These are deliverable constraints, not the worker's optional working-style direction. Apply the dedicated conformance gate below; forwarding only the latest steering is insufficient.
+5. Link the scoped requirement IDs and sections governing the unit, including audience, assumed knowledge, tone/writing style, format, exclusions, and prohibitions. These are deliverable constraints, not the worker's optional working-style direction. Apply the dedicated conformance gate below; forwarding only the latest steering is insufficient.
 
 For authoring/updating assignments, resolve the relevant artifact context—audience/users, expertise, purpose/use context, medium and constraints—before writing and carry only the audience/use constraints needed for this unit in item 5. Workers reuse that context and clarify consequential gaps; neither side adds a second form or copies research/task chatter into the artifact. Existing domain metadata and format contracts still apply.
 
@@ -94,6 +96,8 @@ requirements; do not create an agent per point or an always-running monitor.
 This is a job identity, not a prescribed model/personality. Prefer a different model family when practical. All launch limits still apply.
 
 ### Inputs and cumulative baseline
+
+For this independent audit, the checker also receives the authorized original evidence for comparison. Ordinary implementers and replacements use the shared project records.
 
 The primary supplies an authorized requirement source set: original user
 requirement messages with stable source IDs/order, or accessible task/request

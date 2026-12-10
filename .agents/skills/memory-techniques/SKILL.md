@@ -1,6 +1,6 @@
 ---
 name: memory-techniques
-description: "Capture, recall or manage scoped memories, preferences, task plans and role checkpoints. Use for requested consolidation or eviction and for restoring previous work."
+description: "Capture or recall scoped memory and formal requirements, replay context checks, manage preferences, plans and role checkpoints, or perform requested consolidation or eviction."
 metadata:
   prototype-scope-revised: "2026-10-16"
   review-task: "Inspect the next 1–2 cross-harness uses."
@@ -15,9 +15,11 @@ Agent working memory, execution tracking, consensus and project knowledge. Proje
 1. Short-term sources/history and checkpoints are unbounded and append-only during a session. Board diagrams, current status/owner and link indexes are rebuildable, mutable projections; record supporting events first. Long-term is size-limited and grows only through requested consolidation with human approval.
 2. Consolidation, eviction, archive and long-term writes are proposals until explicitly approved. Capturing a task, completion, context pressure, age or size never triggers a dream cycle.
 3. Agent coordination/plans belong in the correctly scoped memory root, never `docs/`. Keep reusable knowledge intended for Git in `<git-root>/.agents/memories/`. Keep sensitive repo information and raw task/session context outside the repository.
-4. Markdown with YAML frontmatter is authoritative, human-traceable and directly editable. Disposable search indexes are not memory authority. Text being Git-compatible does **not** authorize committing private memory.
+4. Markdown with YAML frontmatter owns the note's scope, source and review status. A formal assertion or constraint has one editable source, either a native file or a named block in the note. Indexes are disposable. Preserve the scope's privacy.
 
 Before any read/write load [Hierarchy and storage](references/hierarchy-and-storage.md) and [Scopes](references/scopes.md). Resolve scope first; do not silently fall back to another directory.
+
+When a request depends on a formal claim, the receiving agent captures its proposed meaning and shows the owner the distinguishing check. On handoff, reopen the same files and replay it. [Formal capture and recall](references/formal-capture.md)
 
 ## Modes
 
@@ -39,7 +41,8 @@ An accepted task (`accepted_by_user: true`) plus an explicit consolidation reque
 
 | Content | Destination |
 |---|---|
-| Pure project knowledge intended for source control | Direct `.agents/memories/` |
+| Project taxonomy, ontology, knowledge graph and guardrails | The owning project or subproject’s `docs/` |
+| Reusable project working knowledge intended for source control | Direct `.agents/memories/` |
 | Global learning explicitly shared across harnesses | Shared-global audience in the same external store |
 | Cross-project learning for one harness | Harness-global external memory |
 | Sensitive repo context or a spec explicitly assigned to external project memory | Repository-private external memory |

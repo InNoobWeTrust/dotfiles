@@ -11,7 +11,7 @@ import { registerRequestTool } from "./request.ts"
 import { registerSymbolsTool } from "./symbols.ts"
 import { registerWorkspaceSymbolsTool } from "./workspace-symbols.ts"
 
-/** Registers every task-facing MCP tool. Each tool lives in its own module. */
+/** Registers the task-facing MCP tools. */
 export function registerTools(server: McpServer, context: ToolContext) {
   registerDefinitionTool(server, context)
   registerReferencesTool(server, context)

@@ -24,7 +24,7 @@ Choose a depth suited to the uncertainty. Use these levels for large plans; a bo
 Set every applicable field before launch:
 
 1. **Depth level:** L0, L1, or L2.
-2. **Plan location:** existing shared plan or inline contract; use a file for persistent handoff/resumption.
+2. **Plan location:** existing scoped plan, change or study note. A planning-only reply can stay inline. Persist the governing unit in an authorized shared file before implementation or dispatch to a builder.
 3. **Target:** the named section or subheading for L1/L2 only.
 4. **Goal context:** the full goal for L0; only the target slice and cross-cutting constraints for L1/L2.
 5. **Out of scope:** what this pass must not expand into.
@@ -33,13 +33,13 @@ Set every applicable field before launch:
 
 ## Stop-before-dispatch conditions
 
-Do not dispatch with an ambiguous target/depth, omitted writable boundary, unresolved affected consumer contracts or missing acceptance evidence. Give focused context, not a full repository dump. Review results before expanding detail. Lack of phase files or code DTOs is not itself a blocker when an inline contract states the required behavior and scope adequately.
+Do not dispatch with an ambiguous target/depth, omitted writable boundary, unresolved affected consumer contracts or missing acceptance evidence. Link the relevant plan section and review results before expanding detail. A planning-only reply may stay inline. Before assigning implementation, persist the unit and its checks in the existing scoped record.
 
 ## Preflight
 
 - [ ] The decision gate permits delegation.
 - [ ] Desired depth and one coherent target are explicit.
-- [ ] The shared plan location or inline contract is explicit.
+- [ ] The plan location or planning-only inline return point is explicit.
 - [ ] L1/L2 names exactly one target.
 - [ ] Context matches the selected level; L1/L2 include only the target slice and cross-cutting constraints.
 - [ ] Settled materialization choices survive decomposition; dispatchable units carry the concrete capability/provider contract, and unresolved choices remain blockers to implementation rather than implicit worker discretion.

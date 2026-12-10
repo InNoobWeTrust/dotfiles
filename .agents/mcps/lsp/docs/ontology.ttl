@@ -1,0 +1,17 @@
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lsp: <urn:dotfiles:lsp:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix schema: <https://schema.org/> .
+
+lsp:Model a owl:Ontology ; owl:versionInfo "LSP-02.2" ;
+    rdfs:seeAlso <../../../docs/ontology.ttl>, <GLOSSARY.md> .
+lsp:SyntaxCheck a rdfs:Class ; rdfs:subClassOf schema:Action ; rdfs:comment "A native check that parses an individual file."@en .
+lsp:Navigation a rdfs:Class ; rdfs:subClassOf schema:Action ; rdfs:comment "A lookup against the matching language server."@en .
+lsp:SourceFile a rdfs:Class ; rdfs:comment "A single workspace file on disk."@en .
+lsp:reads a rdf:Property ; rdfs:domain schema:Action ; rdfs:range lsp:SourceFile ; rdfs:comment "The input a file-oriented operation reads."@en .
+lsp:nativeProvider a rdf:Property ; rdfs:domain lsp:SyntaxCheck ; rdfs:range xsd:string ;
+    rdfs:comment "The native parser reported by diagnostics."@en .
+lsp:rdfExtension a rdf:Property ; rdfs:domain lsp:SyntaxCheck ; rdfs:range xsd:string ;
+    rdfs:comment "A filename extension associated with RDF syntax diagnostics."@en .

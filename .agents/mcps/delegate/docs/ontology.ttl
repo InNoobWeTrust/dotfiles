@@ -1,0 +1,16 @@
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix delg: <urn:dotfiles:delegate:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix schema: <https://schema.org/> .
+
+delg:Model a owl:Ontology ; owl:versionInfo "2" ;
+    rdfs:seeAlso <../../../docs/ontology.ttl>, <GLOSSARY.md> .
+delg:ReadinessCheck a rdfs:Class ; rdfs:subClassOf schema:Action ; rdfs:comment "Discovery of configured CLI workers."@en .
+delg:DelegatedRun a rdfs:Class ; rdfs:subClassOf schema:Action ; rdfs:comment "One bounded, non-interactive worker turn."@en .
+delg:ModelDiscovery a rdfs:Class ; rdfs:subClassOf schema:Action ; rdfs:comment "Explicit inspection of available model selectors without running a model."@en .
+delg:WorkerHarness a rdfs:Class ; rdfs:comment "A locally configured CLI selected by a caller."@en .
+delg:concerns a rdf:Property ; rdfs:domain schema:Action ; rdfs:range delg:WorkerHarness ; rdfs:comment "The worker configuration that a tool discovers or invokes."@en .
+delg:maximumDepth a rdf:Property ; rdfs:domain delg:DelegatedRun ; rdfs:range xsd:integer ;
+    rdfs:comment "The depth at which another delegation is refused."@en .

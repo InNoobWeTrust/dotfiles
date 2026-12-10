@@ -98,6 +98,23 @@ const targetInput = z.strictObject(targetShape).superRefine((value, ctx) => {
 
 export const indexShape = { target: targetInput }
 export const indexInput = z.strictObject(indexShape)
+export const graphShape = {
+  target: targetInput.describe(
+    "An exact memory scope or an absolute directory with optional exact files.",
+  ),
+  file: z
+    .string()
+    .min(1)
+    .describe("Target-relative query or shapes file, or Markdown path#block-id."),
+  dataFiles: z
+    .array(z.string().min(1))
+    .min(1)
+    .describe("Explicit Turtle files or Markdown path#block-id selections forming the data graph."),
+  inference: z
+    .enum(["none", "rdfs", "owlrl", "both"])
+    .describe("Inference over the supplied data. Use none for asserted triples alone."),
+}
+export const graphInput = z.strictObject(graphShape)
 export const searchShape = {
   target: targetInput,
   query: z.string().max(MAX_QUERY_CHARS).optional(),

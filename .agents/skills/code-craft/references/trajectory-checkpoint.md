@@ -46,5 +46,5 @@ Out of scope    :
 After the checkpoint, either:
 
 - continue with one explicit next step,
-- revisit the current outcome, scope or contract inline,
+- reopen the governing section and record any proposed change to the outcome, scope or contract before continuing,
 - or escalate because the ambiguity is semantic, not tactical.

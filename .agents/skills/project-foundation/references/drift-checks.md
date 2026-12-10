@@ -9,8 +9,8 @@ claim the entire source pack audited. Record unsupported/uninspected surfaces.
 
 ## A. Presence
 
-- [ ] `AGENTS.md` has mandatory sections (source-of-truth, tooling, agent ops, **Structure Contract** with layer order + 1–3 exemplar modules + golden principles, verify commands, security)
-- [ ] A `GLOSSARY.md` exists when requested or recurring business ambiguity justifies one; otherwise absence is not a gap. No term-count quota.
+- [ ] `AGENTS.md` has mandatory sections (scoped requirements and check links, tooling, agent ops, **Structure Contract** with layer order + 1–3 exemplar modules + golden principles, verify commands, security)
+- [ ] Each scope under review has a human-readable taxonomy/glossary and a formal ontology in its own `docs/`. Follow the scoped entry links, including parent sources used by a subproject.
 - [ ] `.agents/FOUNDATION.md` exists (source, mode, revision, date)
 - [ ] Every **required** rule from `core-pack.md` is present and non-empty
 - [ ] Every **required** skill tree from `core-pack.md` is present with `SKILL.md`
@@ -33,7 +33,8 @@ claim the entire source pack audited. Record unsupported/uninspected surfaces.
 
 - [ ] `AGENTS.md` verify commands match real Makefile / package scripts
 - [ ] Stack statements (language, package manager, ports) match the repo
-- [ ] `GLOSSARY.md` terms still appear in code; flag dead terms and new unnamed concepts
+- [ ] Glossary terms resolve to the intended identifiers in the scoped ontology. Check definitions against current research or product evidence.
+- [ ] Trace a current request through terms, ontology, actual facts and applicable guardrails. Identify empty evidence or untested checks, including targets that select no records. For a changed definition or policy, rerun an affected inference query and the relevant conforming and violating examples using the declared graph and inference setting. Record any checks that could not run. See the [worked example](domain-ontology.md).
 - [ ] Quality-gates doc thresholds match actual linter configs / CI / Makefile, and existing-project baselines only ratchet downward
 - [ ] Exemplar modules named in `AGENTS.md` exist on disk and pass the configured structure gates
 - [ ] Architecture non-goals still true; no major subsystem missing from the map
@@ -81,7 +82,7 @@ Trigger **Audit/Evolve** (not full Bootstrap) when any of:
 
 - User says: audit foundation, evolve agents setup, sync .agents, foundation drift, missing skills
 - `skills/INDEX` routes to a skill path that does not exist
-- New major subsystem landed and `docs/architecture.md` / `GLOSSARY.md` were not updated in the same change set
+- A new subproject lacks its scoped domain docs, or an accepted change has left its architecture, glossary, ontology, sources or checks stale
 - A module/package/sub-project gains or needs its own manifest, lint/format/typecheck configuration, or quality commands; audit that module scope, inherit repo-level rules, and report missing repo-level guidance separately
 - Global pack revision in `FOUNDATION.md` is older than 90 days (copy mode) and user is doing foundation-related work
 - First session in a repo that has `AGENTS.md` but no `.agents/FOUNDATION.md`;

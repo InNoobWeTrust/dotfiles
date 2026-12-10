@@ -1,0 +1,20 @@
+@prefix dec: <urn:dotfiles:decisions:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <https://schema.org/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+dec:ToolOwnership a sh:NodeShape ;
+    sh:targetNode dec:Server ;
+    sh:property [ sh:path schema:potentialAction ; sh:hasValue dec:discover ] ;
+    sh:property [ sh:path schema:potentialAction ; sh:hasValue dec:evaluate ] .
+
+dec:ToolEvidence a sh:NodeShape ;
+    sh:targetObjectsOf schema:potentialAction ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dct:source ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path dec:uses ; sh:minCount 1 ; sh:class dec:ProviderRoute ] .
+
+dec:FallbackHttpStatusCheck a sh:NodeShape ;
+    sh:targetNode dec:evaluate ;
+    sh:property [ sh:path dec:fallbackHttpStatus ; sh:hasValue 429 ] ;
+    sh:property [ sh:path dec:fallbackHttpStatus ; sh:maxCount 1 ] .

@@ -1,0 +1,15 @@
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sb: <urn:dotfiles:sandbox:> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix schema: <https://schema.org/> .
+
+sb:Model a owl:Ontology ; owl:versionInfo "1" ;
+    rdfs:seeAlso <../../../docs/ontology.ttl>, <GLOSSARY.md> .
+sb:HostCommand a rdfs:Class ; rdfs:subClassOf schema:Action ; rdfs:comment "A bounded process invocation on the host."@en .
+sb:ContainerCommand a rdfs:Class ; rdfs:subClassOf schema:Action ; rdfs:comment "A bounded command in an acquired container."@en .
+sb:ExecutionContext a rdfs:Class ; rdfs:comment "A host sandbox or an acquired Linux container."@en .
+sb:runsIn a rdf:Property ; rdfs:domain schema:Action ; rdfs:range sb:ExecutionContext ; rdfs:comment "The execution context used by the command."@en .
+sb:networkAllowed a rdf:Property ; rdfs:domain sb:HostCommand ; rdfs:range xsd:boolean ;
+    rdfs:comment "Whether the host mode permits network access."@en .

@@ -1,15 +1,16 @@
 ---
 audience: Maintainers extending or wiring the remote-memory MCP
-purpose: Document the actual resolver/search APIs, boundaries and verification
-scope: External memory and project scratchpad resolution, plus read-only BM25 index/search
+purpose: Resolve scoped sources, search notes and check formal graph claims
+scope: External memory, project scratchpads, lexical search and graph operations
 ---
 
 # remote-memory MCP
 
-Scoped external-memory resolver and read-only search. `resolve_root` returns the absolute path of one
-external memory scope so the agent reads, edits and manages Markdown/YAML there directly; this server
-never writes memory files (only its own scope metadata on creation). Tracked project knowledge is read directly at
-`<git-root>/.agents/memories`. A project that keeps its specs in external memory uses the existing
+[Project glossary, ontology, facts and guardrails](docs/GLOSSARY.md)
+
+Resolve scoped memory, search notes, query RDF facts and validate SHACL constraints. `resolve_root` returns the absolute path of one
+external memory scope so the agent can edit its notes and formal sources directly; this server
+never writes memory files (only its own scope metadata on creation). Project formal sources stay in their owning scope’s `docs/`. Reusable project working knowledge can live in `<git-root>/.agents/memories`. A project that keeps its specs in external memory uses the existing
 `repository` scope. Task plans and checkpoints use the `task` scope.
 Use `resolve_scratchpad` for disposable files that agents working on the same repository can reuse.
 
@@ -23,18 +24,18 @@ agent → index/search(target) → in-process MiniSearch BM25+ ranking + csv-par
 ## Product documents
 
 - Current specifications: [Durable memory and search](docs/product/capabilities/memory-and-search.md) · [Project scratchpads](docs/product/capabilities/project-scratchpads.md)
+- [Formal retrieval and validation (RM-02)](docs/product/changes/context-graphs.md)
 - [Settled decisions](docs/product/decisions.md) · [Scratchpad change (RM-01)](docs/product/changes/repository-scratchpads.md)
 - [Outcome roadmap and verification](docs/product/roadmap.md) · [Delivery board](docs/product/board.md)
 
 ## Run and verify
 
-`bin/mcp-remote-memory` needs Bun only — the engine runs in-process, so no Python, SQLite or
-other child process is involved. Bun resolves the pinned libraries directly from versioned imports
+`bin/mcp-remote-memory` starts with Bun. Scope resolution and lexical search run in-process. Graph calls use the [shared offline uv runtime](../README.md#rdf-runtime) with RDFLib, OWL-RL and pySHACL. Bun resolves the pinned libraries directly from versioned imports
 into the launcher's private cache (see [startup coordination](../README.md#startup-coordination));
 there is no subproject installation step or local dependency tree:
 
 ```sh
-bun --no-env-file tests/e2e.ts        # real stdio SDK initialize/list/call suite
+bun run test                         # stdio tests for the public tools
 bunx --bun --package @biomejs/biome@2.5.15 biome check .
 ```
 
@@ -58,7 +59,7 @@ IDs match `[A-Za-z0-9][A-Za-z0-9._-]{0,127}`. Irrelevant identity fields are rej
 `structuredContent {path, scope, identities…, schema_version:1}`; the migration client relies on
 `structuredContent.path`. Only `create:true` creates the default base and scope subtree (0700) and writes
 `.scope.md` (flat YAML: `schema_version`, `scope`, exactly the identity fields). Metadata is verified on
-every resolve/index/search call and mismatches fail closed; nonempty directories without metadata are
+each time a tool resolves a memory target and mismatches fail closed; nonempty directories without metadata are
 never adopted.
 
 `resolve_scratchpad({repo_id, create?})` returns `{path, repo_id}` in both JSON text and
@@ -96,6 +97,24 @@ MiniSearch's BM25+ at library defaults (`k` 1.2, `b` 0.7, `d` 0.5), terms OR-com
 fuzzy expansion; library scores are negated only to keep the lower-is-better wire order, then deterministic
 score/path/locator tie-break is applied before `limit`. `index` returns counts, bytes, skip
 reasons and indexed relative paths.
+
+### Verify or retrieve a graph
+
+Use `sparql_query` to retrieve or infer facts. Use `shacl_validate` to check whether named data meets a SHACL Core constraint. Both take one `target`, one query or shapes `file`, a nonempty list of Turtle `dataFiles` and an explicit `inference` mode (`none`, `rdfs`, `owlrl`, or `both`). Operations read the current sources. Missing inputs, an unavailable runtime and processing failures produce tool errors.
+
+For the two calls below, set `path` to the absolute path of this package's `docs/` directory. Retrieve the graph tools declared in the package's own knowledge base by passing these arguments to `sparql_query`.
+
+```json
+{"target":{"kind":"directory","path":"/project/remote-memory/docs"},"file":"GLOSSARY.md#graph-tools","dataFiles":["facts.ttl"],"inference":"none"}
+```
+
+The expected rows name `shacl_validate` and `sparql_query`. To check the same facts with `shacl_validate`, use the package’s standalone shapes.
+
+```json
+{"target":{"kind":"directory","path":"/project/remote-memory/docs"},"file":"guardrails.shapes.ttl","dataFiles":["facts.ttl"],"inference":"none"}
+```
+
+Within a private scope, replace `target` with the selected memory identity, for example `{"kind":"memory","scope":"task","repo_id":"shop","task_id":"refunds"}`. A locator such as `review.md#refund-limit` selects one `turtle` or `sparql` fence whose first content line is `# id: refund-limit`. Give each selected block a stable ID. The containing document is the base for relative IRIs. Prose and unselected examples stay outside the computation. Inspect the focus node, path and constraint in a nonconforming report, and check target coverage even when the report conforms. Up to 100 rows, triples or violations are returned. [Full graph contract](docs/product/changes/context-graphs.md)
 
 ### Example calls
 

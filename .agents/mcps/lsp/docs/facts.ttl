@@ -1,0 +1,22 @@
+@prefix lsp: <urn:dotfiles:lsp:> .
+@prefix schema: <https://schema.org/> .
+@prefix ctx: <urn:dotfiles:agent-context:> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+lsp:Server a ctx:ProjectScope, schema:SoftwareApplication ;
+    schema:name "lsp" ;
+    ctx:documentsLayer ctx:Taxonomy, ctx:Ontology, ctx:KnowledgeGraph, ctx:Guardrails ;
+    dct:source <../README.md> ;
+    schema:potentialAction lsp:diagnostics, lsp:symbols .
+
+lsp:diagnostics a lsp:SyntaxCheck ; schema:name "diagnostics" ;
+    lsp:reads lsp:LocalSourceFile ; dct:source <../src/protocol/tools/diagnostics.ts> .
+lsp:symbols a lsp:Navigation ; schema:name "symbols" ;
+    lsp:reads lsp:LocalSourceFile ; dct:source <../src/protocol/tools/symbols.ts> .
+lsp:LocalSourceFile a lsp:SourceFile .
+
+lsp:diagnostics lsp:nativeProvider "rdflib" ;
+    dct:source <../src/quality/registry.ts> .
+
+lsp:diagnostics lsp:rdfExtension ".ttl", ".rq", ".sparql" ;
+    dct:source <../src/quality/registry.ts> .

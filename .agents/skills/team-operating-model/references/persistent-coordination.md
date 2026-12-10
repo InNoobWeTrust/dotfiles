@@ -14,7 +14,7 @@ Resolve the originating session's external root **first**, using actual harness/
 - Source/history entries and role checkpoints are append-only. Current column/status, owner, diagram and link index are mutable projections: append supporting lifecycle/transfer events first. Use unique column/card IDs and plain Mermaid labels; ordinary Markdown links beneath the diagram provide navigation. Validate syntax with an available parser or report manual-only checking when unavailable.
 - Use Inbox → Active/Blocked → Review → Closed. Machine completion is Review. Close a request only with recorded explicit acceptance, cancellation or supersession and closure of **all** linked tasks on those grounds; partial completion is insufficient. A task-free request needs its own explicit closure source. Keep closed cards/history discoverable. Cancellation/supersession does not set `accepted_by_user: true` or authorize consolidation.
 - One writer owns each board/history; contributors return receipts or write separately owned role files. Record writer transfer and outgoing-writer quiescence before replacement writes. Files provide no concurrent-write locking.
-- On restoration, read session entry and relevant history → relevant task/team links → own role → task/roster → approved plan. Before handoff reconcile all request IDs, including closed requests, against owning-board evidence. Repair stale projections from sources, not recollection.
+- On restoration, read session entry and relevant history → relevant task/team links → own role → task/roster → approved plan. Before handoff reconcile all request IDs, including closed requests, against owning-board evidence. Repair stale projections from sources. The restored plan points to the shared project scope and unit. Reopen the current decision and affected project files before implementation or review. A role checkpoint locates the work and records progress.
 - Missing identity/source, conflicting metadata, inaccessible required storage, duplicate ownership or failed capture blocks only affected continuation. Retain unsaved payload in the conversation and report the gap; never claim capture succeeded or create a silent fallback store.
 
 Prototype check after 1–2 real uses: unrelated follow-up, shared constraint, stale projection, two teams, partial closure, failed capture. Source walkthroughs establish instruction coverage, not runtime reliability.
@@ -98,7 +98,7 @@ Replacement consolidators restore their own role checkpoint before running.
 
 | Concern | Owner |
 |---|---|
-| Permitted launch/replacement, bounded handoff | Available dispatch capability + worker contract, or the main skill's inline §2 contract; never solo/simulated fallback |
+| Permitted launch/replacement, bounded handoff | Available dispatch capability + worker contract, or the handoff instructions in §2 of the main skill; never solo/simulated fallback |
 | Record schema, Capture/Recall, checkpoint storage | Selected scoped-memory capability + this file's task-role records |
 | Delivery loop, evaluation, release gate | This skill's [delivery path](delivery.md) |
 | Joint plan deliberation, design challenge | This skill's deliberation path |

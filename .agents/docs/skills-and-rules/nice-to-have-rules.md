@@ -1,6 +1,6 @@
 # Nice-to-Have Rules
 
-These rules add value but aren't essential on day one. Add them when the failure pattern they prevent has actually occurred. The always-on baseline is the seven policies listed in [Essential policies](./essential-rules.md).
+These rules add value but aren't essential on day one. Add them when the failure pattern they prevent has actually occurred. Find required policies and their loading conditions in the [rules index](../../rules/INDEX).
 
 ### Memory (Short-Term + Long-Term)
 
@@ -14,7 +14,7 @@ These rules add value but aren't essential on day one. Add them when the failure
 
 **Policy:** `rules/skill-use.md` (index-first routing)
 
-**Status:** Part of the seven-policy baseline, not optional.
+**Loading condition.** See the `trigger` field in the [skill-use policy](../../rules/skill-use.md).
 
 **What it does:** Defines index-first routing — read `skills/INDEX` before loading any skill body. Establishes `code-craft` as the default for implementation tasks. Worth noting once the catalog grows: with enough skills, agents start loading the wrong ones or too many.
 

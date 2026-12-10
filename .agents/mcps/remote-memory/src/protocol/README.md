@@ -6,8 +6,7 @@ scope: Tool registration, input validation, target selection and response wrappi
 
 # MCP tool interface
 
-Server startup calls `registerMemoryTools(server, baseResolver, runEngine)`. It registers the two
-path resolvers and the read-only `index` and `search` tools on the SDK server.
+Server startup calls `registerMemoryTools`. The server registers path resolution, lexical retrieval and read-only RDF graph operations. [Graph input and output contract](../../docs/product/changes/context-graphs.md)
 [Server startup](../server.ts) · [Tool registration](tools.ts)
 
 | When changing | Start here |

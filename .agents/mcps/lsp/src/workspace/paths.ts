@@ -1,7 +1,8 @@
 import type { Stats } from "node:fs"
 import { lstat, realpath } from "node:fs/promises"
-import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path"
+import { basename, dirname, isAbsolute, join, relative, resolve } from "node:path"
 import { fileURLToPath, pathToFileURL } from "node:url"
+import { within } from "../../../shared/process/native.ts"
 
 export interface WorkspacePath {
   /** Canonical absolute path (symlinks resolved). */
@@ -18,11 +19,6 @@ function missing(input: string, cause: unknown): Error {
   const code = (cause as { code?: string } | undefined)?.code
   if (code === "ENOENT" || code === "ENOTDIR") return new Error(`Path does not exist: ${input}`)
   return cause instanceof Error ? cause : new Error(String(cause))
-}
-
-function inside(root: string, absolute: string): boolean {
-  const rest = relative(root, absolute)
-  return rest === "" || (!rest.startsWith(`..${sep}`) && rest !== ".." && !isAbsolute(rest))
 }
 
 /**
@@ -54,7 +50,7 @@ export async function resolveWorkspacePath(
     } catch (cause) {
       throw missing(input, cause)
     }
-    if (!inside(root, target)) throw new Error(`Path escapes the workspace: ${input}`)
+    if (!within(root, target)) throw new Error(`Path escapes the workspace: ${input}`)
   } else {
     let current = root
     for (const component of components.filter((part) => part !== ".")) {
@@ -72,7 +68,7 @@ export async function resolveWorkspacePath(
     } catch (cause) {
       throw missing(input, cause)
     }
-    if (!inside(root, target)) throw new Error(`Path escapes the workspace: ${input}`)
+    if (!within(root, target)) throw new Error(`Path escapes the workspace: ${input}`)
   }
 
   const info = await lstat(target)
@@ -90,9 +86,7 @@ export async function resolveWorkspacePath(
 }
 
 /** True when the canonical absolute path sits inside the canonical root. */
-export function within(root: string, absolute: string): boolean {
-  return inside(root, absolute)
-}
+export { within }
 
 export interface WorkspaceDestination {
   /** Absolute path; the leaf may not exist yet. */
@@ -156,7 +150,7 @@ export async function resolveWorkspaceDestination(
       throw missing(input, cause)
     }
   }
-  if (!inside(root, parent)) throw new Error(`Path escapes the workspace: ${input}`)
+  if (!within(root, parent)) throw new Error(`Path escapes the workspace: ${input}`)
 
   const target = join(parent, leaf)
   try {
@@ -173,7 +167,7 @@ export async function resolveWorkspaceDestination(
 
 /** Workspace-relative display form when possible; absolute otherwise. */
 export function displayPath(root: string, absolute: string): string {
-  return inside(root, absolute) ? relative(root, absolute) || "." : absolute
+  return within(root, absolute) ? relative(root, absolute) || "." : absolute
 }
 
 /** Converts a file: URI to an absolute path; undefined for other URI schemes. */

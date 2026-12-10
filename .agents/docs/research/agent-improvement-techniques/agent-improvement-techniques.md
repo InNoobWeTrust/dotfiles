@@ -29,7 +29,7 @@ Agents in this repo already have strong discipline (code-craft phases, memory, m
 
 Legend: **Strong** = first-class skill/rule · **Partial** = present but unlabeled or incomplete · **Gap** = missing or only accidental.
 
-The coverage verdicts are a point-in-time assessment. "Repo home today" paths have been updated to the current layout (seven always-on policies under `rules/`, methods inside skills) without re-scoring the findings. The original spec-as-docs framing is historical research, not a requirement for a PRD/TRD/BDD chain; current routing uses lightweight planning and task-specific owners.
+The coverage verdicts are a point-in-time assessment. "Repo home today" paths have been updated to the current layout ([policy loading conditions](../../../rules/INDEX), methods inside skills) without re-scoring the findings. The original spec-as-docs framing is historical research, not a requirement for a PRD/TRD/BDD chain; current routing uses lightweight planning and task-specific owners.
 
 | Technique | Source family | Repo home today | Coverage | Prompt-level takeaway |
 |---|---|---|---|---|

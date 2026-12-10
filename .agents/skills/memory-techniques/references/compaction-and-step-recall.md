@@ -32,7 +32,7 @@ Rules:
 2. Preserve file paths, commands, and error fingerprints.
 3. Separate **confirmed facts** from guesses.
 4. Name unresolved forks explicitly instead of merging them into mush.
-5. After compaction, continue from the compact state block, not the whole transcript.
+5. Resume from the evidence pointers in the compact state block. For project work, open the current scoped spec, change or study note, verify the authorized unit and revision, and read the affected linked files before continuing. Update stale pointers and surface superseded or inaccessible sources.
 6. The compact state must have a durable home: append it to the active short-term entry under a `## Compact State` section; or append it to the task-role working entry (`tasks/<task-id>/roles/<role-id>.md`) when the work belongs to a specific role within a task — do not create a duplicate flat short-term file when such an entry already serves as the working record; or include it verbatim in a handoff artifact saved to short-term memory.
 7. The saved handoff artifact lives in `short-term/<created-stamp>--<branch-slug>--<topic-slug>.md` or in an existing task-role entry (`tasks/<task-id>/roles/<role-id>.md`). Either way, include at least: topic, updated timestamp, the compact state block, and the intended recipient/session if one exists.
 8. If neither write target exists yet, stop and create/choose one before claiming compaction is complete.

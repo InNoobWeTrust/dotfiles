@@ -65,7 +65,7 @@ If none found and copy is required, stop and ask where the source pack lives.
 
 - Extra skills under `.agents/skills/<project-specific>/`
 - Extra rows in `INDEX` for those skills
-- Product rules in `AGENTS.md` (not duplicated into global rule files)
+- Project-specific operating instructions in `AGENTS.md` and links to the governing product rules. Identify each modeled rule by its formal source and approved revision.
 - Optional thin adapters that only point at global skills (keep adapters <30 lines)
 
 ## Version / freshness

@@ -5,6 +5,8 @@ scope: Local host sandbox and Podman- or Docker-backed containers; not a devcont
 ---
 # Sandbox MCP
 
+[Project glossary, ontology, facts and guardrails](docs/GLOSSARY.md)
+
 One server exposes both host process sandboxes and isolated Linux containers.
 
 | Prerequisite | Notes |

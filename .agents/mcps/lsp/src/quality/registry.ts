@@ -1,13 +1,15 @@
 import { readFile } from "node:fs/promises"
 import { dirname, extname, join, relative, resolve } from "node:path"
 import { z } from "zod"
+import { rdfCommand } from "../../../shared/rdf/command.ts"
 import { resolveWorkspacePath, within } from "../workspace/paths.ts"
-import type { QualityProvider } from "./contracts.ts"
+import type { QualityOutput, QualityProvider } from "./contracts.ts"
 import {
   parseActionlint,
   parseClippy,
   parseEslint,
   parseMarkdownlint,
+  parseRdfSyntax,
   parseRuff,
   parseShellcheck,
   parseStaticcheck,
@@ -19,6 +21,16 @@ const fileTimeout = 30_000
 const projectTimeout = 120_000
 const none: QualityProvider["needs"] = []
 const providers: QualityProvider[] = [
+  {
+    id: "rdflib",
+    extensions: [".ttl", ".rq", ".sparql"],
+    scope: "file",
+    defaultTimeoutMs: fileTimeout,
+    argv: (file) => [...rdfCommand, "syntax", file],
+    findingsExitCodes: [1],
+    needs: none,
+    parse: parseRdfSyntax,
+  },
   {
     id: "ruff",
     extensions: [".py", ".pyi"],
@@ -112,6 +124,32 @@ const providers: QualityProvider[] = [
   },
 ]
 export const qualityProviders: readonly QualityProvider[] = providers
+
+/** Distinguish unavailable tools and configurations from completed native checks. */
+export function checkNativeOutput(
+  provider: QualityProvider,
+  output: QualityOutput & { code: number | null },
+): { status: "unavailable" | "not-applicable"; note: string } | undefined {
+  if (provider.id === "rdflib") {
+    const note = output.stderr.slice(0, 4096).trim()
+    if (output.code === 3) return { status: "unavailable", note }
+    // uv can fail before the helper emits its JSON diagnostic result.
+    if (output.code !== 0 && !output.stdout.trim())
+      throw new Error(`exited ${output.code}: ${note}`)
+  }
+  if (provider.id === "stylelint" && output.code === 78)
+    return {
+      status: "not-applicable",
+      note: `native stylelint configuration unavailable: ${output.stderr.slice(0, 4096)}`,
+    }
+  if (output.code !== 0 && !provider.findingsExitCodes.includes(output.code ?? -1))
+    throw new Error(`exited ${output.code}: ${output.stderr.slice(0, 4096)}`)
+  if (
+    ["ruff", "eslint", "shellcheck", "stylelint"].includes(provider.id) &&
+    !(output.stdout.trim() || (provider.id === "stylelint" && output.stderr.trim()))
+  )
+    throw new Error("native JSON output was empty")
+}
 
 export function providersForFile(absoluteFile: string, root: string): QualityProvider[] {
   if (!within(resolve(root), resolve(absoluteFile))) return []

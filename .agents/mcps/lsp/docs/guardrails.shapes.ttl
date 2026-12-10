@@ -1,0 +1,28 @@
+@prefix lsp: <urn:dotfiles:lsp:> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix schema: <https://schema.org/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+lsp:ToolOwnership a sh:NodeShape ;
+    sh:targetNode lsp:Server ;
+    sh:property [ sh:path schema:potentialAction ; sh:hasValue lsp:diagnostics ] ;
+    sh:property [ sh:path schema:potentialAction ; sh:hasValue lsp:symbols ] ;
+    sh:property [ sh:path ( schema:potentialAction schema:name ) ;
+        sh:qualifiedValueShape [ sh:in ( "sparql_query" "shacl_validate" ) ] ; sh:qualifiedMaxCount 0 ] .
+
+lsp:ToolEvidence a sh:NodeShape ;
+    sh:targetObjectsOf schema:potentialAction ;
+    sh:property [ sh:path schema:name ; sh:minCount 1 ; sh:maxCount 1 ] ;
+    sh:property [ sh:path dct:source ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path lsp:reads ; sh:minCount 1 ; sh:class lsp:SourceFile ] .
+
+lsp:NativeProviderCheck a sh:NodeShape ;
+    sh:targetNode lsp:diagnostics ;
+    sh:property [ sh:path lsp:nativeProvider ; sh:hasValue "rdflib" ] ;
+    sh:property [ sh:path lsp:nativeProvider ; sh:maxCount 1 ] .
+
+lsp:RdfExtensionCheck a sh:NodeShape ;
+    sh:targetNode lsp:diagnostics ;
+    sh:property [ sh:path lsp:rdfExtension ; sh:hasValue ".ttl" ] ;
+    sh:property [ sh:path lsp:rdfExtension ; sh:hasValue ".rq" ] ;
+    sh:property [ sh:path lsp:rdfExtension ; sh:hasValue ".sparql" ] .

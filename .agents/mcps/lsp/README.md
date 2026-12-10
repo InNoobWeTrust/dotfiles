@@ -6,6 +6,8 @@ scope: Read-only queries and diagnostics; explicit single-server rename and form
 
 # LSP MCP
 
+[Project glossary, ontology, facts and guardrails](docs/GLOSSARY.md)
+
 **Pass a file. No setup calls.** The bridge reads current files from disk, selects installed tools, and manages language-server sessions for you.
 
 ## Start here
@@ -24,7 +26,7 @@ Paths are workspace-relative, or absolute inside the workspace. Positions are **
 {"file":"src/app.py"}
 ```
 
-Use that input with `diagnostics`. It returns an **array**, for example a language-server result followed by Ruff's lint result. All semantic read-only queries return arrays, even when only one provider answers.
+Use that input with `diagnostics`. It returns an **array**, for example a language-server result followed by Ruff's lint result. Language-server lookups return arrays even when only one provider answers.
 
 **Read each provider's status:**
 
@@ -48,6 +50,7 @@ Language-server digests are in `data`; native lint findings are in `diagnostics`
 | Bash / sh | ShellCheck — **not zsh** |
 | YAML | yamllint; GitHub Actions workflows also use actionlint |
 | Markdown | markdownlint-cli2, using read-only stdin input |
+| Turtle (`.ttl`, including `.shapes.ttl`) and SPARQL queries (`.rq`, `.sparql`) | RDFLib syntax diagnostics using the shared `uv` runtime |
 | CSS and related stylesheets | Stylelint; requires project configuration |
 | Go | Staticcheck, from the containing module |
 | Rust | Cargo Clippy, from the containing crate |
@@ -66,7 +69,7 @@ Magic-number rules are useful warnings, **not proof that a limit belongs in the 
 - **`ast_grep_search`:** Structural pattern search with native byte offsets, metavariables, and optional replacement previews. It never applies edits and does not resolve symbol bindings.
 - **`request`:** Advanced, single-server raw LSP call. Managed synchronization and lifecycle methods are refused. It is not the normal navigation/checking path.
 
-Semantic queries use the first installed matching language-server recipe.
+Code navigation uses the first installed matching language-server recipe.
 
 | Files | Servers in preference order |
 |---|---|
@@ -77,9 +80,15 @@ Semantic queries use the first installed matching language-server recipe.
 
 Other recipes cover TOML (Tombi), Go, Bash, Dockerfile, Typst, Makefile, YAML, JSON, HTML, CSS, Vue, and Tailwind. See [recipes](src/language-service/discovery/recipes.ts) for commands and limitations.
 
+## Check RDF syntax
+
+Pass a `.ttl`, `.shapes.ttl`, `.rq` or `.sparql` file to `diagnostics` and inspect the `rdflib` provider. When the Turtle parser supplies no location, the finding points to the beginning of the file. Use the remote-memory MCP to evaluate a query or apply a set of shapes to named facts. [Graph calls and examples](../remote-memory/README.md#verify-or-retrieve-a-graph)
+
 ## Install and verify
 
 The dotfiles [Pixi manifest](../../../.pixi/manifests/pixi-global.toml) owns the `lsp` environment. From the dotfiles root, `./bootstrap.sh --full` copies that manifest and installs/updates optional environments, **along with its other bootstrap effects**. For an already synchronized live manifest, `pixi global update lsp` updates only this environment. The MCP itself never installs tools.
+
+For RDF syntax diagnostics, set up the [shared uv runtime](../README.md#rdf-runtime). For an ontology replay, use the [worked SPARQL and SHACL checks](../../skills/project-foundation/references/domain-ontology.md#check-an-inference).
 
 Run `bin/mcp-lsp` with the intended project as its working directory, or use the existing harness configuration. Bun and the installed executables must be on PATH. Sessions expire automatically and close with the MCP process; no discover/start/stop ceremony is needed.
 
@@ -91,4 +100,4 @@ From this package, `bun run test` runs the regression/E2E checks and `bun run ch
 
 Maintainers: [tools](src/protocol/tools/) adapt MCP calls, [language-service](src/language-service/) owns LSP discovery/sessions, [quality](src/quality/) runs native checks, and [workspace](src/workspace/) owns paths and edits. The [shared startup guard](../README.md#startup-coordination) and the existing executable launch path are unchanged.
 
-The [delivery board](docs/product/board.md) tracks navigation changes against the [roadmap](docs/product/roadmap.md). [LSP-01](docs/product/changes/agent-code-navigation.md) records the approved scope and verification results.
+The [delivery board](docs/product/board.md) tracks package changes. See [LSP-01](docs/product/changes/agent-code-navigation.md) for navigation and [LSP-02](docs/product/changes/rdf-checks.md) for RDF diagnostics and the graph tool handoff.
