@@ -90,20 +90,6 @@
   //      "CKEY_API_KEY",
   //    ],
   //    "models": {
-  //      "forbiddengun/glm": {
-  //        "capabilities": {
-  //          "input": [
-  //            "text",
-  //          ],
-  //          "output": [
-  //            "text",
-  //          ]
-  //        },
-  //        "limit": {
-  //          "context": 1000000,
-  //          "output": 131072,
-  //        },
-  //      },
   //      "forbiddengun/deepseek": {
   //        "capabilities": {
   //          "input": [
@@ -116,20 +102,6 @@
   //        "limit": {
   //          "context": 1000000,
   //          "output": 384000,
-  //        },
-  //      },
-  //      "forbiddengun/qwen": {
-  //        "capabilities": {
-  //          "input": [
-  //            "text",
-  //          ],
-  //          "output": [
-  //            "text",
-  //          ]
-  //        },
-  //        "limit": {
-  //          "context": 1000000,
-  //          "output": 64000,
   //        },
   //      },
   //    },

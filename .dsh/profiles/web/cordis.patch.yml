@@ -88,25 +88,6 @@
             maxTokens: 384000
             input:
               - text
-          - id: forbiddengun/glm
-            name: CKey GLM
-            contextWindow: 1000000
-            maxTokens: 131072
-            input:
-              - text
-          - id: forbiddengun/qwen
-            name: CKey Qwen
-            contextWindow: 1000000
-            maxTokens: 64000
-            input:
-              - text
-          - id: forbiddengun/gemini
-            name: CKey Gemini
-            contextWindow: 1048576
-            maxTokens: 65536
-            input:
-              - text
-              - image
 - id: subagent-model-selection-settings
   name: "@deepseek-ai/dsh-tool-subagent/model-selection-settings"
   config:
@@ -126,12 +107,6 @@
         model: openrouter/free
       - provider: ckey
         model: forbiddengun/deepseek
-      - provider: ckey
-        model: forbiddengun/glm
-      - provider: ckey
-        model: forbiddengun/qwen
-      - provider: ckey
-        model: forbiddengun/gemini
 - id: subagent
   name: "@deepseek-ai/dsh-subagent"
   config:

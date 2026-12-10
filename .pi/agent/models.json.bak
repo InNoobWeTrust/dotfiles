@@ -8,28 +8,12 @@
       "api": "openai-responses",
       "models": [
         {
-          "id": "forbiddengun/glm",
-          "name": "CKey GLM",
-          "reasoning": true,
-          "input": ["text"],
-          "contextWindow": 1000000,
-          "maxTokens": 131072
-        },
-        {
           "id": "forbiddengun/deepseek",
           "name": "CKey DeepSeek",
           "reasoning": true,
           "input": ["text"],
           "contextWindow": 1000000,
           "maxTokens": 384000
-        },
-        {
-          "id": "forbiddengun/qwen",
-          "name": "CKey Qwen",
-          "reasoning": true,
-          "input": ["text"],
-          "contextWindow": 1000000,
-          "maxTokens": 64000
         }
       ]
     }

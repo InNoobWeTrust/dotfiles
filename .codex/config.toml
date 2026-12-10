@@ -1,4 +1,4 @@
-#model = "forbiddengun/qwen"
+#model = "forbiddengun/deepseek"
 #model_provider = "ckey"
 
 # Native command isolation; escalation requires an explicit user decision.
