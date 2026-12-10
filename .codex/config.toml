@@ -5,8 +5,9 @@
 sandbox_mode = "workspace-write"
 approval_policy = "on-request"
 allow_login_shell = true
-model = "gpt-6.2-astra"
-model_reasoning_effort = "max"
+model = "gpt-6.2-sol"
+model_reasoning_effort = "xhigh"
+service_tier = "default"
 
 [sandbox_workspace_write]
 network_access = true
@@ -53,3 +54,6 @@ args = []
 [mcp_servers.lsp]
 command = "mcp-lsp"
 args = []
+
+[notice]
+hide_rate_limit_model_nudge = true

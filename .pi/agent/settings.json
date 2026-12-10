@@ -1,6 +1,6 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
-  "lastChangelogVersion": "1.8.0",
+  "lastChangelogVersion": "1.9.0",
   "packages": [
     "npm:@kkkiio/pi-web-ui",
     "npm:@tintinweb/pi-subagents"
@@ -25,7 +25,7 @@
   "tuiMode": "fullscreen",
   "fullscreenExitOutput": "transcript",
   "theme": "system",
-  "hideThinkingBlock": false,
+  "hideThinkingBlock": true,
   "enabledModels": [
     "openrouter/openrouter/auto",
     "openrouter/openrouter/auto-code",
@@ -53,7 +53,6 @@
     "openrouter/~openai/gpt-mini-latest",
     "openrouter/~openai/gpt-sol-latest",
     "openrouter/~openai/gpt-terra-latest",
-    "openrouter/baidu/ernie-5.5-flash-preview:free",
     "openrouter/google/gemma-4-26b-a4b-it:free",
     "openrouter/google/gemma-4-31b-it:free",
     "openrouter/liquid/lfm-3-1.7b:free",
@@ -61,7 +60,7 @@
     "openrouter/nvidia/nemotron-3-ultra-550b-a55b:free",
     "openrouter/nvidia/nemotron-3.5-lightning:free",
     "openrouter/nvidia/nemotron-3.5-super-vl:free",
-    "openrouter/particle-ai/particle-1:free",
+    "openrouter/meta/muse-ember-1.1:free",
     "openrouter/~recursive/flint-latest:free",
     "radius/recursive/flint",
     "github-copilot/mai-code-2-flash",
@@ -73,8 +72,8 @@
     "openrouter/recursive/flint-v1.1:free",
     "openrouter/z-ai/glm-4.7-flash"
   ],
-  "defaultProvider": "radius",
-  "defaultModel": "recursive/flint",
+  "defaultProvider": "openrouter",
+  "defaultModel": "openrouter/auto",
   "defaultTools": [
     "+codemode",
     "+grep"
