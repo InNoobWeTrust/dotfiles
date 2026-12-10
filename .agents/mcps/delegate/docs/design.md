@@ -117,9 +117,21 @@ can make an executable selectable.
 | AGY | Clean `/usage` exit with a percentage from 0% to 100% in stdout and no authentication prompt; labels and layout are ignored |
 | Claude | `auth status` JSON explicitly says `loggedIn: true` |
 | Codex | `login status` reports the recognized signed-in state; custom-provider proof remains limited |
-| OpenCode V2 | Private API GETs join an inspectable integration connection to a non-disabled provider and an enabled, non-deprecated model |
+| OpenCode V2 | API GETs use the same native service discovery for the integration, provider and model catalog. Readiness requires an inspectable connection, a non-disabled provider and an enabled, non-deprecated model. |
 | Pi | A successful `--list-models --offline --no-extensions --no-mcp` probe produces the native six-column header and at least one model row; stderr warnings do not veto readiness |
 | Other registry IDs | No proven automatic inspector; safe, harness-specific unknown reason, no model probe |
+
+**OpenCode discovery correction (approved).** The service-discovery catalog listed the
+free DeepSeek and MiMo models while a standalone model inspection returned an empty
+catalog. Both models answered when invoked as standalone archived workers. Use the
+same native service discovery for all three metadata endpoints. Worker execution
+continues to use the archived standalone process.
+
+The [readiness regression](../tests/readiness.test.ts) recreates an empty standalone
+model catalog and expects the shared probe to find the usable selector. From a fresh
+Delegate connection in the affected setup, `delegate_status` should list OpenCode,
+`delegate_models` should return the explicit free selector, and a bounded
+`delegate_run` should be able to use it.
 
 **Fail closed:** A timeout, truncated output, missing required evidence, or failed
 refresh cannot retain selectable stale readiness. Reasons are

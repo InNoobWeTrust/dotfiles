@@ -315,6 +315,8 @@ describe("inspectReadiness", () => {
               ]),
             )
           case 3: {
+            // OpenCode's standalone inspection can return a successful empty catalog.
+            if (args.includes("--standalone")) return exited(response([]))
             const largeMetadata = "x".repeat(300_000)
             return exited(
               response([
@@ -356,7 +358,7 @@ describe("inspectReadiness", () => {
       expect(calls.map((call) => call.args)).toEqual([
         ["api", "get", "/api/integration", "--log-level", "none"],
         ["api", "get", "/api/provider", "--log-level", "none"],
-        ["api", "get", "/api/model", "--standalone", "--log-level", "none"],
+        ["api", "get", "/api/model", "--log-level", "none"],
       ])
       expect(calls.map((call) => call.options.wallTimeMs)).toEqual([8_000, 5_000, 2_000])
       for (const call of calls) {

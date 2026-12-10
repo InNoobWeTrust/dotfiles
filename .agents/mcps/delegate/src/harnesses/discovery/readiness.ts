@@ -147,12 +147,9 @@ export async function inspectOpenCodeEvidence(
   const inspect = async (): Promise<OpenCodeEvidence | null> => {
     const probe = createProbe(executable, options)
     const arrays: unknown[][] = []
+    // Read integration, provider, and model state through the same service discovery.
     for (const endpoint of ["integration", "provider", "model"]) {
-      // A private model query drains large stdout; the first two reuse service discovery.
-      const args = ["api", "get", `/api/${endpoint}`]
-      if (endpoint === "model") args.push("--standalone")
-      args.push("--log-level", "none")
-      const run = await probe(args)
+      const run = await probe(["api", "get", `/api/${endpoint}`, "--log-level", "none"])
       const data = run ? parseDataArray(run) : null
       if (!data) return null
       arrays.push(data)
