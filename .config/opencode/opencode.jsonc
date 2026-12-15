@@ -246,4 +246,12 @@
     //"@bybrawe/opencode-loop@latest",
     //"@daytona/opencode@latest",
   ],
+  "agents": {
+    "general": {
+      "model": "opencode/deepseek-v4.1-flash-free#max"
+    },
+    "explore": {
+      "model": "opencode-go/muse-ember-1.1-free#xhigh"
+    }
+  },
 }

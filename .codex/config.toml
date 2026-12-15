@@ -5,9 +5,9 @@
 sandbox_mode = "workspace-write"
 approval_policy = "on-request"
 allow_login_shell = true
-model = "gpt-6.2-sol"
-model_reasoning_effort = "xhigh"
-service_tier = "default"
+model = "gpt-6.3-astra"
+model_reasoning_effort = "persistent"
+service_tier = "fast"
 
 [sandbox_workspace_write]
 network_access = true

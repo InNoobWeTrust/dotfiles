@@ -8,7 +8,7 @@ metadata:
 
 | Reader contract | Scope |
 |---|---|
-| **Audience** | Maintainers of the [agent profiles](../../agents/) |
+| **Audience** | Maintainers of [OpenCode profiles](../../../.config/opencode/agents/) and [Pi profiles](../../../.pi/agent/agents/). See the [profile maintenance guide](../quality-tooling/agent-maintenance.md). |
 | **Purpose** | Keep task-selection descriptions grounded in local outcomes, practitioner experience and benchmark evidence |
 | **Boundary** | Routing guidance and local direction-eligibility policy, not universal rankings, model-access verification or permission enforcement |
 

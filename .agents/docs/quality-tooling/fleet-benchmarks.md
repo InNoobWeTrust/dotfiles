@@ -1,16 +1,16 @@
 # Fleet Benchmark Evidence
 
-> **Who this is for:** maintainers of the agent fleet in `.agents/agents/` — reviewing a routing decision, adding or retiring an agent, or checking whether a model still earns its place.
+This guide helps maintainers check the evidence behind the [OpenCode](../../../.config/opencode/agents/) and [Pi](../../../.pi/agent/agents/) profiles. See [Maintaining agent definitions](./agent-maintenance.md) for the fields and availability rules each harness uses.
 
-Each agent file in `.agents/agents/` states only that agent's **role boundary**; descriptions carry no scores, prices or plan details, so dispatching a task never needs a benchmark lookup. The **evidence** behind those boundaries lives here, in the repository, outside the skills — a skill is reused and shared, while this record describes one fleet's configuration.
+Keep scores, prices and plan details in this repository’s fleet record. Each profile describes when to choose the agent so callers can dispatch a task without a benchmark lookup.
 
 ## Data
 
-[`fleet-benchmarks.csv`](./fleet-benchmarks.csv) — one row per agent file, including retired agents.
+[`fleet-benchmarks.csv`](./fleet-benchmarks.csv) records a model route once when both harnesses use the same filename and model. It also retains retired routes.
 
 | Column | Meaning |
 |---|---|
-| `agent_file` | File under `.agents/agents/` that routes to the model |
+| `agent_file` | Profile filename in the OpenCode directory, the Pi directory or both |
 | `model_id` | Model identifier the agent points at |
 | `provider_route` | Provider serving the model |
 | `status` | `active` or `removed` |
@@ -34,5 +34,5 @@ Each agent file in `.agents/agents/` states only that agent's **role boundary**;
 
 1. Re-check only the rows for models that changed; leave untouched rows and their `evidence_date` alone.
 2. Record the exact checkpoint, benchmark version and source date next to each number, and mark missing metrics `unknown` rather than inferring them.
-3. Add a row for every agent file added or removed, and keep retired rows with `status: removed` plus the reason.
+3. Add a row for each new profile and model pairing. If one harness drops a profile, check the other directory before marking the route `removed`. Keep the row and record the reason when the last copy is retired.
 4. Keep the record in the repository, not inside a skill: the catalog describes one deployment, while skills stay portable and self-contained.
