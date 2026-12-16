@@ -187,8 +187,8 @@ The worker infers diagnosis and loads its principles from the catalog. An option
 
 When a session is assigned to a permanent `task_id` + `role_id` pair, first load applicable mandatory guidance and safety rules, then the memory storage protocol and resolve `MEMORY_DIR`, before reading any task source. The following task reads and restoration precede substantive work:
 
-1. Read own role record: `tasks/<task-id>/roles/<role-id>.md` in the resolved `MEMORY_DIR`.
-2. Read the task record and role roster: `tasks/<task-id>/task.md`.
+1. Read own role record: `TASK_DIR/roles/<role-id>.md`, where `TASK_DIR=MEMORY_DIR` is the resolved task root.
+2. Read the task record and role roster: `TASK_DIR/task.md`.
 3. Read the current approved plan.
 4. Confirm identity (matching `task_id` + `role_id`), validate scope against the approved plan, and restore prior knowledge from checkpoints.
 

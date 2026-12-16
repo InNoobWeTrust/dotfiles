@@ -14,7 +14,7 @@ metadata:
 
 Use when asked to “check periodically,” “monitor this job,” “check again in a minute,” or “remind me to check.” Applies to multiplexer workloads and distributed queues such as Slurm. Monitoring observes work; it does not authorize cancelling, resubmitting, or changing it.
 
-**Periodic checks are scheduled work, not something to remember.** Use ordinary `sleep` and existing status tools through native command execution; no custom scheduler or LLM timer worker is required.
+**Periodic checks are scheduled work, not something to remember.** Prefer the harness's native wait or notifying background interface; use a bounded `sleep` only when that is the supported fallback. Use existing status tools; no custom scheduler or LLM timer worker is required.
 
 For owned-worker retry/doom-loop stops, use the separate [Worker Health Supervision](worker-health.md) contract. Read-only monitoring alone still grants no cancellation authority.
 
@@ -38,7 +38,7 @@ Discover actual tool capabilities: notification delivery, retained output/exit s
 
 For every command, including native background commands, use a compatible sandbox or explicitly scoped approved native execution. Inspect denials; never retry unrestricted or raise resource budgets without permission. Bound each check and protect secrets and user processes. Background notification does not waive isolation. Delegate only when the check itself needs substantive reasoning, following [Subagent Dispatch](../SKILL.md) and its worker contract; keep the waiting in a command, not the worker. Timers are not permission to move the actual workload out of its multiplexer or queue.
 
-**Bounds:** at most one outstanding timer per target; bound total monitoring concurrency and individual command/worker duration under existing resource policies. Set an explicit timeout covering the sleep **plus** status-query and launch overhead; a background tool's unlimited default is not acceptable, but the timeout must also comfortably exceed the expected duration of the watched work (generous ceiling, not a minimal value). If the interval exceeds an available execution budget, use bounded synchronous wait chunks or a verified permitted delay mechanism; do not silently raise budgets. Neither commands nor workers may recurse, launch replacements, or run an indefinite loop.
+**Bounds:** at most one outstanding timer per target; bound total monitoring concurrency and individual command/worker duration under existing resource policies. Set an explicit timeout for the bounded sleep/check command, covering the sleep **plus** status-query and launch overhead; a background tool's unlimited default is not acceptable. The check-command timeout need not cover the watched workload's total expected duration: long-running jobs continue independently, and the owner rearms a new bounded check when needed. If the interval exceeds an available execution budget, use bounded synchronous wait chunks or a verified permitted delay mechanism; do not silently raise budgets. Neither commands nor workers may recurse, launch replacements, or run an indefinite loop.
 
 ## 3. Consume, report, and rearm
 

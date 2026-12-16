@@ -42,6 +42,8 @@ The branch augments Phases 1–7 and their written-design gates; it does not byp
 
 **Default to Standard.** Scale down to Quick only when ALL Quick criteria are met (see reference).
 
+**Early test-flight overlay:** Standard/Deep work may inspect one primary flow before the full feature is production-ready after the normal human-approved stack/layout receipt covers the bounded scratch implementation (or that receipt already includes it). Record the known screen inventory and label the selected slice versus deferred screens; complete the relevant Phases 1–5 for that slice, including applicable states, responsive behavior, accessibility, and visual tokens. This authorizes only the bounded, disposable test flight. It cannot be published, treated as a production baseline, or used to claim completion of deferred screens. Promotion requires the normal full-inventory/full-state production gates.
+
 **Design system default**: For projects without an established design system or committed DESIGN.md tokens, IBM Carbon (White theme, `@carbon/react`) is the ready-made starting default — no framework/library comparison tournament unless dedicated brand, platform, or styling requirements exist. Load `references/carbon.md` at Phase 5 to apply. Carbon is React-primary; verify framework and peer-dependency compatibility before adopting.
 
 For redesigns or polish of existing UI, perform a brief visual audit as part of Phase 3 context gathering — check for generic colors, poor spacing, token violations, and a11y failures.
@@ -72,7 +74,7 @@ For redesigns or polish of existing UI, perform a brief visual audit as part of 
 4. Build screen inventory — every view/screen the feature needs
 5. Write to `UX-SPEC.md` § User Journey, § User Flow, § Screen Inventory
 
-**GATE**: Journey map + flow diagram + screen inventory must be written before proceeding.
+**GATE**: Journey map + flow diagram + screen inventory must be written before proceeding. Under the early test-flight overlay, the inventory names every currently known screen, selects the test-flow slice, and labels every other screen deferred rather than claiming it is designed.
 
 ---
 
@@ -90,7 +92,7 @@ For each screen in the inventory:
 
 For redesigns: audit existing UI here — identify token violations, spacing issues, a11y failures.
 
-**GATE**: Layout descriptions, written responsive behavior at desktop/tablet/mobile breakpoints, and SVG wireframes for all non-trivial screens must be written to `UX-SPEC.md` § Layout before proceeding.
+**GATE**: Layout descriptions, written responsive behavior at desktop/tablet/mobile breakpoints, and SVG wireframes for all non-trivial screens must be written to `UX-SPEC.md` § Layout before production implementation. The early test-flight overlay permits only its selected slice to be complete at this stage; deferred screens stay visibly labelled and cannot be promoted from the partial spec.
 
 ---
 
@@ -104,13 +106,15 @@ For redesigns: audit existing UI here — identify token violations, spacing iss
 4. Document error recovery UX and empty state content
 5. Write to `UX-SPEC.md` § State Matrix
 
-**GATE**: State matrix for all interactive components must be written before proceeding.
+**GATE**: State matrix for all interactive components must be written before production implementation. For an early test flight, complete every state applicable to components in the selected slice and label the remaining components deferred; do not report the full inventory as designed.
 
 ---
 
 ## Phase 5 — Visual Design
 
 **Purpose**: Define the visual identity — colors, typography, spacing, motion.
+
+Before mapping tokens, capture supplied visual references as **positive** attributes to preserve, **negative** examples or treatments to avoid, palette/proportion/motion-pacing cues, and source/rights bounds. Distinguish the editable source from the rendered appearance; do not infer visual fidelity from source code alone.
 
 ### 5a. DESIGN.md Check
 
@@ -147,13 +151,13 @@ Write to `UX-SPEC.md` § Visual Design.
 
 **Purpose**: Write code that faithfully implements the written specs.
 
-**PREREQUISITE**: `UX-SPEC.md` must exist with Phases 1–5 sections populated.
+**PREREQUISITE (production)**: `UX-SPEC.md` must exist with Phases 1–5 populated for the full authorized inventory. **PREREQUISITE (early test flight)**: the selected slice's Phases 1–5 must be populated, the known inventory must identify deferred screens, and the work must be labelled scratch/disposable rather than production-ready.
 
-1. **Read UX-SPEC.md** as the source of truth — all sections
+1. **Read UX-SPEC.md** as the source of truth — the complete production scope or the explicitly selected test-flight slice
 2. **Check existing components** — search project component tree before writing new HTML
-3. **Use an authorized implementation capability** with the project source, approved `UX-SPEC.md` (Phases 1–5), acceptance criteria, writable scope, and test/evidence requirements as inputs. It returns production-ready changes and verification results. If no authorized implementation owner or required source access is available, stop before code; do not bypass the written-design gate.
+3. **Use an authorized implementation capability** with the project source, approved `UX-SPEC.md`, acceptance criteria, writable scope, and test/evidence requirements as inputs. For a test flight, bind the handoff to the selected slice, disposable destination and promotion gate; do not describe it as production-ready. If no authorized implementation owner or required source access is available, stop before code; do not bypass the written-design gate.
 4. **Token compliance** — zero hardcoded hex colors or arbitrary px values; all styling references DESIGN.md tokens or CSS variables
-5. **State exhaustion** — implement ALL states from the State Matrix
+5. **State exhaustion** — implement all states in the approved State Matrix for the current production scope or test-flight slice
 6. **Accessibility by default**:
    - Semantic HTML (`<button>`, `<nav>`, `<main>`, `<article>`)
    - ARIA labels and roles where semantic HTML is insufficient
@@ -162,7 +166,7 @@ Write to `UX-SPEC.md` § Visual Design.
    - `prefers-reduced-motion` respected
    - Touch targets ≥ 44×44px
 7. **Responsive implementation** — test at breakpoints specified in Layout section
-8. **Output policy** — deliver full production-ready files, no placeholders
+8. **Output policy** — production deliveries contain full files and no placeholders for the approved inventory; an early test flight contains an explicitly disposable inspectable artifact plus the KEEP / ADJUST (one bounded delta) / DISCARD result and is never presented as a production deliverable
 
 ---
 
@@ -176,7 +180,8 @@ Write to `UX-SPEC.md` § Visual Design.
 4. **DESIGN.md lint** (if applicable): use `npx @google/design.md lint DESIGN.md` only when the package is already available or package resolution is authorized; otherwise review the tokens/references manually against `references/design-md-spec.md` and report automated lint as unverified. Do not install dependencies without authorization.
 5. **Accessibility check** — contrast ratios, keyboard nav, ARIA attributes, focus management
 6. **Responsive check** — verify layout at specified breakpoints
-7. **Produce verification report** — pass/fail per checklist item
+7. **Rendered inspection** — inspect actual screenshots or frames at the agreed viewports when an authorized viewer/browser capability exists; source/spec checks alone cannot clear visual appearance. Otherwise report visual inspection `UNVERIFIED` and preserve the missing check.
+8. **Produce verification report** — pass/fail/unverified per checklist item; separate technical/spec compliance, craft/taste judgment and any human/audience evidence
 
 For Deep track: use a capable browser-QA executor for the agreed journeys, browsers, viewports, states, and artifacts; provide the completed `UX-SPEC.md` and acceptance criteria as inputs and require observed results with screenshots/traces as applicable. Preserve requested browser evidence. If no authorized executor or required browser capability exists, mark live verification blocked/unverified rather than claiming a pass or downgrading the coverage.
 
@@ -185,7 +190,7 @@ For Deep track: use a capable browser-QA executor for the agreed journeys, brows
 ## Stop Conditions
 
 - **Ambiguous requirements**: If Discovery interview reveals fundamental ambiguity, STOP and clarify with user before proceeding
-- **No design spec**: Do NOT write UI code if UX-SPEC.md doesn't exist or relevant sections are empty
+- **No design spec for the attempted scope**: Do NOT write UI code if UX-SPEC.md does not exist or the production scope (or explicitly selected test-flight slice) lacks the relevant populated sections
 - **Accessibility violation**: Do not ship UI that fails WCAG AA — halt and fix
 - **Tech stack conflict**: If changes would introduce a conflicting CSS methodology, STOP and ask
 - **Scope creep**: If a request implies redesign beyond original scope, confirm with user
@@ -199,7 +204,7 @@ For Deep track: use a capable browser-QA executor for the agreed journeys, brows
 - [ ] Layout defined — `UX-SPEC.md` § Layout written with SVG wireframes for all non-trivial screens at desktop, tablet, and mobile breakpoints (Standard/Deep)
 - [ ] State matrix filled — UX-SPEC.md § State Matrix written (Standard/Deep)
 - [ ] Visual design established — DESIGN.md check + taste sliders + tokens mapped
-- [ ] Implementation: full production-ready code, all states, all breakpoints
+- [ ] Implementation: full production-ready code, all states and all breakpoints for production; or one labelled disposable test-flight slice with its bounded promotion decision
 - [ ] All colors/spacing/typography trace to tokens — zero hardcoded values
 - [ ] WCAG AA contrast verified, keyboard nav works, ARIA complete
 - [ ] Verification checklist completed — pass/fail per item
@@ -208,7 +213,7 @@ For Deep track: use a capable browser-QA executor for the agreed journeys, brows
 
 | Temptation | Why Wrong | Correct Path |
 |---|---|---|
-| Jump to code after reading requirements | Produces UI that drifts from intent — no written spec to anchor against | Complete Phases 1–5, write UX-SPEC.md, THEN code |
+| Jump to code after reading requirements | Produces UI that drifts from intent — no written spec to anchor against | Complete Phases 1–5 for the production scope, or all required design gates for one explicitly disposable test-flight slice, then code within that bound |
 | Skip Discovery ("requirements are clear") | Every ambiguity becomes an ad-hoc decision conflicting with user intent | Explain observed context, terms, and consequences first, then ask only unresolved questions (at most 3–5 from the bank); write findings to file |
 | Design only the happy path | Users spend 80% of time in edge states (loading, error, empty) | Fill 10-State Matrix before coding |
 | Pick colors/fonts before understanding user journey | Visual decisions without UX context produce pretty but unusable UI | Journey → Layout → States → THEN Visual |

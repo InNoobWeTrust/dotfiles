@@ -30,7 +30,7 @@ Do **not** trigger on:
 When a task's `accepted_by_user` is recorded as `true`, a dedicated fresh consolidator for that task may be recruited:
 
 - **Trigger**: recorded user acceptance event on the specific task + an explicit consolidation request. Not machine PASS, not agent TASK_COMPLETE, not automatic.
-- **Scope**: that task's role captures (`tasks/<task-id>/roles/<role-id>.md`) and its request/plan context. No global memory scan; no cross-task loading.
+- **Scope**: that task's role captures (`TASK_DIR/roles/<role-id>.md`) and its request/plan context. No global memory scan; no cross-task loading.
 - **Default: report-only.** The consolidator reads role captures, extracts and scores candidates, and returns a report. It does not write to long-term, flip `consolidated` markers, archive, evict, or touch Git.
 - **Apply/markers/archive/eviction**: each requires a subsequent explicit human approval after the report, following the normal approval gates in §Phase 3 and §Phase 4 of this document.
 - **Replacement consolidators** restore their own role checkpoint first before running.
@@ -181,8 +181,8 @@ When the user explicitly requests a pre-commit checkpoint:
 
 1. Coverage check: if no active short-term entry covers the commit's workstream, run a Capture (`hierarchy-and-storage.md` §Capture mode) before running the cycle — there is nothing to consolidate from a conversation that was never recorded. Capture procedure: look for an active (non-`done`) short-term entry for the current branch/workstream; if absent or stale, run `SKILL.md` Capture mode and write a self-contained short-term entry (goal, status, decisions, next steps, blockers).
 2. **Default to subagent consolidation**: delegate to a subagent using §Subagent consolidation above. The subagent runs the report-only form of Phases 1–4 and returns a report.
-3. If subagent delegation is unavailable, run the same analytical pass in the main agent. This may take a minute; tell the user.
-4. Run the report-only form of Phases 1–4 and return the report for user approval before any writes. Approval-gated apply work may happen immediately after approval or in a follow-up apply pass.
+3. If subagent delegation is unavailable, report the limitation and ask whether to proceed in-agent or defer. Do not silently substitute the main agent.
+4. After using the requested subagent path or receiving explicit approval for in-agent fallback, run the report-only form of Phases 1–4 and return the report for user approval before any writes. Approval-gated apply work may happen immediately after approval or in a follow-up apply pass.
 5. Show the eviction proposal from Phase 4 but do **not** block the commit on eviction. Eviction can defer to the next dream cycle.
 6. If any long-term files were changed during an approved apply pass, include them in the commit **only if the user asked to include memory changes**. Do not silently stage `.agents/memories/**`.
 

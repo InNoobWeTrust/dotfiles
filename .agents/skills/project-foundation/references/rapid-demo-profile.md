@@ -48,7 +48,7 @@ Attach this compact receipt to the existing Active Milestone Packet / architectu
 - Intentional omissions: [bounded deferrals that preserve invariants]
 - Tool-specific assumptions / limits: [selected-tool constraints and avoid-when check]
 - Production checkpoint trigger: [first applicable graduation trigger, owner, and decision point]
-- Trajectory: [select exactly one: KEEP | ADJUST | ADVANCE | STOP | REDIRECT] — per the canonical phased-delivery rule
+- Trajectory: [select exactly one: KEEP | ADJUST (one bounded delta) | ADVANCE | STOP | REDIRECT | DISCARD] — per the canonical phased-delivery rule
 ```
 
 ## Graduation checkpoint

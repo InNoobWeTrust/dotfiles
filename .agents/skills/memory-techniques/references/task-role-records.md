@@ -4,7 +4,7 @@ Canonical schema for task records, role records, session-binding contracts, and 
 
 ---
 
-## Task record (`tasks/<task-id>/task.md`)
+## Task record (`TASK_DIR/task.md`)
 
 ```yaml
 ---
@@ -31,7 +31,7 @@ Primary owns the roster and event log. Roles write only their own role record; t
 
 ---
 
-## Role record (`tasks/<task-id>/roles/<role-id>.md`)
+## Role record (`TASK_DIR/roles/<role-id>.md`)
 
 ```yaml
 ---

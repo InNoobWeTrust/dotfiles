@@ -1,6 +1,6 @@
 ---
 metadata:
-  revised: "2026-10-09"
+  revised: "2026-12-17"
   lifecycle: "Prototype"
   review-task: "Validate on the first 1–2 real deliveries: mode respected; technical choices resolved without unnecessary user stops; bounded jobs canceled/cleaned; current multi-perspective evidence obtained; handoff understandable; feedback resumes safely."
   aci-pass: |-
@@ -66,7 +66,7 @@ Use agent-owned names/labels for services and resources. Every start needs a cle
 3. Dispatch bounded tasks through an available dispatch capability under the main skill's bounded-handoff contract; serialize dependent tasks and overlapping writes. Record returned evidence, not raw transcripts.
 4. Run the applicable evaluator against the **current artifact**; save proof atomically. Associate state with contract revision and an artifact digest/precise changed-file revision, check IDs, observed environment, and evidence receipts. The controller—not the generic template—binds these fields and validates freshness.
 5. Classify PASS/FAIL/UNVERIFIED and update state/progress/checkpoint. No evidence does not mean no errors.
-6. Use feedback to KEEP, ADJUST, ADVANCE, or STOP. Renew a targeted review round only for an evidence-backed revised approach; keep the outcome and hard invariants fixed.
+6. Use feedback to KEEP, ADJUST (one bounded delta), ADVANCE, STOP, DISCARD, or REDIRECT. `DISCARD` closes the current approach without carrying its downstream artifacts forward; `REDIRECT` revises the route while retaining the outcome and hard invariants. Renew a targeted review round only for an evidence-backed revised approach.
 
 HITL pauses at agreed checkpoints. Autonomous delivery proceeds with safe in-scope choices without asking; AFK writes durable state. A job timeout ends that job, then permits safe diagnosis; it does not create a global deadline or authorize larger resource budgets.
 

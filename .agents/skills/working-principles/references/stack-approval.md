@@ -1,8 +1,8 @@
 ---
 metadata:
-  updated: "2026-10-28"
-  review-after: "1–2 real uses or 2027-01-28"
-  maintenance-review: "Prototype. Source/desk checks do not prove future agent obedience; review after 1–2 real uses."
+  updated: "2026-12-17"
+  review-after: "1–2 real uses or 2027-03-31"
+  maintenance-review: "Prototype. Source/desk checks do not prove future agent obedience; validate concise approval reuse and scratch-to-production promotion after 1–2 real uses."
 ---
 
 # Human stack approval
@@ -59,6 +59,12 @@ A tiny standard-library/native-tool fix or Markdown-only edit can use one concis
 researched no-new-dependencies proposal. Do not manufacture a license matrix for
 vacuous choices. Standard libraries are legitimate reuse; third-party dependencies
 are not compulsory. Selection is not installation or external-effect permission.
+
+After the applicable stack/layout approval is recorded, it may include a bounded
+scratch-only spike or look-dev test. Name its disposable output location, prohibited
+effects, evidence question and promotion gate. It remains outside production until
+its structure, contracts and normal verification pass; reuse the existing approval
+only while provider, layout and scope remain unchanged.
 
 Wait for **one explicit user approval** covering the stack, applicable source
 layout and custom exceptions. Incorporate requested adjustments before proceeding.

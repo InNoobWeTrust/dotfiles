@@ -31,6 +31,7 @@ docs/research/INDEX.md        ← you are here
 | [Open Code Review](./open-code-review/open-code-review.md) | Alibaba OCR hybrid architecture (deterministic gates + LLM), AACR-Bench, 1/9 token reduction | Adapting code review precision, anti-context-bleed, and bundling |
 | [→ architecture & mechanics (leaf)](./open-code-review/details/architecture-and-mechanics.md) | 6-gate filter, sliding window matcher, memory zones, rule resolution | Deep implementation mechanics of OCR |
 | [Four-level thinking roadmap](./four-level-thinking-roadmap/four-level-thinking-roadmap.md) | Complete 12-module catalog from `oFbxDwJyXWk` + verified 10-skill gap audit ([PDF](./four-level-thinking-roadmap/four-level-thinking-roadmap.pdf)) | Reviewing all video techniques before planning multi-skill updates |
+| [xQc agent workflows](./xqc-agent-workflows/xqc-agent-workflows.md) | Conditional small-slice, multimodal, visible-proof, parallelism and discard lessons; source limits and prototype governance adaptations | Improving creative or multi-agent work without treating stream spectacle as productivity evidence |
 
 ## Promotion rules
 

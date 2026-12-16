@@ -46,6 +46,8 @@ only when all Quick criteria below hold. Preserve the existing phase gates.
 
 **Phases used**: All 7 phases
 
+**Optional early test flight**: When one flow can answer a consequential layout, interaction, or comprehension question, complete Phases 1–5 for that explicitly named slice after inventorying known screens and marking deferred ones. Apply the normal accessibility, responsive, state, token, stack and approval gates to the slice. Keep the implementation scratch-only and non-shippable; promote to production only after the remaining inventory and states pass their normal written-design gates.
+
 **The agent should default to Standard unless Quick criteria are clearly met.**
 
 ### Deep Track

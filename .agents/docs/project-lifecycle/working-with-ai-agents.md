@@ -84,13 +84,13 @@ The AI should ask only unresolved questions whose answers would change the outco
 
 ### Memory: Context Continuity Across Sessions
 
-When a coding session ends and the task will continue later, a **short-term memory entry** saves the current state so the next session can resume without re-explaining everything. When enough short-term entries accumulate — or when a git commit is about to close the day — a **dream cycle** consolidates the useful ones into **long-term memory** and proposes stale entries for eviction. Session checkpoints are just one kind of short-term entry.
+When a coding session ends and the task will continue later, a scoped **short-term memory entry** can save the current state so the next session resumes without re-explaining everything. Session checkpoints are one kind of short-term entry. A **dream cycle** is a separate, report-first Consolidate procedure: it runs only after an explicit user consolidation request, never merely because a capture occurred, context grew, a limit was approached, or a Git commit is pending.
 
 **What a short-term entry contains (self-contained so the next session can act):**
 - Current goal and status
 - Key decisions made (and why) — mark `(finalised)` or `(fluid)`
 - Files touched (with paths)
-- Verification state (what tests passed, what's pending)
+- Verification state (what passed, what remains unverified)
 - Known blockers
 - Next actions (prioritized)
 - Open questions for the user
@@ -102,13 +102,12 @@ When a coding session ends and the task will continue later, a **short-term memo
 - The user signals end of session or device switch
 
 **When to run a dream cycle (Consolidate mode):**
-- The user explicitly asks ("consolidate memory", "dream cycle")
-- A git commit is about to be made and short-term entries are unconsolidated
-- Long-term size limits are approaching and eviction candidates need scoring
+- The user explicitly asks (for example, "consolidate memory" or "dream cycle")
+- Accepted-task consolidation still requires that explicit request and a fresh report-only consolidator when delegation is available
 
-**Long-term is size-limited.** Growth happens only through consolidation, and eviction is always a scored proposal the human approves — never a silent delete. Corrections are append-only and user-owned.
+Size or age pressure is reported for later human review; it does not authorize automatic consolidation, eviction, or archive. Long-term writes, marker changes, and eviction remain separate approval steps. Corrections are append-only and user-owned.
 
-**Memory location:** Inside a git repo, memory lives under `<project-root>/.agents/memories/` with `short-term/` and `long-term/` subdirectories plus an `archive/` for evicted long-term entries. Outside a repo, it falls back to `~/.agents/memories/`. Full layout, frontmatter templates, dream-cycle phases, scoring function, and eviction protocol live in the `memory-techniques` skill (`.agents/skills/memory-techniques/`).
+**Memory location is resolved by scope, not guessed from Git status.** The agent names the mode and selected `MEMORY_DIR` before persistence. Reusable versioned project knowledge may live in `.agents/memories/`; sensitive task, session and coordination state belongs in the selected external scope, never in a silent fallback directory. `~/.agents/memories/` is not a universal fallback. Full routing, frontmatter templates, dream-cycle phases, scoring and approval boundaries live in the [memory-techniques skill](../../skills/memory-techniques/SKILL.md).
 
 **Progressive-disclosure meta-pattern.** The same short-term-leaf ↔ long-term-index shape applies to docs (`docs/README.md` + section indexes → `docs/**/detail-*.md`) and code (module `index.ts` / `__init__.py` / `mod.rs` → individual files). The `memory-techniques` skill's Structure mode applies it to any docs directory or source module on request.
 

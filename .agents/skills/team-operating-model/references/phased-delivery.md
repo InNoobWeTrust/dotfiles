@@ -93,7 +93,7 @@ The product board answers “what is happening to C17?” The session board trac
 4. **Calibrate:** Separate must-ship, may-defer, and never-defer requirements.
 5. **Slice:** Choose the thinnest usable end-to-end outcome; see [Slicing](slicing.md).
 6. **Deliver:** Implement, verify against prior criteria, review and correct.
-7. **Learn:** Record observed gaps and decide KEEP, ADJUST, ADVANCE, STOP or REDIRECT.
+7. **Learn:** Record observed gaps and decide KEEP, ADJUST (one bounded delta), ADVANCE, STOP, REDIRECT or DISCARD. `DISCARD` closes the branch; it does not silently retain downstream work.
 
 Never defer evidence-backed core outcomes, safety/privacy/security obligations,
 data integrity, legal constraints, recovery promises or approved public contracts.

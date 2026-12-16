@@ -32,9 +32,11 @@ Before drawing, capture at least:
 - source content or findings to visualize
 - required panels, callouts, or comparisons
 - output requirements (`svg`, `png`, `jpeg`, or source-only fallback)
+- positive references to preserve and negative references or treatments to avoid
+- palette, proportions, pacing/reading order, source/rights bounds, and any approved asset anchors
 - for quantitative claims: source attribution plus upstream confidence / claim ceiling when available
 
-If these are missing, ask for them or explicitly mark assumptions.
+If these are missing, ask for them or explicitly mark assumptions. Keep editable/source material distinct from rendered appearance.
 
 ## Operating flow
 
@@ -42,8 +44,8 @@ If these are missing, ask for them or explicitly mark assumptions.
 2. Convert raw content into a storyboard: what must be seen first, second, and third.
 3. Choose a [layout](layout-methodologies.md) that expresses the sequence or comparison.
 4. Apply [visual grammar](visual-grammar.md) to establish hierarchy.
-5. Draft the illustration structure with minimal decorative noise; produce SVG when the environment supports it, otherwise deliver a structural illustration spec suitable for SVG handoff.
-6. Run [visual QA](visual-qa-checklist.md) at the intended viewing size.
+5. Draft one focal structure or keyframe with minimal decorative noise; produce SVG when the environment supports it, otherwise deliver a structural illustration spec suitable for SVG handoff. Inspect it, then decide **KEEP**, **ADJUST (one bounded delta)**, or **DISCARD** before expanding the full composition.
+6. Run [visual QA](visual-qa-checklist.md) on the actual rendered/exported artifact at the intended viewing size. If no authorized viewer is available, report visual inspection `UNVERIFIED` rather than inferring appearance from source or a successful export.
 7. Follow the [export and embedding checks](export-and-embedding.md). Return the editable source, requested export, alt text and any placement or caveat notes.
 
 ## Hard rules

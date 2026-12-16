@@ -1,5 +1,7 @@
 # Visual QA Checklist
 
+Run this checklist against the actual rendered/exported artifact at its intended viewing size; source inspection alone does not clear rendered visual QA. Record the source/export revision and viewing medium. If an authorized image-capable viewer is unavailable, mark visual inspection `UNVERIFIED`. These checks establish the listed craft/spec claims, not audience taste or comprehension.
+
 ## Intent
 
 - [ ] The illustration communicates one primary thesis; if it is a comparison panel, the key contrast is still obvious.
