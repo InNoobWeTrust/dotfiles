@@ -60,6 +60,10 @@ Direction-eligible delegated planner/architect → **separate** reviewer `pragma
 
 Delegated reviewer/auditor/scanner findings are claims, not facts: independent reviewer `findings-skeptic` checks evidence/context/severity; `pragmatic-triage` challenges defensive complexity when proposed. Present only verified findings at calibrated severity; filter false positives before acting.
 
+### Simplification and Local Minimum (Cross-Cutting)
+
+Material design or implementation complexity → reviewer [simplification pass](reviewer/references/simplification-pass.md): a separate simplifier proposes concrete cuts with requirement/behavior evidence; a separate judge accepts the local minimum, requests one correction, escalates an ambiguity or stops blocked. The implementer/author cannot be either role; declared tests and gates are never weakened. The judge decision closes the simplification outcome, not user acceptance.
+
 ### Strategic Human Interaction (Cross-Cutting)
 
 `investigation`, `research-discovery` or any domain owner → the strategic interaction route in `decision-methods` **only when interdependent human responses materially affect the outcome**. Supply observations/rival causes or candidate changes; use its short path before optional deep patterns. It owns choice/information/incentive reconstruction, response traces and rule comparisons; return evidence-labelled hypotheses, options, distributional effects, disconfirmers and unknowns **to the same owner**, which retains workflow, values, evidence gates and authority. No automatic panel, recursion, outreach or implementation. Decision consultation is not strategic analysis. `working-principles` selects this method via its catalog; its incentives-and-constraints reference remains the physical/contingent/value-context bridge, not a competing operational method.
@@ -72,7 +76,11 @@ Use the code exploration route in `investigation` to locate unfamiliar behavior.
 
 ### Feature Implementation
 
-Shallow research until active decision/slice/non-deferrable boundaries are clear → settle consequential behavior/trust/state/consumer contracts and the [structure plan](code-craft/references/structure-standard.md) (direction-eligible route or user) → `code-craft` verifies one active test-flight slice with structure gates → user locks behavior → independent `reviewer` maintainability assessment → mandatory cleanup of structural findings in footprint → warranted contract review → evidence/feedback. Use milestone packets and canonical feedback decisions only for phased delivery; reviewer feedback can return to feature planning.
+Shallow research until active decision/slice/non-deferrable boundaries are clear → settle consequential behavior/trust/state/consumer contracts and the [structure plan](code-craft/references/structure-standard.md) (direction-eligible route or user) → when material complexity is added, simplification pass on the design before first source write (see Design → Simplify → Implement for the protocol) → `code-craft` verifies one active test-flight slice with structure gates → user locks behavior → independent `reviewer` maintainability assessment → mandatory cleanup of structural findings in footprint → warranted contract review → evidence/feedback. Use milestone packets and canonical feedback decisions only for phased delivery; reviewer feedback can return to feature planning.
+
+### Design → Simplify → Implement
+
+Settle the design → reviewer simplification pass on the design (concrete cuts, author response, independent judge) → `code-craft` materializes the approved design → after lock, the same pass may prune within the footprint. The simplifier and judge are separate agents; missing independence or evidence blocks the pass, not unrelated work.
 
 ### Test Flight → Lock → Assess → Mandatory Cleanup
 
@@ -195,3 +203,4 @@ Review lenses check the source principles; they do not rerun the originating wor
 | `investment-memo` | `investment-assessment`, finance perspectives — rails/regime/role/class-fit/sizing |
 | `pragmatic-triage` | Ostrich algorithm, YAGNI, probability × impact — filter unjustified complexity before deeper challenge |
 | `findings-skeptic` | Requirement-derived criteria, disconfirmers, agreement-bias research — false positives and severity calibration |
+| `simplification pass` | Reviewer Ostrich/pragmatic-triage, adversarial review, delivery loop patterns — concrete cuts and independent local-minimum judgment |

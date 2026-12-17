@@ -40,6 +40,8 @@ classifies each finding:
 | **Optional** | naming polish, extra extraction without a second consumer, stylistic preference within limits | Recorded; applied only with explicit approval |
 | **Defect** | correctness, safety, integrity, required compatibility | Normal repair workflow; never hidden as cleanup |
 
+For an adversarial pruning pass, dispatch an adversarial simplification pass (locked revision, footprint, lock/behavior checks). An existing independent assessor for the same footprint may be the simplifier and may reuse its own findings; it cannot judge them. Separate judge required. Missing independence or declared checks → simplification outcome pending; mandatory cleanup continues.
+
 ## 4. Clean up
 
 Cleanup of structural findings **inside the footprint** is part of the original task:

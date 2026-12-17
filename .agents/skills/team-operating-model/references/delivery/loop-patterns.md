@@ -65,6 +65,19 @@ This is prompt guidance, not runtime enforcement. After the first 1–2 real use
 record false positives, missed loops and recovery outcomes in the existing task
 record before proposing threshold changes; source walkthroughs do not prove efficacy.
 
+## Simplification loop accounting
+
+A simplification pass is one bounded outcome under this breaker. A judge
+`REQUEST_ONE_CORRECTION` is one substantive correction round; the author's response
+and re-evaluation complete that round. `ACCEPT_LOCAL_MINIMUM` stops the simplification
+outcome when requirements and declared checks pass and no material cut with a credible
+path remains; a zero-finding initial pass with all items KEEP and evidence satisfies
+this condition and counts as progress. After `REQUEST_ONE_CORRECTION`, a cycle that
+removes nothing and does not improve evidence is no progress for that outcome.
+`ESCALATE_AMBIGUITY` stops the affected outcome
+pending the requirement or authority owner; `STOP_BLOCKED` (judge decision) uses the
+stop mapping below. Optional refinements do not count as required progress.
+
 ## Unlimited aggregate iterations, bounded jobs
 
 ```text
@@ -116,6 +129,10 @@ while useful safe work remains:
 | Observation | Handling |
 |---|---|
 | All release gates PASS; final human acceptance pending | `STOP_SUCCESS` |
+| Judge accepts an acceptable local minimum | Stop the simplification outcome; continue normal delivery and release gates; not user acceptance |
+| Judge `STOP_BLOCKED`: missing required independence, evidence or declared checks | `STOP_NOT_VERIFIABLE` for the simplification outcome |
+| Judge `STOP_BLOCKED`: loop breaker triggers with no supported recovery | `STOP_OSCILLATION` for the simplification outcome |
+| Simplification would change a requirement or authority boundary | `STOP_INPUT_AMBIGUOUS` / `STOP_MANUAL_INTERVENTION` with the exact decision needed |
 | Missing user-only outcome or authority | `STOP_INPUT_AMBIGUOUS` / `STOP_MANUAL_INTERVENTION` |
 | Unsafe action or lost containment | `STOP_UNSAFE_ACTION` |
 | Broken evaluator without a safe authorized repair | `STOP_VERIFY_BROKEN` |

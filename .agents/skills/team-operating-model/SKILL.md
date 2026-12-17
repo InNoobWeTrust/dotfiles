@@ -81,6 +81,13 @@ to responsibility/dependency direction, shared contracts, orchestration and stat
 Primary recording or a compromise register alone does not satisfy this gate. Reuse a
 current revision's receipt; mechanical edits with no changed design are exempt.
 
+**Simplification challenge.** For a material design that adds complexity, obtain an adversarial simplification pass (inputs: original requirement/constraints, design revision, declared acceptance
+checks; output: judge decision receipt) before the first dependent write: a separate simplifier
+proposes concrete cuts and a separate judge accepts the local minimum, requests one correction,
+escalates an ambiguity, or stops blocked. The judge cannot be the design author or simplifier;
+missing independence or declared checks makes the pass pending. The receipt is design evidence,
+not implementation authority.
+
 The primary retains architecture stewardship across workers: maintain the bounded source-backed map, pass relevant structure/flow knowledge in handoffs, and verify combined placement, dependency deltas and human understandability at integration under that design-acceptance reference. Consequential architecture direction follows the eligibility gate.
 
 For software work, library/tool/API selections require the human stack gate (researched proposal presented, explicit user approval obtained, receipt recorded); the eligibility gate does not substitute for this human-owned approval. Local mechanics within the human-approved stack remain with the implementer. Keep the materialization contract in the existing plan/phase file (an existing approved file section suffices for an atomic patch): for each affected capability, record the selected library/tool/API, compatibility, accessible reference source, dependency-edit scope, justified exceptions, prohibited substitutions and actual reuse evidence. Carry its unit-relevant rows into worker handoffs, and revalidate changed choices on replacement/revision. Acceptance checks actual API use and behavior, not imports alone; workers report missing/incompatible choices rather than silently reverting to learned patterns.
@@ -91,6 +98,11 @@ No default total turn/time cap; quotas, costs, permissions, and job controls sti
 Apply the domain workflow; prove current outcomes and required independent reviews.
 Machine PASS is not release readiness; return ready for user acceptance, never accepted.
 Load [Procedure](references/delivery/procedure.md) before a verifier/controller/state or AFK.
+During authorized delivery, apply the same bounded pass when a slice adds material complexity;
+a judge `REQUEST_ONE_CORRECTION` counts as one correction round under the loop breaker;
+`ACCEPT_LOCAL_MINIMUM` closes the simplification outcome, not user acceptance;
+`ESCALATE_AMBIGUITY` returns the boundary question to its owner; and `STOP_BLOCKED` records
+the blocker and blocks the simplification outcome.
 
 ## 5. Checkpoint and close
 
@@ -128,3 +140,4 @@ At handoff, distinguish evidence from source inspection, worker reports and runt
 - [Subagent dispatch capability] — permitted launches and bounded handoffs; use an available dispatch interface or the handoff instructions in §2, and block the launch if neither exists
 - [Scoped memory/checkpoint capability] — storage and task-role record schema; use the selected store or this bundle's persistent-coordination records, and report an unwritable required scope
 - [Delivery](references/delivery.md) — ownership, evaluator–optimizer loop, release gates, and stops
+- [Adversarial simplification capability] — concrete cuts, independent judge, local-minimum receipt

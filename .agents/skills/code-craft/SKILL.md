@@ -87,6 +87,13 @@ is not authority for a custom or mock fallback.
   source write until its parent is approved. The primary does not author or self-review consequential
   levels. Implementers materialize the approved levels and stop on a conflict; if delegation or an
   independent reviewer is unavailable, report the level `INCOMPLETE` rather than proceeding solo.
+- **Simplification before code.** For a material design that adds complexity, obtain an
+  adversarial simplification pass (inputs: original requirement/constraints, design revision,
+  declared acceptance checks) before the first dependent source write: a separate simplifier
+  proposes concrete cuts, and a separate judge accepts the local minimum, requests one
+  correction, escalates an ambiguity, or stops blocked. The implementer cannot be the
+  simplifier or judge. Missing independence or declared checks makes the pass pending;
+  do not proceed as if it ran.
 - When current code may conflict with intent, apply [Code-intent fit](references/code-intent-fit.md)
   before choosing a patch, scoped refactor or escalation.
 - Server-shaped programs, including MCP servers, keep bootstrap/transport, routing,
@@ -121,7 +128,7 @@ is not authority for a custom or mock fallback.
 
 ## 3. Lock, assess, clean up
 
-After the user confirms the test-flight behavior, follow [lock, assessment and cleanup](references/cleanup-pass.md#2-lock). Protect the observable behavior before cleanup. The primary sends a separate assessor the working outcome, revision/files, evidence, shortcuts, stack receipt and authorized record destination. If the assessor is unavailable, report the assessment pending. Report library-free flags and reuse-policy deductions to the user immediately.
+After the user confirms the test-flight behavior, follow [lock, assessment and cleanup](references/cleanup-pass.md#2-lock). Protect the observable behavior before cleanup. The primary sends a separate assessor the working outcome, revision/files, evidence, shortcuts, stack receipt and authorized record destination. If the assessor is unavailable, report the assessment pending. Report library-free flags and reuse-policy deductions to the user immediately. For an adversarial pruning pass on the locked change, dispatch an adversarial simplification pass (inputs: locked revision, footprint, lock checks and declared behavior checks); an existing independent assessor for the same footprint may be the simplifier and may reuse its own findings, but cannot judge them; a separate judge is required. Missing independence or declared checks makes the simplification outcome pending; mandatory assessment and cleanup proceed independently.
 
 The lock authorizes behavior-preserving structural cleanup inside the footprint. Apply optional findings only with explicit approval, route defects to repair, and record outside debt for [bounded legacy batches](references/cleanup-pass.md#6-legacy-remediation-existing-projects). Workers return to the primary. Close each step with passing structure gates and lock checks and update the record. A new boundary or scope expansion returns to the primary; a completed step alone does not trigger reassessment.
 

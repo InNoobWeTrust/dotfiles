@@ -26,7 +26,7 @@
       "model": "opencode/deepseek-v4.1-flash-free#high"
     },
     "explore": {
-      "model": "opencode-go/muse-ember-1.1-free#xhigh"
+      "model": "opencode/muse-ember-1.1-free#high"
     }
   },
   "mcp": {
@@ -74,55 +74,55 @@
     },
   },
   "providers": {
-    "ckey": {
-      "name": "CKey",
-      "package": "@opencode/ai/providers/openai",
-      "settings": {
-        "baseURL": "https://api.xah.io/v1",
-        "apiKey": "{env:CKEY_API_KEY}",
-        "modelsDiscovery": {
-          "enabled": true,
-          "modelInfoFormat": "models.dev",
-          "models": {
-            "excludeRegex": [
-              "(?i)image",
-              "(?i)veo",
-              "(?i)seedance"
-            ]
-          }
-        },
-      },
-      "env": [
-        "CKEY_API_KEY",
-      ],
-      "models": {
-        "forbiddengun/deepseek": {
-          "capabilities": {
-            "input": [
-              "text",
-              "image",
-            ],
-            "output": [
-              "text",
-            ]
-          },
-          "limit": {
-            "context": 1000000,
-            "output": 384000,
-          },
-          "thinkingFormat": "deepseek",
-          "thinkingLevelMap": {
-            "off": null,
-            "minimal": "low",
-            "low": "low",
-            "medium": "medium",
-            "high": "high",
-            "xhigh": "high",
-            "max": "high"
-          },
-        },
-      },
-    },
+//    "ckey": {
+//      "name": "CKey",
+//      "package": "@opencode/ai/providers/openai",
+//      "settings": {
+//        "baseURL": "https://api.xah.io/v1",
+//        "apiKey": "{env:CKEY_API_KEY}",
+//        "modelsDiscovery": {
+//          "enabled": true,
+//          "modelInfoFormat": "models.dev",
+//          "models": {
+//            "excludeRegex": [
+//              "(?i)image",
+//              "(?i)veo",
+//              "(?i)seedance"
+//            ]
+//          }
+//        },
+//      },
+//      "env": [
+//        "CKEY_API_KEY",
+//      ],
+//      "models": {
+//        "forbiddengun/deepseek": {
+//          "capabilities": {
+//            "input": [
+//              "text",
+//              "image",
+//            ],
+//            "output": [
+//              "text",
+//            ]
+//          },
+//          "limit": {
+//            "context": 1000000,
+//            "output": 384000,
+//          },
+//          "thinkingFormat": "deepseek",
+//          "thinkingLevelMap": {
+//            "off": null,
+//            "minimal": "low",
+//            "low": "low",
+//            "medium": "medium",
+//            "high": "high",
+//            "xhigh": "high",
+//            "max": "high"
+//          },
+//        },
+//      },
+//    },
   },
   "permissions": [
     {

@@ -52,6 +52,34 @@ For each skill in the declared audit scope, answer:
 | new-skill | Prototype | 2 invocations | N/A | Yes | OK | Move to Hardening |
 ```
 
+### Phase B2-Sim — Scenario/Result Simulation
+
+**Visible/inspectable-proof discipline**: this phase establishes what actually happens, not what the prose suggests should happen. It is not a productivity or benchmark claim.
+
+Derive scenarios from original requirements and known risks **before** running them.
+For skills with routing, procedural or role claims, include at least:
+
+| Scenario type | Purpose |
+|---|---|
+| Normal case | Representative success path |
+| No-op / minimal case | Input that triggers the skill with nothing to do (e.g., a pass with zero findings) |
+| Behavior or authority violation | Crosses a declared boundary (e.g., author as judge, unproven cut not requesting a boundary change) |
+| Missing capability / failure path | Required role or declared check is unavailable |
+
+For before/after comparisons where a gain or loss is claimed, use the same task, inputs, authority and available capabilities in both runs.
+
+Where actual execution is feasible, run declared checks and capture command output, state and observable result; a prose description of expected behavior is not execution proof. Where only source or language-model simulation is possible:
+- Label it **source simulation**; it is not runtime adoption, independence or performance proof.
+- Do not simulate independent roles; if independence is required and unavailable, mark the relevant claim `UNVERIFIED`.
+- Note single-agent role limitations explicitly.
+
+For each scenario, record actual results separately from source-level conclusions:
+
+| Scenario | Actual result | Source/prose conclusion | Expected vs. actual | Evidence locator | Defect / false-positive | Confounders |
+|---|---|---|---|---|---|---|
+
+**A failing or unavailable actual-result check overrides a source-level PASS for the affected claim.** Actual outcomes can overturn prose-only conclusions; prioritize inspectable artifacts (command output, trace, state file) over walkthrough descriptions.
+
 ### Phase B3 — Monthly Failure Review
 
 Review AI output that needed significant human correction:

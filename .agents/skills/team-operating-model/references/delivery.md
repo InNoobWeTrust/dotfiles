@@ -2,7 +2,7 @@
 
 **Own the result, not the user's calendar.** Research → decide → build → evaluate → correct → deliver for human user acceptance. Bounds protect resources, scope, and safety; they are not an arbitrary number of turns before handing unfinished work back.
 
-This is an **evaluator–optimizer** loop. The optimizer proposes changes; evaluators score against declared outcome-linked criteria. A machine pass alone is not product readiness, and reviewer agreement alone is not proof.
+This is an **evaluator–optimizer** loop. The optimizer proposes changes; evaluators score against declared outcome-linked criteria. A machine pass alone is not product readiness, and reviewer agreement alone is not proof. When material complexity is present, the evaluator set must include an independent simplifier and judge: the simplifier proposes concrete cuts, and the judge decides the local minimum through an adversarial simplification pass. The judge is separate from the implementer and simplifier; a judge acceptance is not user acceptance.
 
 ## Mode and authority — before starting
 
@@ -54,11 +54,11 @@ loop: a compact intent/deviation/proof/decision handoff, source/code conflict ch
 and calibrated review without new permission or routine owner approvals.
 
 1. Capture the outcome and bounds. Before reframing or sharing the request, [preserve its original wording and redact sensitive values](delivery/procedure.md#1-frame-the-outcome-not-every-technical-choice). Distinguish user requirements from implementation mechanics. Consequential direction needs the eligible authority.
-2. Research consequential unknowns; record sources, alternatives, rationale, risks, and validation. Apply [Design acceptance](design-acceptance.md) to material cross-component designs regardless of author, settle consequential direction through the eligibility gate, then record the in-scope contract before implementers start. At integration, verify actual dependency direction and consumer wiring alongside behavior.
+2. Research consequential unknowns; record sources, alternatives, rationale, risks, and validation. Apply [Design acceptance](design-acceptance.md) to material cross-component designs regardless of author, settle consequential direction through the eligibility gate, then record the in-scope contract before implementers start. When the design adds material complexity, obtain the simplification challenge before the first dependent write. The simplification receipt is required release evidence when the pass triggered; N/A requires a source-backed skip reason (no material complexity, mechanical-only, or current receipt still covers the same revision). At integration, verify actual dependency direction and consumer wiring alongside behavior.
 3. Declare sourced acceptance criteria before the slice. Use the [decision and revision procedure](delivery/procedure.md#2-research-and-decide) for material changes and agreed human checkpoints. Keep failed criteria intact.
-4. Implement one bounded slice and run the required machine, integration and end-to-end checks in the authorized sandbox. Use the [release evaluation](delivery/procedure.md#7-release-evaluation) for independent user-perspective checks, reviewer selection and missing specialists.
+4. Implement one bounded slice and run the required machine, integration and end-to-end checks in the authorized sandbox. For a slice that adds material complexity, run one bounded simplification pass before handoff and apply the judge decision. Use the [release evaluation](delivery/procedure.md#7-release-evaluation) for independent user-perspective checks, reviewer selection and missing specialists.
 5. Classify evidence as PASS / FAIL / UNVERIFIED. Only retry grounded candidate failures. Diagnose broken verification or missing evidence before more optimizer changes.
-6. Update per-outcome attempt counts and verified progress across handoffs and self-revisions. Apply the [progress-based loop breaker](delivery/loop-patterns.md#progress-based-loop-breaker): interrupt after three consecutive no-progress attempts, five correction/review rounds on the same unresolved outcome, or a reopened blocker/rejected-state reversal. Diagnose and record an authorized bounded recovery before continuing; escalate if no supported safe path remains.
+6. Update per-outcome attempt counts and verified progress across handoffs and self-revisions. Apply the [progress-based loop breaker](delivery/loop-patterns.md#progress-based-loop-breaker): interrupt after three consecutive no-progress attempts, five correction/review rounds on the same unresolved outcome, or a reopened blocker/rejected-state reversal. A judge `REQUEST_ONE_CORRECTION` counts as one substantive correction round; `ACCEPT_LOCAL_MINIMUM` stops that outcome; `ESCALATE_AMBIGUITY` returns the requirement or authority question to its owner; and `STOP_BLOCKED` records the blocker and blocks the simplification outcome (maps to `STOP_NOT_VERIFIABLE` or `STOP_OSCILLATION`). Diagnose and record an authorized bounded recovery before continuing; escalate if no supported safe path remains.
 7. Release only when required evidence and independent reviews pass on the current artifact, docs are usable, and resources/scratch are cleaned up. Return an inspectable product, usage guide, acceptance steps, and honest limitations.
 8. Mark **ready for user acceptance**, not user accepted. Feedback opens another scoped loop.
 
@@ -77,6 +77,7 @@ Aggregate-limit stops apply only to configured limits. A job timeout can lead to
 - [ ] Mode, scope, authority, and per-job/resource controls established
 - [ ] Consequential choices researched and documented; user not made project manager
 - [ ] Outcome-linked evaluator criteria declared before changes
+- [ ] Material complexity challenged by an independent simplifier and judge decision recorded, or N/A with a source-backed skip reason (no material complexity, mechanical-only, or current receipt still covers this revision)
 - [ ] Current machine/E2E proof and independent user-perspective release evaluation recorded
 - [ ] Usage, limitations, and final user acceptance steps clearly presented
 - [ ] Checkpoint and cleanup known; success or explicit blocker reported
