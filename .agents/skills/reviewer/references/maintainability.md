@@ -24,8 +24,8 @@ proposal/human receipt and root engineering policy; unknown evidence stays unkno
 
 ## 1. Assess working code — report first
 
-Confirm the handoff identifies working behavior and evidence. Missing checks mean
-that behavior is unverified, not that the assessor should silently finish it.
+Confirm the handoff identifies working behavior and evidence.
+**Precondition:** assess only after behavior proof passes; missing, failing or unverified proof returns to the proof phase — do not silently finish it or polish code that may be discarded.
 Inspect the footprint and enough consumers to understand its effects. No code writes,
 installs, or nested delegation are authorized by this skill. RUN only checks
 explicitly allowed in the assignment; prefer the project's configured structure gates
@@ -95,6 +95,7 @@ update; do not trigger another assessment automatically.
 - Missing record destination/write permission: return the report and mark recording pending.
 - Missing lock evidence or stack receipt: no cleanup writes; read-only review may close gaps.
 - Safety or contract defect: escalate affected work; findings cannot waive it.
+- Complete failure: hand back to the primary, who runs the [revert interview](../../team-operating-model/references/delivery.md#revert-interview) and owns any design revisit. The assessor never negotiates requirement changes itself.
 
 Deliver a source-linked classified assessment, record location/status, blockers, the
 structural cleanup plan, and optional or out-of-footprint items. For cleanup, also

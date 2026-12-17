@@ -14,6 +14,8 @@ Trivial exception: &lt;10 lines, no structural impact → skip review rather tha
 
 Any in-context review must state its criteria and run a disconfirming check **before** judging the artifact; then verdict PASS/FAIL/UNVERIFIED with evidence. Criteria come from the artifact's own acceptance contract; a disconfirming check is one concrete attempt to break the finding (counter-example, alternate reading, or missing-evidence test) recorded alongside the verdict.
 
+Behavior-primary artifacts require behavior proof: actual executed checks, test output, logs, or browser/run evidence. An unexecuted reasoning walkthrough is a hypothesis and must be labeled as such; it cannot produce a behavior PASS. For text-primary artifacts (docs, prose, specs, skill files), editorial reading remains valid. Phase order and failure handling are defined in [Reviewer](../SKILL.md#phased-review).
+
 In research terms, Reviewer is the repo's **evaluator** half of an evaluator–optimizer loop. It must score against declared criteria, not vibe-check or rewrite the rubric after seeing the artifact.
 
 Apply [source-first, two-way review](core-review.md) within the existing review: judge requirements and source evidence before the author's explanation, check both unsupported outcomes and unjustified changes, then reconcile. Spend optional checks where a missed failure would matter most; never omit mandatory gates. Record the brief provisional verdict in the existing review response/checkpoint, not a new ledger. If the explanation was already seen, disclose that source-first isolation was unavailable rather than simulate it.
@@ -99,9 +101,11 @@ For reviewer selection and synthesis, use the [delegation framework](delegation/
 
 ## Direct mode — routing (load only matching lenses)
 
+**Behavior-primary artifacts:** the Phase-1 proof gate runs before any lens, including Quick; `behavior proof` is not a sub-reviewer lens, and a Quick pass is a behavior-phase verdict, not a both-phases PASS.
+
 | Artifact | Load (in order) |
 |---|---|
-| Code / PR | code-quality → design-rigor → adversarial → security → edge-case-hunter |
+| Code / PR | security → edge-case-hunter → code-quality → design-rigor → adversarial |
 | Web frontend feature / UI PR | black-box-qa → code-quality → design-rigor → adversarial → security |
 | Responsive / mobile UI | black-box-qa → editorial |
 | Accessibility audit | black-box-qa → editorial |

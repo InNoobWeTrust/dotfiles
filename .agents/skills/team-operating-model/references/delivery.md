@@ -64,6 +64,25 @@ and calibrated review without new permission or routine owner approvals.
 
 Default `REQUIRED_SUCCESS_STREAK=1`. Use two or more for known flaky checks. Substantial work requires an independent goal-alignment reviewer with the original user request or feedback.
 
+### Phased review loop
+
+For behavior-primary artifacts, review is phased; [Reviewer](../../reviewer/SKILL.md#phased-review) owns the phase protocol and the proof-before-maintainability order. Exit when the primary accepts both phases; apply the [progress-based loop breaker](delivery/loop-patterns.md#progress-based-loop-breaker) when rounds stop progressing. A breaker trip with no authorized recovery exits the patch loop into the mandatory revert interview below (`STOP_OSCILLATION` for repeated no-progress fixes, `STOP_NOT_VERIFIABLE` when proof cannot be produced); a requirement change is its own stop. Passing both phases makes the result ready for user acceptance, never user acceptance.
+
+### Revert interview
+
+On complete failure, stop patching and interview the human:
+
+1. Restate the original requirement and cumulative constraints.
+2. Show what was executed and observed, and name the failing layer:
+   requirement ambiguity, design choice, or implementation defect.
+3. Ask ONE decision at a time; record each decision in the task record.
+4. Resume from the decision, not from the abandoned patch.
+
+Never self-answer a requirement change—the human owns it. A requirement-change stop
+uses the existing stop codes (`STOP_INPUT_AMBIGUOUS` for requirement ambiguity,
+`STOP_MANUAL_INTERVENTION` for a human decision) and resumes only from the recorded
+decision; it is not release approval.
+
 ## Stop behavior
 
 Always record a stop reason and resumption state. `STOP_SUCCESS` means ready for user acceptance, never final human acceptance. Genuine blockers must be surfaced, not silently buried in docs.
