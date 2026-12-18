@@ -21,6 +21,8 @@ Progressive disclosure — load refs only when the phase needs them:
 | Phase 5, no existing design system | `references/carbon.md` |
 | Model output becomes live UI at runtime | `references/generative-ui.md` |
 | Using OpenUI Lang or `@openuidev/*` | `references/openui.md` |
+| Building a native Rust GUI app (desktop, mobile, web canvas) or choosing a Rust GUI stack | `references/rune.md` |
+| Choosing a non-Rust GUI stack that must render, inspect and drive headlessly | `references/headless-gui-loops.md` |
 
 ---
 
@@ -33,6 +35,15 @@ or **generative UI** (a model composes registered components at runtime). Code
 generation during development alone is not generative UI. For the latter, load
 `references/generative-ui.md`; for OpenUI also load `references/openui.md`.
 The branch augments Phases 1–7 and their written-design gates; it does not bypass them.
+
+Also select the platform/stack branch: for a native Rust GUI app (desktop, mobile or web canvas),
+read [`references/rune.md`](references/rune.md) before choosing widgets or a design system. It
+records where Rune fits (including its headless render/tree/script verification loop) and where it
+does not, such as terminal UIs and web DOM products. Terminal UIs are not Rune apps and keep the
+TUI stack. If the project is not Rust but needs a native GUI with agent-verifiable output, use
+[`references/headless-gui-loops.md`](references/headless-gui-loops.md); if it already has a GUI
+stack, keep that stack and read the reference only for its headless-testing loop. Web DOM work
+stays on the web stack.
 
 | Track | When | Phases |
 |---|---|---|
@@ -125,6 +136,13 @@ Before mapping tokens, capture supplied visual references as **positive** attrib
 | No `DESIGN.md` and project has UI | Offer to scaffold per `references/design-md-spec.md` |
 | No `DESIGN.md`, no existing design system, compatible framework | Default to Carbon White (load `references/carbon.md`); verify framework/peer compatibility first; offer DESIGN.md scaffold on top |
 
+For Rune apps, load `references/rune.md` before choosing a design system: `rune-kit` and Rune
+themes replace Carbon's React components, and the reference adapts the Phase 6
+token/accessibility and Phase 7 rendered-inspection gates to Rune's headless tooling. For other
+native GUI stacks, apply the Phase 5–7 adaptations in
+[`references/headless-gui-loops.md`](references/headless-gui-loops.md); Carbon's React components
+do not apply to them either.
+
 ### 5b. Taste Sliders (1–10)
 
 For a stock design system (including Carbon White), record the selected preset and retain its typography, colors, density and motion defaults. Do not run a bespoke taste/palette exercise unless dedicated requirements call for customization. The sliders below apply to that custom-design branch, not as overrides to the stock preset.
@@ -154,9 +172,9 @@ Write to `UX-SPEC.md` § Visual Design.
 **PREREQUISITE (production)**: `UX-SPEC.md` must exist with Phases 1–5 populated for the full authorized inventory. **PREREQUISITE (early test flight)**: the selected slice's Phases 1–5 must be populated, the known inventory must identify deferred screens, and the work must be labelled scratch/disposable rather than production-ready.
 
 1. **Read UX-SPEC.md** as the source of truth — the complete production scope or the explicitly selected test-flight slice
-2. **Check existing components** — search project component tree before writing new HTML
+2. **Check existing components** — search the project component tree before writing new markup or elements
 3. **Use an authorized implementation capability** with the project source, approved `UX-SPEC.md`, acceptance criteria, writable scope, and test/evidence requirements as inputs. For a test flight, bind the handoff to the selected slice, disposable destination and promotion gate; do not describe it as production-ready. If no authorized implementation owner or required source access is available, stop before code; do not bypass the written-design gate.
-4. **Token compliance** — zero hardcoded hex colors or arbitrary px values; all styling references DESIGN.md tokens or CSS variables
+4. **Token compliance** — zero hardcoded hex colors or arbitrary px values; all styling references DESIGN.md tokens or CSS variables (Rune apps: `Kit`/theme tokens instead of CSS variables)
 5. **State exhaustion** — implement all states in the approved State Matrix for the current production scope or test-flight slice
 6. **Accessibility by default**:
    - Semantic HTML (`<button>`, `<nav>`, `<main>`, `<article>`)
@@ -168,6 +186,8 @@ Write to `UX-SPEC.md` § Visual Design.
 7. **Responsive implementation** — test at breakpoints specified in Layout section
 8. **Output policy** — production deliveries contain full files and no placeholders for the approved inventory; an early test flight contains an explicitly disposable inspectable artifact plus the KEEP / ADJUST (one bounded delta) / DISCARD result and is never presented as a production deliverable
 
+For Rune apps, apply the Phase 6 adaptations in `references/rune.md`: `Kit`/theme tokens, Rune roles, labels and focus semantics in place of semantic HTML, and the same WCAG contrast and target-size checks.
+
 ---
 
 ## Phase 7 — Verify
@@ -178,12 +198,12 @@ Write to `UX-SPEC.md` § Visual Design.
 2. **Token compliance** — grep for hardcoded hex colors (`#[0-9a-fA-F]{3,8}`) and arbitrary px values in component files
 3. **State audit** — verify each state from the State Matrix is implemented
 4. **DESIGN.md lint** (if applicable): use `npx @google/design.md lint DESIGN.md` only when the package is already available or package resolution is authorized; otherwise review the tokens/references manually against `references/design-md-spec.md` and report automated lint as unverified. Do not install dependencies without authorization.
-5. **Accessibility check** — contrast ratios, keyboard nav, ARIA attributes, focus management
+5. **Accessibility check** — contrast ratios, keyboard nav, ARIA attributes, focus management (Rune apps: roles, labels and the accessibility tree)
 6. **Responsive check** — verify layout at specified breakpoints
-7. **Rendered inspection** — inspect actual screenshots or frames at the agreed viewports when an authorized viewer/browser capability exists; source/spec checks alone cannot clear visual appearance. Otherwise report visual inspection `UNVERIFIED` and preserve the missing check.
+7. **Rendered inspection** — inspect actual screenshots or frames at the agreed viewports when an authorized viewer/browser capability exists; source/spec checks alone cannot clear visual appearance. Otherwise report visual inspection `UNVERIFIED` and preserve the missing check. For Rune apps, use the headless `--snap`/`--tree`/`--script` loop from `references/rune.md`.
 8. **Produce verification report** — pass/fail/unverified per checklist item; separate technical/spec compliance, craft/taste judgment and any human/audience evidence
 
-For Deep track: use a capable browser-QA executor for the agreed journeys, browsers, viewports, states, and artifacts; provide the completed `UX-SPEC.md` and acceptance criteria as inputs and require observed results with screenshots/traces as applicable. Preserve requested browser evidence. If no authorized executor or required browser capability exists, mark live verification blocked/unverified rather than claiming a pass or downgrading the coverage.
+For Deep track: use a capable browser-QA executor for the agreed journeys, browsers, viewports, states, and artifacts; provide the completed `UX-SPEC.md` and acceptance criteria as inputs and require observed results with screenshots/traces as applicable. Preserve requested browser evidence. If no authorized executor or required browser capability exists, mark live verification blocked/unverified rather than claiming a pass or downgrading the coverage. For Rune apps, the headless Rune runner replaces the browser executor; reserve a real window for GPU-only effects.
 
 ---
 

@@ -65,6 +65,7 @@ Terminal applications vary in UX complexity. Distinguish between these five arch
 
 - **Full-Screen TUI:**
   - **Ratatui** (`ratatui`): Community fork and successor to `tui-rs`. Modular backend support (`crossterm`, `termion`), layout constraints, widget hierarchy, and high rendering performance.
+  - **Do not substitute Rune here:** Rune (`rune`) is a native GPU UI framework with no terminal host or ANSI backend. It is a strong Rust choice for desktop, mobile and web-canvas apps, but it cannot replace Ratatui for terminal UIs.
 - **Interactive Prompts:**
   - **inquire** (`inquire`): Modern, zero-flicker terminal prompts: text, select, multi-select, confirm, date, password, and autocompletion.
 - **CLI / Argument Parser:**

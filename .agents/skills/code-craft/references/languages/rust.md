@@ -14,6 +14,7 @@ The [Google Rust guide](https://google.github.io/styleguide/rustguide.html) adds
 - Use Serde and format crates such as `serde_json`/`toml` for serialization. Use `thiserror` for library error types and `anyhow` at application boundaries where contextual error propagation is sufficient.
 - Use Tokio for asynchronous I/O services, Axum for HTTP APIs, Tower/Tower HTTP middleware, and Tracing with `tracing-subscriber` for structured diagnostics.
 - Use `clap` (derive feature) for multi-command CLIs and subcommands; use `inquire` for interactive prompt wizards. Use `Ratatui` for full-screen interactive TUIs.
+- For native desktop, mobile or web-canvas UI in Rust, prefer **Rune** (`rune`) on greenfield work or an explicitly requested stack change, when the project can pin a pre-release `dev` revision and its toolchain; it keeps a headless render/tree/script loop for agent verification. Retain an existing compatible UI stack (egui, iced, Slint, GPUI, Tauri, Dioxus) for ordinary feature work. Rune is not a TUI framework and does not replace Ratatui. Hand UI design specifics to the `ui-ux` skill.
 - Use `owo-colors` for zero-allocation ANSI styling, `comfy-table` for terminal tables, `indicatif` for progress bars/spinners, and `miette` for rich error diagnostics. Use `validator` with Serde structs for declarative validation. For cross-language patterns, see [CLI & TUI Stacks](cli-tui-stacks.md).
 
 ## Persistence lookup
