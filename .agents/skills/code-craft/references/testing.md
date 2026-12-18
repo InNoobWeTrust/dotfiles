@@ -153,3 +153,30 @@ or specification mismatch returns to the primary instead of an unchanged retry
 loop. Claim blindness only when context/source access can actually be verified;
 otherwise label the independence limit. Missing runtime capability means
 UNVERIFIED, not a simulated pass or permission to install/bypass controls.
+
+## Observable feedback loops
+
+Use when the work produces output the agent can inspect, or when a long run must
+show it is still making progress. This complements direct execution; it does not
+replace the acceptance contract.
+
+1. **Declare the observable and the checker before iterating.** "The doorway is
+   passable", "the gear meshes", "the suite passes" beat "looks good". If no
+   checker exists, write the smallest one first.
+2. **Get a runnable baseline early.** Prefer the smallest artifact that produces
+   real output over a larger unfinished design; expand in stages once it runs.
+3. **Share the observation channel.** Feed the agent what a human would use:
+   screenshots, multi-angle renders, logs, test output, measurements, audio. Pair
+   each artifact with exact location or movement notes, not vague praise.
+4. **Change one thing, then re-observe.** Record what was tried and what changed;
+   do not stack speculative fixes on an uninspected result.
+5. **Add invariants for what eyes miss.** Unit scale, bounds and colliders,
+   front/back alignment, pixel or geometry diffs, resource limits.
+6. **Protect the source of truth.** Checkpoint before batch or destructive tool
+   runs; keep one writer per file; reconcile partial edits before retrying.
+7. **Separate self-report from proof.** "The model says it is done" is a
+   hypothesis. Accept only the checker's observed result; mark a missing check
+   UNVERIFIED.
+
+Stop after three consecutive attempts without progress, or when the budget is
+spent; return what is known and the next discriminating check.

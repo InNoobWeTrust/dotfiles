@@ -3,6 +3,7 @@ name: code-craft
 description: "Implement non-trivial changes, fixes, approved refactors and post-lock cleanup, or specify behavior and acceptance. Includes OpenSpec-style requirement deltas and spec sync. Excludes formatting and config-only edits."
 metadata:
   structure-revision: "2026-10-30: structure-first plan, structure standard with global defaults/project override, test-flight → lock → mandatory cleanup; replaced report-only deferral of structural findings."
+  feedback-loops-revision: "2026-12-18: added observable feedback-loop guidance to references/testing.md from delegated research; paired evaluation pending."
 ---
 
 # Code Craft
@@ -121,6 +122,9 @@ is not authority for a custom or mock fallback.
 - Use [Testing](references/testing.md) for meaningful checks and test persistence;
   prefer existing repository commands, exercise relevant failure paths, and never
   weaken existing tests or quality gates. Test-first is optional.
+- When the work has an output the agent can inspect (UI, render, 3D, audio, chart,
+  data shape), use the observable feedback loop in Testing. The model's self-report
+  is not a check.
 - **Run the structure gates** (or the standard's manual check, labelled manual) after
   edits and before handoff; include actual output. Fix observed defects and recheck.
 - Hand the slice to the user for test flight with shortcuts listed. A passing check

@@ -11,6 +11,24 @@ Keep delegated work productive without mistaking silence for failure. This polic
 - Budget the whole turn: startup, model/tool round trips, any authorized internal swarm coordination, and synthesis. Use the runner's documented default for substantive work unless evidence supports another limit; model speed alone does not justify a two-minute cap. Match prompt and outer-call budgets to the enforced deadline. An overly short caller deadline is a scheduling failure, not proof of a broken provider or stuck worker. Keep provider retry-wait limits separate from productive task runtime.
 - When periodic inspection is supported and permitted, follow [Periodic Progress Checks](periodic-checks.md): exact target, immediate observation, one owner and one real outstanding wake-up. Respect harness restrictions against proactive polling. Without a supported mechanism, say supervision is limited to enforced runtime bounds.
 
+## Long-run and persistent harnesses
+
+Deadline-driven or persistent modes change supervision, not authority.
+
+- **Budget the session, not the request.** Record whole-session wall time and
+  spend caps; a long deadline is a ceiling, not an expectation.
+- **Steering and retries can replay steps.** Log effectful call IDs durably and
+  keep external actions idempotent. Verify the effect after a retry.
+- **Liveness is not progress.** A streaming turn can die after a successful
+  response. Check artifacts, checkpoints or diffs, not status text or token
+  counters.
+- **One writer per file or worktree.** Reconcile partial edits before replacing
+  a worker.
+- **Stop at the usual no-progress signals.** Do not extend the budget because
+  retries are automatic.
+- **Review after the run.** Diff and test locally before accepting; assume the
+  run may have taken a shortcut to its stated goal.
+
 ## Detect evidence, not noise
 
 | Observation | Action |

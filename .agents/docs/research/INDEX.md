@@ -32,6 +32,7 @@ docs/research/INDEX.md        ← you are here
 | [→ architecture & mechanics (leaf)](./open-code-review/details/architecture-and-mechanics.md) | 6-gate filter, sliding window matcher, memory zones, rule resolution | Deep implementation mechanics of OCR |
 | [Four-level thinking roadmap](./four-level-thinking-roadmap/four-level-thinking-roadmap.md) | Complete 12-module catalog from `oFbxDwJyXWk` + verified 10-skill gap audit ([PDF](./four-level-thinking-roadmap/four-level-thinking-roadmap.pdf)) | Reviewing all video techniques before planning multi-skill updates |
 | [xQc agent workflows](./xqc-agent-workflows/xqc-agent-workflows.md) | Conditional small-slice, multimodal, visible-proof, parallelism and discard lessons; source limits and prototype governance adaptations | Improving creative or multi-agent work without treating stream spectacle as productivity evidence |
+| [GPT-6.3 Astra workflows](./gpt-63-astra-workflows/gpt-63-astra-workflows.md) | Viral-claim audit and collaboration patterns: 3D/game pipelines, multimodal experiments, persistent-mode supervision, verification habits; evidence labels and paired-eval plan | Deciding which Astra-inspired workflow lessons to test before promoting them into skills |
 
 ## Promotion rules
 

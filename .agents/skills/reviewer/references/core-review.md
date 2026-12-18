@@ -2,6 +2,7 @@
 metadata:
   prototype: "2026-10-21"
   review-after: "1–2 real uses"
+  claim-review-revision: "2026-12-18: added claim/evidence direction bullets; paired evaluation pending."
 ---
 
 # Source-first, two-way review
@@ -18,6 +19,8 @@ Then read the author's explanation and reconcile it against the source-based jud
 
 - **Request → result:** Which requested outcome remains unsupported, contradicted or untested where a check is required?
 - **Change → justification:** Which changed behavior or side effect lacks a requirement, necessary derived rationale or authorized safety purpose?
+- **Claim → evidence:** For a capability, demo or benchmark claim, require the primary artifact, the denominator and the mechanism. A result without released inputs, prompts or logs is UNVERIFIED, not PASS.
+- **Evidence → claim:** Check whether the demonstrated case supports the advertised generality. One synthetic clip, a top-N attempt or a single seed supports only that case.
 
 Necessary implementation details need not repeat the user's wording. Distinguish a justified helper/refactor from scope expansion; ask for missing justification rather than automatically rejecting every unmentioned line. Keep findings within the change's causal boundary, including affected consumers, without importing unrelated legacy defects. No traceability ledger is required.
 
