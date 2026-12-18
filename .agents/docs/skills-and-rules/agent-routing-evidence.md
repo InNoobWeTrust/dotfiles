@@ -1,6 +1,6 @@
 ---
 metadata:
-  reviewed: "2026-12-06"
+  reviewed: "2026-12-19"
   review-trigger: "Explicit user direction change; revise atomic task fit after meaningful local outcomes"
 ---
 
@@ -19,6 +19,7 @@ metadata:
 | GPT/Codex routes | Clear, atomic execution/materialization and factual verification against settled requirement docs and contracts; stop and return ambiguities or doc conflicts rather than inventing. Demoted from consequential decisions by operator policy | Operator policy (2026-12-06) after repeated local failures interpreting ambiguous intent, inventing requirements, and overriding requirement docs with poor choices; actual serving model governs aliases and hidden fallbacks |
 | Sonnet 4.6 | Settled-interface execution; source-faithful edits for a specified reader | Local failures and execution/planning anecdote; not inability to design |
 | MiMo / GLM Flash | MiMo discovery and implementation trials; GLM bounded screenshot-led implementation | One practitioner account and divergent benchmarks, not unconditional endorsement |
+| SubQ Savant 1.4 (both routes) | Clear, atomic execution first: planned multi-module patches, bounded fixes, test additions and scoped extraction, with the full relevant context and acceptance checks. Architecture, ambiguous diagnosis, whole-repo review and final review stay on another route | Operator direction (2026-12-19) plus one merged multi-commit PR and one practitioner thread; no coding benchmark or cost-per-correct measurement exists, so this is a priority preference, not a measured ranking. Long-context serving has reported stalls, so verify completion |
 | Less-evidenced routes | Extraction, comparisons, small checked trials | Conservative allocation, not evidence of inability; no comprehensive per-model survey |
 | Curated `ckey/*` family aliases | Family-level task fit; secondary bounded work under the current local preferences | Operator selects recent models within each corresponding family for price/performance; assess typical current-family behavior rather than require a fixed checkpoint. Individual-model scores are not measured alias averages |
 
@@ -49,6 +50,7 @@ These anecdotes are not controlled trials; harness, effort, context and task dif
 
 | Source | Observed experience | Routing implication and caveat |
 |---|---|---|
+| [X: SubQ Savant free use, 2026-12-18](https://x.com/yuhasbeentaken/status/2133889164021993770) | One user reports a week of 8+ hour daily agentic coding without a usage hit, low context rot over long sessions, and would staff it as dispatcher, lead, engineer and scout while reserving final review for a frontier model | Supports sustained free-tier use and long-session consistency as claims only; single unpaid opinion, no tasks or checks shown, route not identified, and it says nothing about correctness |
 | [HN: Laravel CRM rewrite, 2026-03-15](https://news.ycombinator.com/item?id=47392363) | Augment CLI user separates Sonnet 4.6 execution/speed from GPT planning/comprehension; API/spec-first paired work helped | Supports settled-contract execution, not equivalence to the Copilot harness |
 | [HN: four-model C++ review, 2026-10-17](https://news.ycombinator.com/item?id=50129977) | DeepSeek 4.1 and Sol models found different relevant defects; DeepSeek also raised an irrelevant issue; Sol 6.1 found more relevant issues in this example | Counterevidence to a universal DeepSeek review ranking; different serving setups and one codebase |
 | [HN: MiMo / GLM roles, 2026-10-08](https://news.ycombinator.com/item?id=50002919) | User settles on MiMo 2.6 Flash for discovery/research and GLM 5.3 Flash for implementation | Task-specific signal, not proof of either configured free endpoint's reliability |

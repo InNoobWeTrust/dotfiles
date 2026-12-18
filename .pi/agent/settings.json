@@ -72,7 +72,7 @@
     "opencode-go/deepseek-v4.1-flash-fast"
   ],
   "defaultProvider": "opencode-go",
-  "defaultModel": "deepseek-v4.1-flash",
+  "defaultModel": "subq-savant-1.4-free",
   "defaultTools": [
     "+codemode",
     "+grep"
