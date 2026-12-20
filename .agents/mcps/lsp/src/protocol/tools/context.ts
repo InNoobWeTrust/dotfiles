@@ -62,7 +62,8 @@ export function providerFailure(
   }
 }
 
-const missingServer = /^No (?:installed language server|language server recipe)/
+const missingExecutable = /^No installed language server/
+const missingRecipe = /^No language server recipe/
 const badArgument =
   /^(?:Language server '.*' is not installed|No language server session is warm yet|Several language server sessions are warm|No session is warm and no single server can be inferred)/
 
@@ -71,13 +72,18 @@ export function badArgumentError(cause: unknown): boolean {
   return badArgument.test(causeText(cause))
 }
 
-/** Missing server degrades to not-applicable; launch and capability failures stay errors. */
-export function lspFailure(cause: unknown): ProviderResult {
-  return providerFailure(
-    "lsp",
-    cause,
-    missingServer.test(causeText(cause)) ? "not-applicable" : "error",
-  )
+/** Missing executable is unavailable, no matching recipe is not-applicable; other failures are errors. */
+export function lspFailure(
+  cause: unknown,
+  missingStatus: ProviderStatus = "unavailable",
+): ProviderResult {
+  const text = causeText(cause)
+  const status = missingExecutable.test(text)
+    ? missingStatus
+    : missingRecipe.test(text)
+      ? "not-applicable"
+      : "error"
+  return providerFailure("lsp", cause, status)
 }
 
 /**

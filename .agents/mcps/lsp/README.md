@@ -18,6 +18,7 @@ scope: Read-only queries and diagnostics; explicit single-server rename and form
 | Follow code | `definition`, `references`, or `hover` with `file`, `line`, `character` |
 | Check a change | `diagnostics({file})` — language-server checks **and native lint** |
 | Find a symbol across the project | `workspace_symbols({query, file})` |
+| Inspect a Lean 4 proof state | `lean_goal({file, line, character})` — verbatim `$/lean/plainGoal` text and goals |
 | Apply a deliberate edit | `rename` or `format` — these **write files** |
 
 Paths are workspace-relative, or absolute inside the workspace. Positions are **1-based UTF-16** line/character coordinates. Files synchronize automatically; do not send `didOpen` or manage sessions yourself.
@@ -77,8 +78,17 @@ Code navigation uses the first installed matching language-server recipe.
 | Rust | `rust-glancer lsp`, then `rust-analyzer` |
 | Markdown | `marksman server` |
 | Python | `ty`, `pyrefly`, `pyright`, then `basedpyright` |
+| Lean 4 | `lake serve`, then `lean --server` |
 
 Other recipes cover TOML (Tombi), Go, Bash, Dockerfile, Typst, Makefile, YAML, JSON, HTML, CSS, Vue, and Tailwind. See [recipes](src/language-service/discovery/recipes.ts) for commands and limitations.
+
+## Lean 4 goals
+
+`lean_goal` reads the Lean 4 proof state at a 1-based UTF-16 position in a `.lean` file through the active language-server session. It sends `$/lean/plainGoal` and returns the usual one-element provider array with `data.rendered` and `data.goals` copied **verbatim** — no trimming, truncation or renamed goals. Set `term_goal: true` to also send `$/lean/plainTermGoal` and receive its raw result as `termGoal`.
+
+When the position has no goal, `data` is `{"rendered": null, "goals": [], "note": "No goal at this position."}` (or preserves an empty `rendered` string from the server). A missing Lean toolchain reports `unavailable`; a server failure reports `error` with the server message.
+
+The Lean recipe lists `lake serve` before `lean --server` as a preference order for discovery: it selects the first installed recipe and does not retry `lean --server` at runtime if a `lake` process starts and then fails. The project root is the nearest ancestor of the file containing `lakefile.toml`, `lakefile.lean`, or `lean-toolchain`, and the server launches there. The MCP never installs Lean; a toolchain must already be installed and on `PATH`.
 
 ## Check RDF syntax
 
@@ -90,7 +100,7 @@ The dotfiles [Pixi manifest](../../../.pixi/manifests/pixi-global.toml) owns the
 
 For RDF syntax diagnostics, set up the [shared uv runtime](../README.md#rdf-runtime). For an ontology replay, use the [worked SPARQL and SHACL checks](../../skills/project-foundation/references/domain-ontology.md#check-an-inference).
 
-Run `bin/mcp-lsp` with the intended project as its working directory, or use the existing harness configuration. Bun and the installed executables must be on PATH. Sessions expire automatically and close with the MCP process; no discover/start/stop ceremony is needed.
+Run `bin/mcp-lsp` with the intended project as its working directory, or use the existing harness configuration. Bun and the installed executables must be on PATH. Lean 4 support uses an already installed Lean toolchain (`lake` or `lean`); the MCP never installs it. Sessions expire automatically and close with the MCP process; no discover/start/stop ceremony is needed.
 
 Pixi's shared `lsp` environment exposes the TypeScript 7 compiler as `tsgo` and installs Marksman. On x86-64 Linux, `./bootstrap.sh --full` also installs Rust Glancer from the `trim21-pkgs` channel into `lsp-x86_64`. With a synchronized live manifest, `pixi global update lsp-x86_64` updates that environment alone. Put Pixi's bin directory before any other Rust Glancer installation on the harness PATH. On other platforms the MCP can use a separately installed Rust Glancer or rust-analyzer.
 

@@ -210,6 +210,30 @@ connection.onRequest("textDocument/diagnostic", () => {
     ],
   }
 })
+connection.onRequest("$/lean/plainGoal", (params: { textDocument?: { uri?: string } }) => {
+  calls.push("leanGoal")
+  if (!initialized) throw new Error("missing initialized")
+  if (typeof options.cwdFile === "string") writeFileSync(options.cwdFile, process.cwd())
+  const uri = params?.textDocument?.uri
+  const name = typeof uri === "string" ? fileURLToPath(uri) : ""
+  if (options.leanGoal === "error" || name.endsWith("GoalError.lean"))
+    throw new Error("lean goal server failure")
+  if (options.leanGoal === "null" || name.endsWith("GoalNone.lean")) return null
+  if (options.leanGoal === "empty" || name.endsWith("GoalEmpty.lean"))
+    return { rendered: "", goals: [] }
+  return {
+    rendered: "case ⊢ True :\n  trivial",
+    goals: ["case ⊢ True", "trivial"],
+  }
+})
+connection.onRequest("$/lean/plainTermGoal", () => {
+  calls.push("leanTermGoal")
+  if (!initialized) throw new Error("missing initialized")
+  return {
+    rendered: "term: True",
+    range: { start: { line: 0, character: 0 }, end: { line: 0, character: 4 } },
+  }
+})
 connection.onRequest("textDocument/completion", () => [])
 connection.onRequest("completionItem/resolve", (params) => params)
 connection.onRequest("shutdown", () => (options.stubborn ? new Promise(() => {}) : null))

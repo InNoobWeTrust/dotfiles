@@ -1,5 +1,15 @@
 import assert from "node:assert/strict"
-import { access, chmod, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises"
+import {
+  access,
+  chmod,
+  mkdir,
+  mkdtemp,
+  readFile,
+  realpath,
+  rm,
+  symlink,
+  writeFile,
+} from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join, resolve } from "node:path"
 import { pathToFileURL } from "node:url"
@@ -7,12 +17,15 @@ import { Client } from "@modelcontextprotocol/sdk@1/client/index.js"
 import { StdioClientTransport } from "@modelcontextprotocol/sdk@1/client/stdio.js"
 import { discover } from "../src/language-service/discovery/discovery.ts"
 import { recipeLanguages, recipes } from "../src/language-service/discovery/recipes.ts"
+import { detectProjectRoot } from "../src/language-service/discovery/roots.ts"
 
 const workspace = await mkdtemp(join(tmpdir(), "lsp-mcp-e2e-"))
 const projectBin = join(workspace, ".venv/bin")
 const globalBin = join(workspace, "global-bin")
+const noLeanBin = join(workspace, "no-lean-bin")
 await mkdir(projectBin, { recursive: true })
 await mkdir(globalBin)
+await mkdir(noLeanBin)
 await mkdir(join(workspace, ".git"))
 const fixture = resolve(import.meta.dir, "fake-lsp.ts")
 const entrypoint = resolve(import.meta.dir, "../bin/mcp-lsp")
@@ -22,6 +35,7 @@ const staticTools = [
   "diagnostics",
   "format",
   "hover",
+  "lean_goal",
   "references",
   "rename",
   "request",
@@ -83,12 +97,18 @@ await launcher(globalBin, "vue-language-server", {
   expectArgs: ["--stdio"],
   env: { renameFileOps: true, supports: { references: false } },
 })
+await launcher(globalBin, "lake", {
+  expectArgs: ["serve"],
+  env: { cwdFile: join(workspace, "lake.cwd") },
+  pidFile: "lake.pid",
+})
 // The launcher is a POSIX sh shim over Bun: keep the hermetic PATH functional
 // by adding exactly the executables the shim needs before it execs the server.
 for (const name of ["dirname", "env", "bun"]) {
   const resolved = Bun.which(name)
   assert(resolved, `${name} must be resolvable for the launcher shim`)
   await symlink(resolved, join(globalBin, name))
+  await symlink(resolved, join(noLeanBin, name))
 }
 const transports: StdioClientTransport[] = []
 async function cleanup() {
@@ -137,6 +157,7 @@ const semanticTools = new Set([
   "symbols",
   "workspace_symbols",
   "diagnostics",
+  "lean_goal",
 ])
 
 // Keep every original digest assertion below, but validate the new wire envelope
@@ -216,7 +237,7 @@ async function waitForDead(pid: number, ms = 5000) {
 }
 
 async function metadataCheck() {
-  assert.equal(recipes.length, 21)
+  assert.equal(recipes.length, 23)
   assert.equal(new Set(recipes.map((recipe) => recipe.id)).size, recipes.length)
   // Recipe IDs and their user-facing server names.
   assert.deepEqual(Object.fromEntries(recipes.map(({ id, name }) => [id, name])), {
@@ -226,6 +247,8 @@ async function metadataCheck() {
     pyrefly: "pyrefly",
     pyright: "pyright",
     basedpyright: "basedpyright",
+    lean: "lake",
+    "lean-server": "lean",
     "rust-glancer": "rust-glancer",
     rust: "rust-analyzer",
     go: "gopls",
@@ -281,6 +304,47 @@ async function metadataCheck() {
     [["toml", "toml"]],
   )
   assert.deepEqual(recipes.find(({ id }) => id === "toml")?.args, ["lsp"])
+  assert.deepEqual(
+    recipeLanguages("Main.lean").map(({ recipe, languageId }) => [
+      recipe.id,
+      languageId,
+      recipe.args,
+    ]),
+    [
+      ["lean", "lean", ["serve"]],
+      ["lean-server", "lean", ["--server"]],
+    ],
+  )
+  const leanRecipe = recipes.find(({ id }) => id === "lean")
+  assert(leanRecipe)
+  const canonicalWorkspace = await realpath(workspace)
+  for (const [directory, marker] of [
+    ["lean-root-toml", "lakefile.toml"],
+    ["lean-root-lean", "lakefile.lean"],
+    ["lean-root-chain", "lean-toolchain"],
+  ] as const) {
+    const project = join(workspace, directory)
+    await mkdir(join(project, "sub"), { recursive: true })
+    await writeFile(join(project, marker), "fixture\n")
+    await writeFile(join(project, "sub", "Main.lean"), "example\n")
+    const file = await realpath(join(project, "sub", "Main.lean"))
+    assert.equal(
+      await detectProjectRoot(leanRecipe, file, canonicalWorkspace),
+      await realpath(project),
+      `${marker} must select the nearest project root`,
+    )
+  }
+  const unmarked = join(workspace, "lean-no-root")
+  await mkdir(unmarked)
+  await writeFile(join(unmarked, "Main.lean"), "example\n")
+  assert.equal(
+    await detectProjectRoot(
+      leanRecipe,
+      await realpath(join(unmarked, "Main.lean")),
+      canonicalWorkspace,
+    ),
+    canonicalWorkspace,
+  )
   assert.deepEqual(recipeLanguages("unknown.zzz"), [])
   assert.equal(recipeLanguages("module.pyi")[0]?.recipe.id, "ty")
   const records = await discover(workspace, globalBin)
@@ -290,6 +354,7 @@ async function metadataCheck() {
     records.filter((record) => record.languageIds.includes("python")).map((record) => record.id),
     ["ty", "pyrefly", "pyright", "basedpyright"],
   )
+  assert.equal(records.find((record) => record.id === "lean")?.executable, join(globalBin, "lake"))
   assert(
     records.every((record) => record.source.startsWith("project:") || record.source === "PATH"),
   )
@@ -483,6 +548,92 @@ async function digestCheck() {
   assert.equal(emptyReferences.locations.length, 0)
   assert.match(emptyReferences.note ?? "", /No references found/)
   await client.close()
+}
+
+async function leanGoalCheck() {
+  const project = join(workspace, "leanproj")
+  await mkdir(join(project, "Nested"), { recursive: true })
+  await writeFile(join(project, "lakefile.toml"), 'name = "fixture"\n')
+  await writeFile(join(project, "Nested", "Deep.lean"), "theorem deep : True := by\n  trivial\n")
+  await writeFile(join(project, "GoalNone.lean"), "theorem none : True := by trivial\n")
+  await writeFile(join(project, "GoalEmpty.lean"), "theorem empty : True := by trivial\n")
+  await writeFile(join(project, "GoalError.lean"), "theorem bad : True := by trivial\n")
+  await writeFile(join(project, "Unavailable.lean"), "theorem lost : True := by trivial\n")
+  await writeFile(join(workspace, "goal.py"), "value = 1\n")
+  const client = await connect()
+  const goal = await call<{ rendered: string; goals: string[]; termGoal?: unknown }>(
+    client,
+    "lean_goal",
+    { file: "leanproj/Nested/Deep.lean", line: 2, character: 1 },
+  )
+  assert.equal(goal.rendered, "case ⊢ True :\n  trivial")
+  assert.deepEqual(goal.goals, ["case ⊢ True", "trivial"])
+  assert.equal("termGoal" in goal, false)
+  assert.equal(await realpath(await readText("lake.cwd")), await realpath(project))
+  const withTerm = await call<{ termGoal: unknown }>(client, "lean_goal", {
+    file: "leanproj/Nested/Deep.lean",
+    line: 2,
+    character: 1,
+    term_goal: true,
+  })
+  assert.deepEqual(withTerm.termGoal, {
+    rendered: "term: True",
+    range: { start: { line: 0, character: 0 }, end: { line: 0, character: 4 } },
+  })
+  const none = await call<{ rendered: null; goals: string[]; note?: string }>(client, "lean_goal", {
+    file: "leanproj/GoalNone.lean",
+    line: 1,
+    character: 1,
+  })
+  assert.equal(none.rendered, null)
+  assert.deepEqual(none.goals, [])
+  assert.match(none.note ?? "", /No goal at this position/)
+  const empty = await call<{ rendered: string; goals: string[]; note?: string }>(
+    client,
+    "lean_goal",
+    { file: "leanproj/GoalEmpty.lean", line: 1, character: 1 },
+  )
+  assert.equal(empty.rendered, "")
+  assert.deepEqual(empty.goals, [])
+  assert.match(empty.note ?? "", /No goal at this position/)
+  assert.match(
+    await providerFailure(
+      client,
+      "lean_goal",
+      { file: "leanproj/GoalError.lean", line: 1, character: 1 },
+      "error",
+    ),
+    /lean goal server failure/,
+  )
+  assert.match(
+    await fails(client, "lean_goal", { file: "leanproj/Nested/Deep.lean", line: 9, character: 1 }),
+    /out of bounds/,
+  )
+  assert.match(
+    await fails(client, "lean_goal", { file: "goal.py", line: 1, character: 1 }),
+    /requires a \.lean file/,
+  )
+  await client.close()
+  const isolated = await connect({ PATH: noLeanBin })
+  assert.match(
+    await providerFailure(
+      isolated,
+      "hover",
+      { file: "leanproj/Unavailable.lean", line: 1, character: 1 },
+      "unavailable",
+    ),
+    /No installed language server/,
+  )
+  assert.match(
+    await providerFailure(
+      isolated,
+      "lean_goal",
+      { file: "leanproj/Unavailable.lean", line: 1, character: 1 },
+      "unavailable",
+    ),
+    /No installed language server/,
+  )
+  await isolated.close()
 }
 
 async function diagnosticsCheck() {
@@ -787,6 +938,7 @@ try {
   await conversionCheck()
   await parallelCheck()
   await digestCheck()
+  await leanGoalCheck()
   await diagnosticsCheck()
   await capabilityCheck()
   await renameCheck()
@@ -796,7 +948,7 @@ try {
   await lruCheck()
   await surfaceCheck()
   console.log(
-    "PASS discovery metadata, reuse and disk sync, parallel call coalescing, position conversion, digest caps, diagnostics push/pull/cache, capability errors, rename/format application with drift guard and file operations, raw request rules, crash respawn, session LRU and folded ast-grep errors",
+    "PASS discovery metadata, reuse and disk sync, parallel call coalescing, position conversion, digest caps, Lean goal fixtures and unavailable path, diagnostics push/pull/cache, capability errors, rename/format application with drift guard and file operations, raw request rules, crash respawn, session LRU and folded ast-grep errors",
   )
 } finally {
   clearTimeout(deadline)

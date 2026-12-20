@@ -8,6 +8,7 @@ import { AstGrep } from "./syntax-search/ast-grep.ts"
 const instructions = `Task-focused LSP bridge over installed language servers; the best server for the file type starts on first use.
 Pass a workspace-relative file and 1-based line/character (UTF-16); files are read from disk and synced automatically, so there is no setup call.
 Navigate with symbols (file outline), definition, references and hover; each returns a one-element JSON array with one server's compact path:line:col digest.
+lean_goal returns Lean 4 goal state from $/lean/plainGoal verbatim (optional term_goal adds $/lean/plainTermGoal).
 diagnostics returns one JSON array: the selected server's diagnostics first, then one row per applicable native linter (ruff, eslint, shellcheck, ...) with its own status, caps and findings.
 For Turtle and SPARQL file syntax use diagnostics. Remote-memory provides SHACL validation and SPARQL graph queries.
 rename and format APPLY the one chosen default server's edits to disk; results list changed files. Server-initiated workspace/applyEdit is refused.

@@ -7,12 +7,14 @@ lsp:Server a ctx:ProjectScope, schema:SoftwareApplication ;
     schema:name "lsp" ;
     ctx:documentsLayer ctx:Taxonomy, ctx:Ontology, ctx:KnowledgeGraph, ctx:Guardrails ;
     dct:source <../README.md> ;
-    schema:potentialAction lsp:diagnostics, lsp:symbols .
+    schema:potentialAction lsp:diagnostics, lsp:symbols, lsp:lean_goal .
 
 lsp:diagnostics a lsp:SyntaxCheck ; schema:name "diagnostics" ;
     lsp:reads lsp:LocalSourceFile ; dct:source <../src/protocol/tools/diagnostics.ts> .
 lsp:symbols a lsp:Navigation ; schema:name "symbols" ;
     lsp:reads lsp:LocalSourceFile ; dct:source <../src/protocol/tools/symbols.ts> .
+lsp:lean_goal a lsp:Navigation ; schema:name "lean_goal" ;
+    lsp:reads lsp:LocalSourceFile ; dct:source <../src/protocol/tools/lean-goal.ts> .
 lsp:LocalSourceFile a lsp:SourceFile .
 
 lsp:diagnostics lsp:nativeProvider "rdflib" ;

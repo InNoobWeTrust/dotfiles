@@ -28,6 +28,7 @@ is missing, report that installation gap; do not invent its policies.
 | `team-operating-model` | Recommended | Real-team delivery, deliberation, persistent coordination, and verified AFK / evaluation loops |
 | `architecture-design` | Optional | Deep architecture docs, system design, ADRs |
 | `devsecops` | Optional | CI/CD + security scanning |
+| `formal-verification` | Optional | Hard-to-enumerate behavior properties with settled intent; escalation ladder, invariant extraction, proof loop and checker gates |
 
 Also materialize:
 

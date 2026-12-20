@@ -4,6 +4,7 @@ import { withStartupLock } from "../../../shared/startup/coordination.ts"
 import { resolveWorkspacePath, type WorkspacePath } from "../workspace/paths.ts"
 import { type Discovered, discover } from "./discovery/discovery.ts"
 import { recipeLanguages } from "./discovery/recipes.ts"
+import { detectProjectRoot } from "./discovery/roots.ts"
 import type { LspClient } from "./protocol/client.ts"
 import { requireCapability } from "./protocol/semantics.ts"
 
@@ -26,6 +27,7 @@ interface OpenDocument {
 }
 
 export interface WarmSession {
+  key: string
   recipeId: string
   name: string
   client: LspClient
@@ -144,12 +146,16 @@ export class SessionManager {
     )
   }
 
+  private sessionKey(recipeId: string, cwd: string, workspaceRoot: string): string {
+    return cwd === workspaceRoot ? recipeId : `${recipeId}@${cwd}`
+  }
+
   /** Stops idle sessions; TTL is only evaluated on acquire, never on a timer. */
   private sweep(): void {
     const now = Date.now()
     for (const session of this.live()) {
       if (now - session.lastUsed <= this.idleTtlMs) continue
-      this.sessions.delete(session.recipeId)
+      this.sessions.delete(session.key)
       session.client.stop().catch(() => undefined)
     }
   }
@@ -159,7 +165,7 @@ export class SessionManager {
       const oldest = this.live().reduce((left, right) =>
         left.lastUsed <= right.lastUsed ? left : right,
       )
-      this.sessions.delete(oldest.recipeId)
+      this.sessions.delete(oldest.key)
       await oldest.client.stop().catch(() => undefined)
     }
   }
@@ -175,15 +181,16 @@ export class SessionManager {
 
   private onExit(session: WarmSession): void {
     session.dead = true
-    if (this.sessions.get(session.recipeId) === session) this.sessions.delete(session.recipeId)
+    if (this.sessions.get(session.key) === session) this.sessions.delete(session.key)
   }
 
-  private async launch(recipe: Discovered): Promise<WarmSession> {
+  private async launch(recipe: Discovered, cwd: string, key: string): Promise<WarmSession> {
     await this.evictIfNeeded()
     const { LspClient } = await withStartupLock(() => import("./protocol/client.ts"), {
       name: "lsp",
     })
     const session: WarmSession = {
+      key,
       recipeId: recipe.id,
       name: recipe.name,
       client: undefined as unknown as LspClient,
@@ -197,7 +204,7 @@ export class SessionManager {
     const client = new LspClient({
       executable: recipe.executable,
       args: recipe.args,
-      cwd: this.cwd,
+      cwd,
       onEvent: (method, params) => this.onEvent(session, method, params),
       onExit: () => this.onExit(session),
     })
@@ -208,28 +215,31 @@ export class SessionManager {
       await client.stop().catch(() => undefined)
       throw cause
     }
-    this.sessions.set(recipe.id, session)
+    this.sessions.set(key, session)
     return session
   }
 
-  private async ensure(recipe: Discovered): Promise<WarmSession> {
+  private async ensure(recipe: Discovered, cwd?: string): Promise<WarmSession> {
     if (this.closing) throw new Error("Server is closing")
     this.sweep()
+    const workspaceRoot = await this.root()
+    const directory = cwd ?? workspaceRoot
+    const key = this.sessionKey(recipe.id, directory, workspaceRoot)
     for (;;) {
-      const existing = this.sessions.get(recipe.id)
+      const existing = this.sessions.get(key)
       if (existing && !existing.dead) {
         existing.lastUsed = Date.now()
         return existing
       }
-      if (existing) this.sessions.delete(recipe.id)
-      const pending = this.starting.get(recipe.id)
+      if (existing) this.sessions.delete(key)
+      const pending = this.starting.get(key)
       if (pending) {
         await pending.catch(() => undefined)
         continue
       }
-      const launch = this.launch(recipe)
+      const launch = this.launch(recipe, directory, key)
       this.starting.set(
-        recipe.id,
+        key,
         launch.then(
           () => undefined,
           () => undefined,
@@ -238,7 +248,7 @@ export class SessionManager {
       try {
         return await launch
       } finally {
-        this.starting.delete(recipe.id)
+        this.starting.delete(key)
       }
     }
   }
@@ -313,7 +323,8 @@ export class SessionManager {
     const resolved = await resolveWorkspacePath(this.cwd, file)
     const content = await readFile(resolved.path, "utf8")
     const { recipe, languageId } = await this.recipeFor(resolved.path, options.server)
-    const session = await this.ensure(recipe)
+    const directory = await detectProjectRoot(recipe, resolved.path, resolved.root)
+    const session = await this.ensure(recipe, directory)
     const syncedAt = Date.now()
     const synced = await this.syncDocument(session, resolved, content, languageId)
     return { session, file: resolved, content, synced, syncedAt }

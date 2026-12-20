@@ -57,6 +57,7 @@ nodejs = ">=24.11,<25"
 typst = "*"
 nvim = "*"
 helix = "*"
+openjdk = "*"
 
 [envs.dev.exposed]
 gh = "gh"
@@ -71,6 +72,7 @@ npx = "npx"
 typst = "typst"
 nvim = "nvim"
 hx = "hx"
+java = "java"
 
 [envs.system-tools]
 channels = ["conda-forge"]
@@ -158,6 +160,8 @@ marksman = "*"
 # Marksman's framework-dependent build targets Microsoft.NETCore.App 10.
 dotnet-runtime = "10.*"
 stylelint = "*"
+# Lean 4 toolchain (lean, lake) for the lsp MCP
+lean4 = "*"
 
 [envs.lsp.exposed]
 ast-grep = "ast-grep"
@@ -183,6 +187,8 @@ actionlint = "actionlint"
 markdownlint-cli2 = "markdownlint-cli2"
 marksman = "marksman"
 stylelint = "stylelint"
+lean = "lean"
+lake = "lake"
 
 # The community rust-glancer package is published for linux-64.
 [envs.lsp-x86_64]

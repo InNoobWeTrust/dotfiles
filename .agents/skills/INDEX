@@ -34,6 +34,7 @@ For non-trivial work, load `team-operating-model` before substantive work: activ
 | `skill-author` | medium | Create/modify skills and governance; lifecycle, routing, audits, failure-driven maintenance | Non-governance work; do not invent reusable skills for one-off tasks |
 | `architecture-design` | medium | System/component/DDD/C4 design, technical specs/TRDs, ADRs/audits, API/data/security/MCP, storage/sync and compute/runtime selection | Minor code edits without architectural impact |
 | `database-engineering` | medium | Design operational schemas, indexes and migrations, or implement ORM/SQL/document adapters, transactions and safe writes. | Analytical platform selection or an undeclared data change. |
+| `formal-verification` | medium | Use when required behavior is clear but failure modes are hard to enumerate: extract one costly invariant, escalate proof rungs one at a time (graph checks, types/tests/property tests, bounded model checking, deductive contracts, temporal model checking, kernel-checked proofs), run the contract-first proof loop and judge checker reports. | Unsettled product intent, trivial property or a cheaper rung already covers it; installing/reconfiguring checkers; substituting for tests or runtime evidence. |
 
 ## Routing Rules
 

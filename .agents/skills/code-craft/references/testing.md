@@ -89,6 +89,9 @@ change product behavior or expand the permitted execution target.
   Report PASS, FAIL or UNVERIFIED with observed evidence and limitations. A green
   test does not prove that its asserted behavior is the right contract.
 
+When required behavior is settled but failure modes are hard to enumerate, the
+`formal-verification` method owns escalation and checker-report judgment.
+
 ## Real-first execution
 
 - Real-first selects a method, not a target. An E2E label does not authorize a

@@ -24,6 +24,7 @@ const staticTools = [
   "diagnostics",
   "format",
   "hover",
+  "lean_goal",
   "references",
   "rename",
   "request",

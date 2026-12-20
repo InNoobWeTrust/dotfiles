@@ -8,5 +8,7 @@ export interface Recipe {
   extensions: string[]
   /** Basename or extension -> languageId sent on didOpen. */
   languages: Record<string, string>
+  /** Optional project-root marker filenames; the nearest ancestor wins as launch cwd. */
+  rootMarkers?: string[]
   caveat?: string
 }

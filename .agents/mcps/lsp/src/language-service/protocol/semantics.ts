@@ -118,6 +118,26 @@ export function formattingParams(uri: string, options: { tabSize: number; insert
   return { ...textDocument(uri), options }
 }
 
+export interface LeanGoalDigest {
+  /** Verbatim $/lean/plainGoal rendered text; null means no goal at the position. */
+  rendered: string | null
+  /** Verbatim structured goal strings, never trimmed or paraphrased. */
+  goals: string[]
+}
+
+/** Normalizes $/lean/plainGoal without rewriting its rendered text or goal names. */
+export function leanGoalDigest(result: unknown): LeanGoalDigest {
+  if (result === null || result === undefined) return { rendered: null, goals: [] }
+  if (!isObject(result))
+    throw new Error("Invalid $/lean/plainGoal response: expected an object or null")
+  if (typeof result.rendered !== "string")
+    throw new Error("Invalid $/lean/plainGoal response: missing rendered text")
+  if (result.goals === undefined) return { rendered: result.rendered, goals: [] }
+  if (!Array.isArray(result.goals) || result.goals.some((goal) => typeof goal !== "string"))
+    throw new Error("Invalid $/lean/plainGoal response: goals must be a string array")
+  return { rendered: result.rendered, goals: [...(result.goals as string[])] }
+}
+
 export interface LocationEntry {
   uri: string
   /** 0-based LSP range start; use locationText for display. */

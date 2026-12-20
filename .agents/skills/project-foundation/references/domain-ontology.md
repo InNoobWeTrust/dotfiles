@@ -101,4 +101,8 @@ The first command should exit 0 and report `sh:conforms true` for the refund of 
 
 For a proposed tool action, check the input format and applicable domain constraints before execution. Check the caller's authority separately and validate any relevant returned facts before accepting them as evidence. If a required reasoner or validator is unavailable, identify the unexecuted check and mark its result unverified.
 
+## Beyond graph checks
+
+SHACL and SPARQL validate modeled facts and constraints; they are rung 1 of verification and cannot establish program or protocol behavior. When the required property concerns behavior across executions, escalate through the installed `formal-verification` method.
+
 The example adapts Frank Coyle's [ontology workshop](https://github.com/frankc/compass_ai/blob/fc3cc4eabcfd576188fd148dc06251296486b98a/guardrails_SOLUTION.ipynb). Formal semantics and tool options are defined in [RDF Schema](https://www.w3.org/TR/rdf-schema/), [SHACL Core](https://www.w3.org/TR/shacl/), [SPARQL ASK](https://www.w3.org/TR/sparql11-query/#ask) and the [pySHACL CLI reference](https://github.com/RDFLib/pySHACL#command-line-use).

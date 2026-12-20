@@ -5,6 +5,7 @@ import { registerDefinitionTool } from "./definition.ts"
 import { registerDiagnosticsTool } from "./diagnostics.ts"
 import { registerFormatTool } from "./format.ts"
 import { registerHoverTool } from "./hover.ts"
+import { registerLeanGoalTool } from "./lean-goal.ts"
 import { registerReferencesTool } from "./references.ts"
 import { registerRenameTool } from "./rename.ts"
 import { registerRequestTool } from "./request.ts"
@@ -16,6 +17,7 @@ export function registerTools(server: McpServer, context: ToolContext) {
   registerDefinitionTool(server, context)
   registerReferencesTool(server, context)
   registerHoverTool(server, context)
+  registerLeanGoalTool(server, context)
   registerSymbolsTool(server, context)
   registerDiagnosticsTool(server, context)
   registerWorkspaceSymbolsTool(server, context)
