@@ -23,10 +23,10 @@
       "model": "opencode/mimo-v2.6-flash-free",
     },
     "general": {
-      "model": "opencode/deepseek-v4.1-flash-free#high"
+      "disabled": true
     },
     "explore": {
-      "model": "opencode/muse-ember-1.1-free#high"
+      "disabled": true
     }
   },
   "mcp": {

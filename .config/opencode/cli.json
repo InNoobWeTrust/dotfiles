@@ -8,13 +8,13 @@
     "scrollbar": true,
     "thinking": "hide",
     "markdown": "rendered",
-    "grouping": "none",
+    "grouping": "auto",
     "image_preview": true,
     "tps": true,
     "new_location": "launch",
     "permissions": "autoaccept",
     "sidebar": "hide",
-    "verbosity": "low"
+    "verbosity": "medium"
   },
   "tabs": {
     "mode": "on",

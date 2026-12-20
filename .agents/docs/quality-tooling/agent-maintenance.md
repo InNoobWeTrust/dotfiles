@@ -20,8 +20,8 @@ Use an independent Markdown file in each harness that supports the route. Keep t
 Choose where a profile is available by placing it in the appropriate directory. Pi excludes a profile with `enabled: false`, while OpenCode still offers it. Omit this field in both directories.
 
 - Keep the exclusive `opencode/` free routes and primary `build.md` in OpenCode only.
-- Keep [Radius Flint](../../../.pi/agent/agents/radius-recursive-flint.md) in Pi only. OpenRouter Flint is available in both harnesses.
-- Include Copilot Haiku, Copilot Sonnet and compatible OpenRouter free routes such as Flint in both directories.
+- Keep [Radius Flint](../../../.pi/agent/agents/radius-recursive-flint.md) in Pi only.
+- The GitHub Copilot subscription keeps only [MAI Code 2 Flash](../../../.config/opencode/agents/github-copilot-mai-code-2-flash.md) and [MAI Code 2](../../../.config/opencode/agents/github-copilot-mai-code-2.md) profiles, in both directories.
 - Pi gives workspace profiles precedence over global ones. Leave the shared workspace profile directory absent in this repository. Files ending in `.md.bak` are inactive archives.
 
 ## 1. Scope and governing sources
@@ -62,7 +62,7 @@ Choose where a profile is available by placing it in the appropriate directory. 
 - **Description:** helps the caller choose; it is not proof the worker received instructions.
 - **Worker prompt.** OpenCode and Pi use the Markdown body as the worker’s system prompt. Do not assume frontmatter reaches workers, require self-reading, or put worker instructions only in descriptions. Profiles do not replace discovery/bounded handoffs.
 - **Configuration:** verify keys/permissions against the consuming harness and provider schema/configuration. Never invent fields or copy reasoning variants/options/permission shapes from an unrelated route.
-- **Authority:** task fit does not grant permissions or decision rights. Preserve local direction policy and [governing instructions](../../AGENTS.md): GPT/Codex and unidentified routes are restricted to clear, atomic execution and factual verification (no ambiguity resolution or consequential decisions); route decisions to a capable non-GPT main/subagent in the current harness or delegate to a configured harness with Gemini 4, Claude, DeepSeek, or GLM unless the user explicitly changes policy.
+- **Authority:** task fit does not grant permissions or decision rights. Preserve local direction policy and [governing instructions](../../AGENTS.md): routes with an unidentified serving model are restricted to clear, atomic execution and factual verification (no ambiguity resolution or consequential decisions); route decisions to a capable main/subagent in the current harness or delegate to a configured harness with Gemini 4, Claude, DeepSeek, or GLM unless the user explicitly changes policy.
 - **Direction changes:** need an eligible proposal, separate original-source validation, and decision authority. The primary records/executes; configuration is not access. Assess aliases/hidden fallbacks by the serving model.
 
 ## 6. Verify and hand off
