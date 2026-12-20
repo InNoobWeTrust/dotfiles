@@ -4,6 +4,8 @@ Use before a new/changed run. Resolve paths against the experiment root at runti
 use its existing configuration/run record, not a parallel documentation tree.
 First apply [Model families](model-families.md), [Library selection](library-selection.md) and
 [Training practice](training-practice.md); launch plumbing alone doesn't prove learning.
+Use [Agent execution gates](agent-execution-gates.md) for the contract, receipts,
+and independent verification.
 
 Apply only the units and checks the chosen family exposes. Fit-level estimators need
 bounded fit/scoring/fitted-pipeline reload, not invented gradients or intermediate
@@ -110,15 +112,20 @@ Run/claim and authorized budget:
 Framework version / effective config / source revision:
 Model family / selected libraries and public APIs / applicable HF preference or exception:
 Train/validation/test identities and independence unit:
+Seed roles and exact config names: preparation / training / evaluation / masking:
 Input/label/objective sanity / applicable gradient or estimator-fit proof / baselines:
-Applicable optimizer/LR/precision or fit/search settings / throughput and peak memory:
-Fits/folds/trials or rounds/updates / data-path evidence / stop rule:
+Applicable optimizer/LR/precision or fit/search settings:
+Throughput and peak memory (measured|projected, with method):
+Fits/folds/trials or rounds/updates / event counts (measured|projected, with method):
+Data-path evidence / stop rule:
 Expected eval/log/save events; baseline/final policy:
 Selection metric / direction / stopping policy:
 Artifact purposes, destination, retention and storage estimate:
+Resource limits and approved config/default source for each:
 Smoke: applicable intermediate eval or fit/score / durable log / save / reload / resume or N/A:
 Production-config differences and verification:
 Applicable deployment profile / early export, calibration and device proof / final recheck:
+Independent verifier sign-off / verdict / receipt or correction-log paths:
 Status: READY | BLOCKED; missing proof and next safe action:
 ```
 

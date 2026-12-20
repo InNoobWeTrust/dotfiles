@@ -28,6 +28,9 @@ for stage, frozen-mode and kernel changes; “fine-tuning” is not synonymous w
   For sequences, check vocabulary/feature ordering, special tokens, padding exclusion,
   target shifts and attention/causal masks for the actual objective. Do not prescribe
   causal masks for bidirectional or non-language objectives.
+- Treat expected tokenizer alphabet coverage as an invariant: explicitly account for
+  ambiguity codes and out-of-alphabet symbols. Run a zero-`<unk>` property test on
+  prepared datasets; unexpected unknown tokens veto the representation.
 - For scientific data, check units, normalization/count transforms, batch effects and
   sampling weights with domain knowledge. A syntactically valid tensor can be wrong.
 - Use realistic representative lengths/sparsity in resource probes; a tiny short-input
@@ -106,9 +109,11 @@ for stage, frozen-mode and kernel changes; “fine-tuning” is not synonymous w
 
 ## 5. Optimize throughput only after correctness
 
-- Measure warm-start steady-state samples/valid tokens per second, peak accelerator
-  memory, CPU/RAM/I/O, padding fraction, eval time and save time. Estimate full-run
-  runtime, storage and evaluation overhead including production input extremes.
+- Tag every throughput and size number as **measured** or **projected** with its
+  method. Measure warm-start steady-state samples/valid tokens per second, peak
+  accelerator memory, CPU/RAM/I/O, padding fraction, eval time and save time.
+  Project full-run runtime, storage and evaluation overhead from a stated basis
+  including production input extremes.
 - Choose microbatch and accumulation jointly; prefer measured throughput, not simply
   the largest batch. Effective batch changes optimization, event count and LR schedules.
 - Use hardware-supported mixed precision after a reference comparison. Check finite
@@ -145,6 +150,8 @@ for stage, frozen-mode and kernel changes; “fine-tuning” is not synonymous w
 - Following Zinkevich's infrastructure/ML distinction, compare a fixed model's scores
   through training-time evaluation and the actual downstream scoring/notebook path.
   Shared preprocessing reduces skew; observed agreement is stronger than shared names.
+- Render and visually inspect report artifacts before claiming done. Verify plotted
+  series against receipts, keep paths portable, and sign off on the rendered report.
 
 ## Diagnostic triage
 

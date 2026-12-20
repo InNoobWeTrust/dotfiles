@@ -4,7 +4,7 @@ description: "Plan, run, monitor or recover ML training and fine-tuning, includi
 metadata:
   lifecycle: "prototype"
   created: "2026-10-15"
-  updated: "2026-10-15"
+  updated: "2026-12-21"
   review-after: "1–2 real uses or 2027-01-15"
   maintenance-review: |-
     After 1–2 authorized uses check task/API fit, tiny-set learning, cadence after batching,
@@ -25,8 +25,8 @@ Prefer Hugging Face for compatible new neural workflows, not incompatible rewrit
 - **Inputs:** intended scientific claim; dataset/split provenance; effective run
    configuration/framework version, applicable target, budgets and allowed actions. For an
   existing run, request its identity, logs, configuration and artifact locations.
-- **Outputs:** a proportionate run plan/preflight receipt, traceable metric and
-  checkpoint inventory, and a claim-limited assessment or recovery decision.
+- **Outputs:** a proportionate plan, contract ledger, preflight and verification
+  receipts, metric/checkpoint inventory, and a claim-limited or recovery decision.
 - Discover native tools or authorized integrations for inspection and execution.
   Missing access means **UNVERIFIED**, not permission to install, upload data,
   launch training, raise budgets or change infrastructure.
@@ -38,6 +38,8 @@ Prefer Hugging Face for compatible new neural workflows, not incompatible rewrit
 
 ## 1. Establish the claim and split contract — mandatory
 
+Before implementation, write the experiment contract ledger and gate plan in
+[Agent execution gates](references/agent-execution-gates.md).
 1. Define the prediction unit, population and question: final-model score,
    learning trajectory, checkpoint selection, adaptation gain, or another claim.
 2. Trace actual loaders to train, validation and test identities/counts—not
@@ -121,6 +123,11 @@ restart user jobs. Do not claim monitoring without a real owner/wake-up path.
   alone never establishes that an event occurred.
 - Recovery needs compute, disclosure, deletion or rerun outside authority → return
   options and limits; do not silently execute.
+- An open semantic contract row → ask the owner and block implementation.
+- An unresolved verifier veto → return the specific defect and do not claim done.
+- A material claim without a receipt → block the claim as unverified.
+- A projected value presented as measured → correct or veto the evidence.
+- An invented resource limit without an approved source → veto execution.
 
 ## Deliverable check
 
@@ -130,6 +137,9 @@ restart user jobs. Do not claim monitoring without a real owner/wake-up path.
 - [ ] Applicable learning/export/target proof and compute/storage bounds recorded.
 - [ ] Charts identify data, metrics, checkpoints and missing coverage correctly.
 - [ ] Final/best selection and reproducibility limits disclosed.
+- [ ] Experiment contract ledger and gate plan satisfy the claim.
+- [ ] Material claims have receipts; independent verifier issued a verdict.
+- [ ] Reports were rendered, visually inspected, and use portable paths.
 - [ ] Recoverable/unavailable evidence and next safe action clear.
 
 ## Anti-patterns
@@ -143,3 +153,8 @@ restart user jobs. Do not claim monitoring without a real owner/wake-up path.
 | Keep only best/latest for all claims | Rotation erases trajectory states | Budget claim-specific snapshots |
 | Plot `loss` as validation | Names need provenance | Trace loader and event origin |
 | Missing curve means rerun everything | Existing scores/states may suffice | Inventory and recover first |
+| Decide an unstated semantic choice and mention it later | It changes the contract invisibly | Mark it open; obtain owner approval |
+| Add another validation layer because something could fail | Redundant checks waste cost | Require a necessity receipt |
+| The estimate looks fine | Projection is not measured evidence | Label the basis and evidence kind |
+| Set a conservative cap in code | It invents unapproved policy | Cite the approved config/default |
+| Tests pass (mocked) | Mocks do not prove owned core paths | Use attributable real-path receipts |
