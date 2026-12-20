@@ -1299,7 +1299,8 @@ require("lazy").setup({
         {
             "sheerun/vim-polyglot",
             init = function()
-                g.polyglot_disabled = { "markdown" }
+                -- vim-polyglot's teraterm pack claims *.ttl; Neovim detects Turtle.
+                g.polyglot_disabled = { "markdown", "teraterm" }
             end,
             config = function()
                 -- Dart
@@ -1334,6 +1335,11 @@ require("lazy").setup({
             lazy = false,
             build = ":TSUpdate",
             config = function()
+                -- Turtle parser for RDF/ontology .ttl files; skipped where the
+                -- tree-sitter CLI is unavailable (e.g. Termux without the env).
+                if fn.executable("tree-sitter") == 1 then
+                    require("nvim-treesitter").install({ "turtle" })
+                end
                 vim.api.nvim_create_autocmd("FileType", {
                     pattern = "*",
                     callback = function()

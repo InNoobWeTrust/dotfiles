@@ -108,7 +108,7 @@ if command -v pixi >/dev/null 2>&1 && [ -f "$SCRIPT_DIR/.pixi/manifests/pixi-glo
     }
     # Only install optional environments if flag --full is set; otherwise, skip them to avoid unnecessary downloads.
     if [ "$1" = "--full" ]; then
-        for _env in networks containers db lsp rust lsp-x86_64; do
+        for _env in networks containers db lsp rust lsp-x86_64 treesitter; do
             if [ "$_env" = lsp-x86_64 ] && [ "$(uname -sm)" != "Linux x86_64" ]; then
                 continue
             fi
