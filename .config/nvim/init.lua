@@ -184,6 +184,11 @@ local autocmds = {
         -- vim-polyglot also claims *.typ for SQL; prefer Typst documents.
         { "BufRead,BufNewFile", "*.typ", "setlocal filetype=typst" },
     },
+    luau_filetype = {
+        -- vim-polyglot clears Neovim's filetype detection (filetypedetect) and
+        -- restores legacy rules that do not know *.luau; restore Luau detection.
+        { "BufRead,BufNewFile", "*.luau", "setlocal filetype=luau" },
+    },
     -- reload_vimrc = {
     --     -- Reload vim config automatically (incompatible with lazy.nvim)
     --     { "BufWritePost", [[$VIM_PATH/{*.vim,*.yaml,vimrc} nested source $MYVIMRC | redraw]] },
@@ -604,6 +609,7 @@ require("lazy").setup({
                         "sqlls",
                         --- Neovim
                         "lua_ls",
+                        "luau-lsp",
                         "vimls",
                         --- DevOps
                         "bashls",
@@ -1338,7 +1344,7 @@ require("lazy").setup({
                 -- Turtle parser for RDF/ontology .ttl files; skipped where the
                 -- tree-sitter CLI is unavailable (e.g. Termux without the env).
                 if fn.executable("tree-sitter") == 1 then
-                    require("nvim-treesitter").install({ "turtle" })
+                    require("nvim-treesitter").install({ "turtle", "luau" })
                 end
                 vim.api.nvim_create_autocmd("FileType", {
                     pattern = "*",
