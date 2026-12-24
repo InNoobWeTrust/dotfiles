@@ -45,6 +45,37 @@ function offsetAt(content: string, starts: number[], at: Position0): number {
   return starts[line] + character
 }
 
+export interface TextRangeSlice {
+  startOffset: number
+  endOffset: number
+  startLine: number
+  endLine: number
+  body: string
+}
+
+/** Verbatim slice of a non-empty LSP range, preserving source terminators exactly. */
+export function sliceTextRange(
+  content: string,
+  range: { start: Position0; end: Position0 },
+): TextRangeSlice {
+  const starts = lineStarts(content)
+  let startOffset = offsetAt(content, starts, range.start)
+  const endOffset = offsetAt(content, starts, range.end)
+  if (endOffset <= startOffset) throw new Error("Text range end must follow start")
+  const lineStart = starts[range.start.line]
+  while (
+    startOffset > lineStart &&
+    (content[startOffset - 1] === " " || content[startOffset - 1] === "\t")
+  )
+    startOffset -= 1
+  const startLine = range.start.line + 1
+  const endLine =
+    range.end.character === 0 && range.end.line > range.start.line
+      ? range.end.line
+      : range.end.line + 1
+  return { startOffset, endOffset, startLine, endLine, body: content.slice(startOffset, endOffset) }
+}
+
 export interface TextEdit0 {
   range: { start: Position0; end: Position0 }
   newText: string

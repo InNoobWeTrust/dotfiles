@@ -1,22 +1,25 @@
 import { z } from "zod@4"
 import { type ChildProcess, spawn } from "node:child_process"
-import { resolveWorkspacePath } from "../workspace/paths.ts"
+import { isAbsolute, resolve } from "node:path"
+import { displayPath, resolveWorkspacePath } from "../workspace/paths.ts"
 
 const offsets = z.object({
   start: z.number().int().nonnegative(),
   end: z.number().int().nonnegative(),
 })
-const position = z.object({
-  line: z.number().int().nonnegative(),
-  column: z.number().int().nonnegative(),
-})
+const position = z
+  .object({
+    line: z.number().int().nonnegative(),
+    column: z.number().int().nonnegative(),
+  })
+  .passthrough()
 const matchesSchema = z.array(
   z
     .object({
       text: z.string(),
       file: z.string(),
       language: z.string(),
-      range: z.object({ byteOffset: offsets, start: position, end: position }),
+      range: z.object({ byteOffset: offsets, start: position, end: position }).passthrough(),
       replacement: z.string().optional(),
       replacementOffsets: offsets.optional(),
     })
@@ -50,6 +53,36 @@ export const astGrepInput = {
 }
 type SearchInput = z.infer<z.ZodObject<typeof astGrepInput>>
 
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) return false
+  const prototype = Object.getPrototypeOf(value)
+  return prototype === Object.prototype || prototype === null
+}
+
+/** Deep-copies CLI payloads and converts every present integer range line to 1-based. */
+export function normalizeAstGrepMatch<T>(value: T): T {
+  const visit = (current: unknown, rangeObject: boolean): unknown => {
+    if (Array.isArray(current)) return current.map((item) => visit(item, false))
+    if (!isPlainObject(current)) return current
+    const copied: Record<string, unknown> = {}
+    for (const [key, child] of Object.entries(current)) {
+      let next = visit(child, key === "range")
+      if (rangeObject && (key === "start" || key === "end") && isPlainObject(next)) {
+        const line = next.line
+        next = {
+          ...next,
+          ...(Number.isInteger(line) && Number(line) >= 0 ? { line: Number(line) + 1 } : {}),
+        }
+      }
+      copied[key] = next
+    }
+    return copied
+  }
+  const copied = visit(value, false) as Record<string, unknown>
+  delete copied.lines
+  return copied as T
+}
+
 // Keep the complete CLI allowlist visible; values are option-attached, paths follow `--`.
 function searchArguments(input: SearchInput, paths: string[]): string[] {
   const args = [
@@ -72,25 +105,42 @@ function searchArguments(input: SearchInput, paths: string[]): string[] {
 
 /** Owns the sole structural request/child; never starts an LSP or writes source files. */
 export class AstGrep {
-  private active?: Promise<void>
   private child?: ChildProcess
   private closing = false
+  private accepted = 0
+  private tail: Promise<void> = Promise.resolve()
+  private active?: Promise<unknown>
+  private rejectClosed!: (cause: Error) => void
+  private readonly closed = new Promise<never>((_, reject) => {
+    this.rejectClosed = reject
+  })
 
-  constructor(private readonly cwd: string) {}
+  constructor(private readonly cwd: string) {
+    this.closed.catch(() => undefined)
+  }
 
-  private async exclusive<T>(operation: () => Promise<T>): Promise<T> {
-    if (this.closing) throw new Error("Server is closing")
-    if (this.active) throw new Error("An ast-grep request is already active")
-    let finish!: () => void
-    this.active = new Promise<void>((resolve) => {
-      finish = resolve
+  private enqueue<T>(operation: () => Promise<T>): Promise<T> {
+    if (this.closing) return Promise.reject(new Error("Server is closing"))
+    if (this.accepted >= 5) return Promise.reject(new Error("ast-grep request queue full"))
+    this.accepted += 1
+    const previous = this.tail
+    const wait = this.accepted > 1 ? Promise.race([previous, this.closed]) : Promise.resolve()
+    const pending = wait.then(() => {
+      if (this.closing) throw new Error("Server is closing")
+      const running = operation()
+      this.active = running
+      return running
     })
-    try {
-      return await operation()
-    } finally {
-      this.active = undefined
-      finish()
-    }
+    this.tail = pending.then(
+      () => undefined,
+      () => undefined,
+    )
+    const settled = this.tail.then(() => {
+      this.accepted -= 1
+      if (this.accepted === 0) this.active = undefined
+    })
+    this.tail = settled
+    return pending
   }
 
   /** Version probes obey the same process caps as searches. No shell or user-supplied flags. */
@@ -167,31 +217,42 @@ export class AstGrep {
     }
   }
 
-  private async paths(inputs: string[]): Promise<string[]> {
-    const paths: string[] = []
+  private async paths(inputs: string[]): Promise<{ operands: string[]; root: string }> {
+    const operands: string[] = []
+    let root: string | undefined
     for (const entry of inputs) {
       const resolved = await resolveWorkspacePath(this.cwd, entry, { directory: true })
+      root ??= resolved.root
       // Absolute validated operands avoid option ambiguity, including leading-dash file names.
-      paths.push(resolved.path)
+      operands.push(resolved.path)
     }
-    return paths
+    if (root === undefined) throw new Error("At least one ast-grep path is required")
+    return { operands, root }
   }
 
   /** Returns bounded native matches, including byte offsets and CLI-rendered replacement previews. */
   search(input: SearchInput) {
-    return this.exclusive(async () => {
+    return this.enqueue(async () => {
       if ((input.pattern !== undefined) === (input.kind !== undefined))
         throw new Error("Supply exactly one of pattern or kind")
-      const paths = await this.paths(input.paths)
+      const { operands, root } = await this.paths(input.paths)
       const installed = await this.installed()
       if (!installed.available)
         throw new Error("ast-grep not found on PATH; install a trusted ast-grep >=0.51.0 (not sg)")
       if (!installed.supported)
         throw new Error(`ast-grep >=0.51.0 required; found ${installed.version}`)
-      const response = await this.run(installed.executable, searchArguments(input, paths))
+      const response = await this.run(installed.executable, searchArguments(input, operands))
       if (response.code !== 0 && response.code !== 1)
         throw new Error(`ast-grep exited ${response.code}: ${response.stderr}`)
-      const matches = matchesSchema.parse(JSON.parse(response.stdout))
+      const matches = matchesSchema.parse(JSON.parse(response.stdout)).map((match) => {
+        const normalized = normalizeAstGrepMatch(match)
+        const absoluteFile = isAbsolute(normalized.file)
+          ? normalized.file
+          : resolve(root, normalized.file)
+        const compact = { ...normalized, file: displayPath(root, absoluteFile) }
+        delete compact.charCount
+        return compact
+      })
       if (response.code === 1 && matches.length !== 0)
         throw new Error("ast-grep no-match exit contained matches")
       return {
@@ -203,10 +264,15 @@ export class AstGrep {
     })
   }
 
-  /** Refuses new work and kills only this adapter's active child, waiting for cleanup. */
+  /** Refuses and rejects queued work, kills the active child, and awaits final cleanup. */
   async close(): Promise<void> {
+    if (this.closing) {
+      await Promise.allSettled([this.active, this.tail])
+      return
+    }
     this.closing = true
+    this.rejectClosed(new Error("Server is closing"))
     this.child?.kill("SIGKILL")
-    await this.active
+    await Promise.allSettled([this.active, this.tail])
   }
 }

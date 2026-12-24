@@ -170,6 +170,13 @@ export function displayPath(root: string, absolute: string): string {
   return within(root, absolute) ? relative(root, absolute) || "." : absolute
 }
 
+/** Compact display for workspace symbols: relative, home-relative, or basename only. */
+export function displayPathCompact(root: string, absolute: string, home: string): string {
+  if (within(root, absolute)) return displayPath(root, absolute)
+  if (within(home, absolute)) return `~/${relative(home, absolute)}`
+  return basename(absolute)
+}
+
 /** Converts a file: URI to an absolute path; undefined for other URI schemes. */
 export function absoluteFromUri(uri: string): string | undefined {
   try {

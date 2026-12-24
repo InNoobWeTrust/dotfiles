@@ -9,6 +9,7 @@ import { registerLeanGoalTool } from "./lean-goal.ts"
 import { registerReferencesTool } from "./references.ts"
 import { registerRenameTool } from "./rename.ts"
 import { registerRequestTool } from "./request.ts"
+import { registerResolveSymbolsTool } from "./resolve-symbols.ts"
 import { registerSymbolsTool } from "./symbols.ts"
 import { registerWorkspaceSymbolsTool } from "./workspace-symbols.ts"
 
@@ -16,6 +17,7 @@ import { registerWorkspaceSymbolsTool } from "./workspace-symbols.ts"
 export function registerTools(server: McpServer, context: ToolContext) {
   registerDefinitionTool(server, context)
   registerReferencesTool(server, context)
+  registerResolveSymbolsTool(server, context)
   registerHoverTool(server, context)
   registerLeanGoalTool(server, context)
   registerSymbolsTool(server, context)

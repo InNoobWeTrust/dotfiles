@@ -1,15 +1,17 @@
 import assert from "node:assert/strict"
 import { chmod, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
-import { delimiter, dirname, join, resolve } from "node:path"
+import { delimiter, join, resolve } from "node:path"
 import { Client } from "@modelcontextprotocol/sdk@1/client/index.js"
 import { StdioClientTransport } from "@modelcontextprotocol/sdk@1/client/stdio.js"
 
 const workspace = await mkdtemp(join(tmpdir(), "ast-grep-mcp-e2e-"))
 const bin = join(workspace, "bin")
+const realBin = join(workspace, "real-bin")
 const entrypoint = resolve(import.meta.dir, "../bin/mcp-lsp")
 const transports: StdioClientTransport[] = []
 await mkdir(bin)
+await mkdir(realBin)
 // The launcher is a POSIX sh shim over Bun: the restricted PATHs below gain a
 // separate directory holding only the executables that shim depends on.
 const externalBin = join(workspace, "external-bin")
@@ -57,6 +59,7 @@ const staticTools = [
   "references",
   "rename",
   "request",
+  "resolve_symbols",
   "symbols",
   "workspace_symbols",
 ]
@@ -87,6 +90,12 @@ async function connect(path: string) {
 
 const query = { language: "javascript", paths: ["sample.js"], pattern: "console.log($A)" }
 const search = (client: Client, input: Record<string, unknown> = query) =>
+  client.callTool(
+    { name: "ast_grep_search", arguments: { ...input, symbol_ids: input.symbol_ids ?? false } },
+    undefined,
+    { timeout: 40_000 },
+  )
+const searchDefault = (client: Client, input: Record<string, unknown> = query) =>
   client.callTool({ name: "ast_grep_search", arguments: input }, undefined, { timeout: 40_000 })
 async function expectError(client: Client, input: Record<string, unknown>, message: RegExp) {
   const response = await search(client, input)
@@ -96,21 +105,42 @@ async function expectError(client: Client, input: Record<string, unknown>, messa
 
 interface Match {
   text: string
+  charCount?: number
   file: string
-  range: { byteOffset: { start: number; end: number } }
+  range: {
+    byteOffset: { start: number; end: number }
+    start: { line: number; column: number }
+    end: { line: number; column: number }
+    extent?: string
+  }
   replacement?: string
   replacementOffsets?: { start: number; end: number }
-  metaVariables?: { single: { A: { text: string } } }
+  metaVariables?: {
+    single: {
+      A: {
+        text: string
+        range: {
+          byteOffset?: { start: number; end: number }
+          start: { line: number; column: number }
+          end?: { line: number; column: number }
+        }
+      }
+    }
+  }
+  lines?: string[]
+  custom?: string
 }
 interface SearchResult {
   matches: Match[]
   totalMatches: number
   truncated: boolean
   warnings: string
+  symbolWarnings?: string[]
 }
 
 async function realCli(executable: string) {
-  const { client } = await connect(dirname(executable))
+  await symlink(executable, join(realBin, "ast-grep"))
+  const { client } = await connect(realBin)
   const original = await readFile(join(workspace, "sample.js"), "utf8")
   const response = await search(client, { ...query, rewrite: "logger($A)", maxMatches: 1 })
   assert(!response.isError, JSON.stringify(response))
@@ -120,12 +150,39 @@ async function realCli(executable: string) {
   assert.equal(preview.matches.length, 1)
   const match = preview.matches[0]
   assert(match)
+  assert.equal(match.file, "sample.js")
+  assert.equal("charCount" in match, false)
   assert.equal(match.replacement, 'logger("é")')
   assert.deepEqual(match.replacementOffsets, match.range.byteOffset)
   assert.equal(match.range.byteOffset.end, Buffer.byteLength('console.log("é")'))
   assert.equal(match.metaVariables?.single.A.text, '"é"')
   assert.match(preview.warnings, /custom languages are ignored/)
   assert.equal(await readFile(join(workspace, "sample.js"), "utf8"), original)
+
+  // This records the real CLI's current coordinate unit; augmentation never consumes it.
+  await writeFile(join(workspace, "unicode.js"), 'const café = console.log("é");\n')
+  const unicode = await search(client, {
+    language: "javascript",
+    paths: ["unicode.js"],
+    pattern: "console.log($A)",
+  })
+  assert(!unicode.isError, JSON.stringify(unicode))
+  const unicodeMatch = decode<SearchResult>(unicode).matches[0]
+  assert(unicodeMatch)
+  assert.equal(unicodeMatch.file, "unicode.js")
+  assert.equal("charCount" in unicodeMatch, false)
+  assert.equal(unicodeMatch.range.byteOffset.start, Buffer.byteLength("const café = "))
+  assert.deepEqual(unicodeMatch.range.start, { line: 1, column: 13 })
+  assert.equal(unicodeMatch.range.end.line, 1)
+
+  const degraded = await searchDefault(client, query)
+  assert(!degraded.isError, JSON.stringify(degraded))
+  const degradedResult = decode<SearchResult>(degraded)
+  assert.equal(degradedResult.matches.length, 2)
+  assert(degradedResult.matches.every((entry) => !("symbol" in entry)))
+  assert.equal(degradedResult.symbolWarnings?.length, 1)
+  assert.match(degradedResult.symbolWarnings?.[0] ?? "", /No .*language server|no language server/i)
+
   const python = await search(client, {
     language: "python",
     paths: ["sample.py"],
@@ -142,7 +199,10 @@ async function realCli(executable: string) {
   for (const file of [".hidden.js", "--flag.js"]) {
     const response = await search(client, { ...query, paths: [file] })
     assert(!response.isError)
-    assert.equal(decode<SearchResult>(response).matches.length, 1)
+    const found = decode<SearchResult>(response).matches
+    assert.equal(found.length, 1)
+    assert.equal(found[0]?.file, file)
+    assert.equal("charCount" in (found[0] ?? {}), false)
   }
   const kind = await search(client, {
     language: "javascript",
@@ -158,7 +218,7 @@ async function realCli(executable: string) {
     decode<SearchResult>(traversal)
       .matches.map((match) => match.file)
       .sort(),
-    [join(workspace, "tree/.hidden.js"), join(workspace, "tree/visible.js")],
+    ["tree/.hidden.js", "tree/visible.js"],
   )
   const selector = await search(client, {
     ...query,
@@ -191,7 +251,7 @@ async function fixtures() {
   await writeFile(
     fixture,
     `#!${process.execPath}
-import { readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, readFileSync, writeFileSync } from "node:fs";
 const mode = readFileSync("mode", "utf8");
 if (process.argv[2] === "--version") {
   if (mode === "slow") await Bun.sleep(100);
@@ -204,12 +264,21 @@ if (process.argv[2] === "--version") {
 } else {
   writeFileSync("ast-child.pid", String(process.pid));
   writeFileSync("ast-argv.json", JSON.stringify(process.argv.slice(2)));
-  if (mode === "hang") await new Promise(resolve => setTimeout(resolve, 60000));
+  if (mode === "hang") {
+    while (readFileSync("mode", "utf8") === "hang") await Bun.sleep(10);
+    console.log("[]");
+  }
+  else if (mode === "fifo") {
+    appendFileSync("queue-order", (process.argv.slice(2).find(arg => arg.startsWith("--pattern=")) ?? "none") + "\\n");
+    await Bun.sleep(25);
+    console.log("[]");
+  }
   else if (mode === "stdout") await Bun.write(Bun.stdout, Buffer.alloc(4 * 1024 * 1024 + 1, 32));
   else if (mode === "stderr") await Bun.write(Bun.stderr, Buffer.alloc(64 * 1024 + 1, 32));
   else if (mode === "error") { console.error("fixture parse failure"); process.exitCode = 2; }
   else if (mode === "malformed") console.log("not-json");
   else if (mode === "shape") console.log("{}");
+  else if (mode === "mapped") console.log(JSON.stringify([{"text":"x","charCount":1,"file":"sample.js","language":"JavaScript","lines":["x"],"custom":"kept","range":{"byteOffset":{"start":4,"end":5},"start":{"line":2,"column":4},"end":{"line":3,"column":7},"extent":"kept"},"metaVariables":{"single":{"A":{"text":"x","range":{"byteOffset":{"start":4,"end":5},"start":{"line":8,"column":2}}}}}}]));
   else if (mode === "inconsistent") { console.log('[{"text":"x","file":"x.js","language":"JavaScript","range":{"byteOffset":{"start":0,"end":1},"start":{"line":0,"column":0},"end":{"line":0,"column":1}}}]'); process.exitCode = 1; }
   else { console.log("[]"); process.exitCode = 1; }
 }
@@ -260,6 +329,31 @@ if (process.argv[2] === "--version") {
     await mode("normal")
     assert(!(await search(client)).isError, `request slot leaked after ${value}`)
   }
+  await mode("mapped")
+  const mappedBaseline = decode<SearchResult>(await search(client, { ...query, symbol_ids: false }))
+  const mappedAugmented = decode<SearchResult>(await searchDefault(client, query))
+  for (const mapped of [mappedBaseline, mappedAugmented]) {
+    const entry = mapped.matches[0]
+    assert(entry)
+    assert.deepEqual(entry.range.start, { line: 3, column: 4 })
+    assert.deepEqual(entry.range.end, { line: 4, column: 7 })
+    assert.deepEqual(entry.range.byteOffset, { start: 4, end: 5 })
+    assert.equal(entry.range.extent, "kept")
+    assert.equal(entry.custom, "kept")
+    assert.equal(entry.text, "x")
+    assert.equal(entry.file, "sample.js")
+    assert.equal("charCount" in entry, false)
+    assert.equal(entry.range.byteOffset.start, 4)
+    assert.equal(entry.range.start.column, 4)
+    assert.equal(entry.metaVariables?.single.A.text, "x")
+    assert.equal(entry.metaVariables?.single.A.range.start.line, 9)
+    assert.equal(entry.metaVariables?.single.A.range.end, undefined)
+    assert.equal("lines" in entry, false)
+  }
+  assert.equal("symbolWarnings" in mappedBaseline, false)
+  assert.equal(mappedAugmented.symbolWarnings?.length, 1)
+  await mode("normal")
+
   const argv = JSON.parse(await readFile(join(workspace, "ast-argv.json"), "utf8")) as string[]
   assert.deepEqual(argv.slice(0, 10), [
     "run",
@@ -278,23 +372,35 @@ if (process.argv[2] === "--version") {
 
   await mode("hang")
   await rm(join(workspace, "ast-child.pid"))
-  const pending = search(client)
+  const active = search(client)
   const pid = await waitForPid()
-  await expectError(client, query, /already active/)
-  const timeout = await pending
-  assert.equal(timeout.isError, true)
-  assert.match(decode<{ error: string }>(timeout).error, /timed out after 30000ms/)
-  assert.throws(() => process.kill(pid, 0), { code: "ESRCH" })
+  const queued = Array.from({ length: 4 }, () => search(client))
+  await expectError(client, query, /ast-grep request queue full/)
   await mode("normal")
-  assert(!(await search(client)).isError)
+  const queuedResults = await Promise.all([active, ...queued])
+  assert(queuedResults.every((response) => !response.isError))
+  assert.throws(() => process.kill(pid, 0), { code: "ESRCH" })
+
+  await mode("fifo")
+  await rm(join(workspace, "queue-order"), { force: true })
+  const fifo = await Promise.all(
+    ["one", "two", "three"].map((pattern) => search(client, { ...query, pattern })),
+  )
+  assert(fifo.every((response) => !response.isError))
+  assert.deepEqual((await readFile(join(workspace, "queue-order"), "utf8")).trim().split("\n"), [
+    "--pattern=one",
+    "--pattern=two",
+    "--pattern=three",
+  ])
 
   await mode("hang")
   await rm(join(workspace, "ast-child.pid"))
   const shutdownRequest = search(client).catch(() => null)
+  const shutdownQueued = search(client).catch(() => null)
   const shutdownPid = await waitForPid()
   assert(transport.pid)
   process.kill(transport.pid, "SIGTERM")
-  await shutdownRequest
+  await Promise.all([shutdownRequest, shutdownQueued])
   await waitForExit(shutdownPid)
   await client.close()
 
@@ -310,7 +416,7 @@ if (process.argv[2] === "--version") {
   await waitForExit(probePid)
   await closing.close()
   console.log(
-    "PASS subprocess fixtures: missing binary/no sg, version gate, paths, fixed argv, process/malformed/output-cap errors, slot recovery, one active request, 30s timeout+kill, search/probe shutdown+kill",
+    "PASS subprocess fixtures: missing binary/no sg, version gate, paths, fixed argv, process/malformed/output-cap errors, bounded FIFO queue, full-queue rejection, rejection recovery, mode-switch hang completion, and search/probe shutdown+kill",
   )
 }
 

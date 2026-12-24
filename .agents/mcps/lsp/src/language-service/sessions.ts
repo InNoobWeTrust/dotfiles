@@ -6,6 +6,7 @@ import { type Discovered, discover } from "./discovery/discovery.ts"
 import { recipeLanguages } from "./discovery/recipes.ts"
 import { detectProjectRoot } from "./discovery/roots.ts"
 import type { LspClient } from "./protocol/client.ts"
+import { hintColdStart } from "./protocol/cold-start.ts"
 import { requireCapability } from "./protocol/semantics.ts"
 
 /** Methods the bridge owns; raw requests for them are rejected. */
@@ -54,6 +55,7 @@ export interface DiagnosticsResult {
   items: unknown[]
   source: "pull" | "push" | "cache"
   note?: string
+  receivedAt?: number
 }
 
 function isObject(value: unknown): value is Record<string, unknown> {
@@ -389,12 +391,19 @@ export class SessionManager {
         textDocument: { uri: file.uri },
       })
       const items = isObject(result) && Array.isArray(result.items) ? result.items : []
-      session.diagnostics.set(file.uri, { items, receivedAt: Date.now() })
-      return { items, source: "pull" }
+      const receivedAt = Date.now()
+      session.diagnostics.set(file.uri, { items, receivedAt })
+      return { items, source: "pull", receivedAt }
     }
     const cached = session.diagnostics.get(file.uri)
-    if (!synced) return { items: cached?.items ?? [], source: "cache" }
-    if (cached && cached.receivedAt >= syncedAt) return { items: cached.items, source: "push" }
+    if (!synced)
+      return {
+        items: cached?.items ?? [],
+        source: "cache",
+        ...(cached ? { receivedAt: cached.receivedAt } : {}),
+      }
+    if (cached && cached.receivedAt >= syncedAt)
+      return { items: cached.items, source: "push", receivedAt: cached.receivedAt }
     const items = await new Promise<unknown[] | undefined>((resolve) => {
       const listeners = session.listeners.get(file.uri) ?? new Set<(items: unknown[]) => void>()
       let timer: ReturnType<typeof setTimeout>
@@ -410,11 +419,15 @@ export class SessionManager {
         resolve(undefined)
       }, this.diagnosticsWaitMs)
     })
-    if (items) return { items, source: "push" }
+    if (items) {
+      const pushed = session.diagnostics.get(file.uri)
+      return { items, source: "push", ...(pushed ? { receivedAt: pushed.receivedAt } : {}) }
+    }
     return {
       items: cached?.items ?? [],
       source: "cache",
       note: `no fresh diagnostics were published within ${this.diagnosticsWaitMs}ms; results may be stale`,
+      ...(cached ? { receivedAt: cached.receivedAt } : {}),
     }
   }
 
@@ -435,16 +448,30 @@ export class SessionManager {
       )
     if (input.file !== undefined) {
       const acquired = await this.acquire(input.file, { server: input.server })
-      return acquired.session.client.call(input.method, input.params ?? null)
+      try {
+        return await acquired.session.client.call(input.method, input.params ?? null, {
+          retry: false,
+        })
+      } catch (cause) {
+        return hintColdStart(cause)
+      }
     }
     if (input.server !== undefined) {
       const session = await this.ensure(await this.recipeById(input.server))
-      return session.client.call(input.method, input.params ?? null)
+      try {
+        return await session.client.call(input.method, input.params ?? null, { retry: false })
+      } catch (cause) {
+        return hintColdStart(cause)
+      }
     }
     const live = this.live()
     if (live.length === 1) {
       live[0].lastUsed = Date.now()
-      return live[0].client.call(input.method, input.params ?? null)
+      try {
+        return await live[0].client.call(input.method, input.params ?? null, { retry: false })
+      } catch (cause) {
+        return hintColdStart(cause)
+      }
     }
     if (live.length === 0)
       throw new Error("No language server session is warm yet; pass file or server to choose one.")
@@ -474,10 +501,13 @@ export class SessionManager {
         )
       else {
         const found = await this.found()
-        if (found.length !== 1)
+        if (found.length !== 1) {
+          const ids = found.slice(0, 3).map((recipe) => recipe.id)
+          const installed = ids.length > 0 ? `: ${ids.join(", ")}` : ""
           throw new Error(
-            `No session is warm and no single server can be inferred; pass file or server (installed: ${this.installedList(found)}).`,
+            `No session is warm and no single server can be inferred (${found.length} installed${installed}; pass file or server)`,
           )
+        }
         session = await this.ensure(found[0])
       }
     }

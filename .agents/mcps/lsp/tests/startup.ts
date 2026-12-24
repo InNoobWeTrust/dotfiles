@@ -28,6 +28,7 @@ const staticTools = [
   "references",
   "rename",
   "request",
+  "resolve_symbols",
   "symbols",
   "workspace_symbols",
 ]
@@ -40,7 +41,8 @@ const deadline = setTimeout(() => {
 }, 20000)
 try {
   await client.connect(transport)
-  const initialTools = (await client.listTools()).tools.map((tool) => tool.name).sort()
+  const listed = await client.listTools()
+  const initialTools = listed.tools.map((tool) => tool.name).sort()
   assert.deepEqual(initialTools, staticTools)
   console.log(`PASS executable startup, initialize and static tools/list: ${command}`)
 

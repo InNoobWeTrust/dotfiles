@@ -22,7 +22,7 @@ export function registerDiagnosticsTool(server: McpServer, context: ToolContext)
     "diagnostics",
     {
       description:
-        "Diagnostics for a file as one array: the selected server's row first, then applicable native checks. Includes RDFLib syntax for .ttl, .rq and .sparql. Filter CLI tools with tools, force a server, or raise timeoutMs for slow project checks.",
+        "Read-only file diagnostics in one array: selected LSP row first, then applicable native checks. LSP includes ISO receivedAt freshness when available; RDFLib syntax covers .ttl/.rq/.sparql. Filter with tools, select a server, or raise timeoutMs for slow checks.",
       inputSchema: {
         ...fileShape,
         server: z.string().min(1).optional().describe("Optional installed recipe ID to force."),
@@ -72,6 +72,9 @@ export function registerDiagnosticsTool(server: McpServer, context: ToolContext)
                 ...digest,
                 source: diagnostics.source,
                 ...(diagnostics.note ? { note: diagnostics.note } : {}),
+                ...(diagnostics.receivedAt !== undefined
+                  ? { receivedAt: new Date(diagnostics.receivedAt).toISOString() }
+                  : {}),
               },
               diagnostics.source,
             ),

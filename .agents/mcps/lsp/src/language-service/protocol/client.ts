@@ -9,6 +9,9 @@ import {
 } from "vscode-jsonrpc@8"
 import { type ChildProcessWithoutNullStreams, spawn } from "node:child_process"
 import { pathToFileURL } from "node:url"
+import { COLD_START_ERROR, RETRY_HINT_SUFFIX } from "./cold-start.ts"
+
+export { hintColdStart } from "./cold-start.ts"
 
 export type JsonObject = Record<string, unknown>
 
@@ -23,6 +26,18 @@ interface ClientOptions {
   requestTimeoutMs?: number
 }
 
+interface CallOptions {
+  retry?: boolean
+}
+
+const RETRYABLE_READS = new Set([
+  "textDocument/documentSymbol",
+  "textDocument/definition",
+  "textDocument/references",
+  "textDocument/hover",
+  "textDocument/diagnostic",
+  "workspace/symbol",
+])
 function isObject(value: unknown): value is JsonObject {
   return value !== null && typeof value === "object" && !Array.isArray(value)
 }
@@ -35,6 +50,23 @@ function isPosition(value: unknown): value is { line: number; character: number 
     Number.isInteger(value.character) &&
     Number(value.character) >= 0
   )
+}
+
+function errorMessage(cause: unknown): string {
+  return cause instanceof Error ? cause.message : String(cause)
+}
+
+function isTimeout(cause: unknown): boolean {
+  return /^LSP .+ timed out after \d+ms$/.test(errorMessage(cause))
+}
+
+function appendRetryHint(cause: unknown): never {
+  if (cause instanceof Error) {
+    if (!cause.message.endsWith(RETRY_HINT_SUFFIX)) cause.message += RETRY_HINT_SUFFIX
+    throw cause
+  }
+  const message = errorMessage(cause)
+  throw new Error(message.endsWith(RETRY_HINT_SUFFIX) ? message : `${message}${RETRY_HINT_SUFFIX}`)
 }
 
 function validateChanges(changes: unknown, fullSync: boolean): void {
@@ -204,7 +236,7 @@ export class LspClient {
   }
 
   /** Native feature request or validated explicit sync notification; never filters capabilities. */
-  async call(method: string, params: JsonObject): Promise<unknown> {
+  async call(method: string, params: JsonObject, options: CallOptions = {}): Promise<unknown> {
     if (this.stopping || this.stopped) throw new Error("LSP client is stopped")
     const operation = this.queue.then(async () => {
       if (!this.initialized || this.transportClosed || this.stopping)
@@ -215,7 +247,32 @@ export class LspClient {
       ) {
         return this.syncDocument(method, params)
       }
-      return this.request(method, params, this.options.requestTimeoutMs ?? 30000)
+      const timeoutMs = this.options.requestTimeoutMs ?? 30000
+      let retriesAttempted = 0
+      for (let attempt = 0; attempt < 3; attempt++) {
+        try {
+          return await this.request(method, params, timeoutMs)
+        } catch (cause) {
+          const retryable =
+            options.retry !== false &&
+            RETRYABLE_READS.has(method) &&
+            !isTimeout(cause) &&
+            COLD_START_ERROR.test(errorMessage(cause)) &&
+            attempt < 2
+          if (!retryable) {
+            if (retriesAttempted > 0) return appendRetryHint(cause)
+            throw cause
+          }
+          await new Promise((resolve) => setTimeout(resolve, attempt === 0 ? 500 : 1000))
+          if (this.stopping || this.stopped || this.transportClosed) {
+            const stopped = new Error("LSP client stopped before cold-start retry")
+            if (retriesAttempted > 0) return appendRetryHint(stopped)
+            throw stopped
+          }
+          retriesAttempted += 1
+        }
+      }
+      throw new Error("unreachable cold-start retry state")
     })
     // Recover only the ordering tail; the caller still receives the original rejection.
     this.queue = operation.then(
