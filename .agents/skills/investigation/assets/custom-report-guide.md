@@ -1,204 +1,44 @@
 # Custom Report Format Guide
 
-**Use this when none of the standard templates match your exploration purpose.**
-
----
-
-## When to Use Custom Format
-
-Check the [report-template selector](../references/code-exploration.md#report-templates-pick-one) before designing a custom report.
-
-**Use custom format when exploring:**
-- Build/deployment pipelines
-- Test infrastructure
-- Documentation systems
-- Data migration scripts
-- Performance bottlenecks
-- Security boundaries
-- Logging/monitoring systems
-- [Any other specialized concern]
-
----
-
-## How to Specify Custom Format
-
-Use the [custom format template](#custom-format-template) below. Specify the decision the report must support and choose a brevity target such as short (under 50 lines), medium (under 100) or comprehensive.
-
----
-
-## Custom Format Examples
-
-### Example 1: Build Pipeline Exploration
-
-```markdown
-Explore the build pipeline for this project.
-
-Return a discovery report with:
-
-1. **Build Stages**: List each stage, script location, inputs/outputs
-2. **Artifact Outputs**: Where compiled/bundled files are written
-3. **Environment Variables**: Which env vars affect the build
-4. **Failure Points**: Common build errors and their triggers
-5. **Optimization Opportunities**: Slow stages or redundant work
-
-Format: Markdown with file:line references
-Brevity: Medium (< 100 lines)
-```
-
-### Example 2: Test Infrastructure Exploration
-
-```markdown
-Explore the test infrastructure and organization.
-
-Return a discovery report with:
-
-1. **Test Categories**: Unit/integration/e2e, where each lives
-2. **Test Runners**: What tools run tests, configuration files
-3. **Fixtures & Mocks**: Shared test data and mock implementations
-4. **Coverage Tooling**: How coverage is measured and reported
-5. **CI Integration**: How tests run in CI/CD pipeline
-6. **Pain Points**: Slow tests, flaky tests, missing coverage
-
-Format: Markdown with file:line references
-Brevity: Medium (< 100 lines)
-```
-
-### Example 3: Performance Profiling Entry Points
-
-```markdown
-Explore where performance bottlenecks can be investigated.
-
-Return a discovery report with:
-
-1. **Profiling Hooks**: Existing instrumentation, logging, metrics
-2. **Critical Paths**: High-traffic code paths worth profiling
-3. **Known Slow Operations**: Database queries, API calls, file I/O
-4. **Optimization History**: Past performance improvements (git log, comments)
-5. **Monitoring Integration**: How performance metrics are collected
-
-Format: Markdown with file:line references
-Brevity: Short (< 50 lines)
-```
-
-### Example 4: Security Boundary Mapping
-
-```markdown
-Explore security boundaries and trust zones.
-
-Return a discovery report with:
-
-1. **Trust Boundaries**: Where external data enters the system
-2. **Input Validation**: Where/how user input is validated
-3. **Authentication Points**: Entry points requiring auth
-4. **Authorization Checks**: Where permissions are enforced
-5. **Sensitive Data Flow**: Where secrets/PII are handled
-6. **Known Vulnerabilities**: TODO comments, security issues
-
-Format: Markdown with file:line references
-Brevity: Medium (< 100 lines)
-```
-
----
+Use when none of the standard templates in [report-template selector](../references/code-exploration.md#report-templates-pick-one) fit (e.g., build/deploy pipelines, test infra, docs, migrations, perf bottlenecks, security boundaries, logging/monitoring).
 
 ## Custom Format Template
 
-Use this structure for your custom report specification:
+Specify the decision supported and a brevity target (`Short < 50 lines`, `Medium < 100 lines`, `Comprehensive`).
 
 ```markdown
-Explore [your specific goal/question].
+Explore [specific goal/question].
+**Context:** [1–2 sentences on why this matters]
 
-**Context**: [1-2 sentences explaining why this matters]
+Return a discovery report with:
+1. **[Section Name]:** [data points + format: table/list/code/prose]
+2. **[Section Name]:** [what to capture and how to present it]
+3. **Confidence & Gaps:** Confidence [H/M/L], unclear areas, assumptions
 
-Return a discovery report with these sections:
-
-1. **[Section Name]**: 
-   - [Specific data point to include]
-   - [Specific data point to include]
-   - [Format: table / list / code block / prose]
-
-2. **[Section Name]**:
-   - [What to capture]
-   - [How to present it]
-
-3. **[Section Name]**:
-   - [What to identify]
-
-4. **Confidence & Gaps**:
-   - Confidence: [H/M/L]
-   - Unclear Areas: [what couldn't be determined]
-   - Assumptions: [what was inferred]
-
-Format Requirements:
-- Markdown with `file:line` references for all claims
-- Prioritize: [actionable / comprehensive / concise]
-- Code examples: [Yes/No, and how many]
-
-Brevity Target: [Short / Medium / Comprehensive]
+Format: Markdown with `file:line` refs; prioritize [actionable/concise/comprehensive]; code examples [Yes/No, count].
+Brevity: [Short < 50 / Medium < 100 / Comprehensive].
 ```
 
----
+## Example Prompts
 
-## Best Practices for Custom Formats
+- **Build pipeline** (`Medium`): stages + script locations + I/O; artifact outputs; env vars; common failure points; slow/redundant stages.
+- **Test infra** (`Medium`): categories + paths; runners/configs; fixtures/mocks; coverage tooling; CI integration; slow/flaky/missing tests.
+- **Perf profiling entry points** (`Short`): existing profiling hooks; critical paths; known slow DB/API/IO ops; past perf history; monitoring integration.
+- **Security boundaries** (`Medium`): trust boundaries; input validation; auth points; authz checks; sensitive data/PII flow; known vulnerabilities/TODOs.
 
-### ✅ Do:
-- **Be specific**: "List database schema files" not "find data stuff"
-- **Request structure**: Tables, lists, code blocks make reports scannable
-- **Set brevity targets**: Prevent 500-line reports when 50 lines suffice
-- **Include confidence section**: Always ask for gaps/assumptions
-- **Use file:line format**: Makes findings verifiable and navigable
+## Best Practices
 
-### ❌ Don't:
-- **Be vague**: "Tell me about the codebase" (too broad)
-- **Ask for everything**: Request only what you need to make a decision
-- **Omit format guidance**: Unstructured prose is hard to act on
-- **Forget edge cases**: Ask for "common errors" and "gotchas" sections
-- **Skip validation**: Ask how findings can be verified/tested
+- **Do:** Be specific ("list schema files", not "data stuff"), request tables/lists, set brevity targets, require confidence/gaps/assumptions, require `file:line` refs.
+- **Don't:** Be vague, ask for everything, omit format guidance, forget edge cases/gotchas, skip verification/test hooks.
+- **Compose templates:** Mix elements as needed (e.g., Logic Bubble + API Surface + Security Boundaries for auth).
 
----
+## Output Validation Checklist
 
-## Template Composition (Mix & Match)
+- [ ] Requested sections present
+- [ ] `file:line` refs on claims
+- [ ] Confidence level stated
+- [ ] Gaps/assumptions acknowledged
+- [ ] Length matches brevity target
+- [ ] Actionable next steps clear
 
-You can combine elements from standard templates:
-
-```markdown
-Explore user authentication system.
-
-Use hybrid format combining:
-- **Logic Bubble** (entry/exit points for login flow)
-- **API Surface** (authentication endpoints)
-- **Security Boundaries** (input validation, session management)
-
-Return report with sections:
-[Specify which sections from each template]
-```
-
----
-
-## Output Validation
-
-After receiving custom report, verify it contains:
-- [ ] Requested sections are present
-- [ ] File paths use `file:line` format
-- [ ] Confidence level is stated
-- [ ] Gaps/assumptions are acknowledged
-- [ ] Report length matches brevity target
-- [ ] Actionable next steps are clear
-
-If missing critical information, request follow-up exploration focusing on gaps.
-
----
-
-## Iteration Strategy
-
-Custom reports often require refinement:
-
-1. **First pass**: Broad custom format to understand domain
-2. **Identify gaps**: What was unclear or insufficient?
-3. **Second pass**: Focused exploration on specific gaps
-4. **Synthesize**: Combine findings into actionable plan
-
-Don't expect perfect reports on first attempt for novel exploration domains.
-
----
-
-**Next Steps**: Use this guide when standard templates don't fit, iterate on report format until you have decision-making information.
+For novel domains, run a broad first pass, identify gaps, then run a focused second pass.

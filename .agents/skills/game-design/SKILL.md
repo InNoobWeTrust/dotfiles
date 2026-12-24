@@ -1,6 +1,6 @@
 ---
 name: game-design
-description: "Design or tune a tabletop or video game. Use for core loops, meaningful choices, rules, encounter and level design, balance, progression, game feel, or art direction tied to play."
+description: "Design or tune tabletop/video games: core loops, choices, rules, levels, balance, progression, game feel, or art direction tied to play."
 metadata:
   lifecycle: "Prototype"
   created: "2026-12-08"
@@ -9,27 +9,27 @@ metadata:
 
 # Game design
 
-Use this workflow to create or revise a game concept, rule set, level or art direction. A question about what the current rules allow or how people played calls for a playtest. A confirmed implementation defect can go directly to the person fixing it.
+Create or revise a game concept, rule set, level, or art direction. For what current rules allow or how people played, run a playtest; route confirmed bugs directly to the fixer.
 
-For an art-direction brief, go directly to [Game feel and art direction](references/levels-and-feedback.md#game-feel-and-art-direction). Finish with the cue the player needs to recognize, how it appears in a representative scene or board position, and a way to check recognition at play size or viewing distance.
+For art-direction briefs, jump to [Game feel and art direction](references/levels-and-feedback.md#game-feel-and-art-direction) and deliver: player cue to recognize, scene/board appearance, and play-size/distance recognition check.
 
 ## Find the decision at the heart of play
 
-1. Identify the players, what they already know, how they participate, and the relevant limits of the session, controls or physical components. For a revision, recover the current rules and the moment that prompted the change.
-2. Describe one experience in terms a player could recognize. “I saw the tide coming and chose which delivery to save” gives more direction than “exciting.” Name a behavior you expect and one that would make you reconsider. A feeling remains a hypothesis until players describe it.
-3. Trace one loop from the player's point of view. What can they see? What actions can they take? What do those actions cost? How does the world respond, and what decision becomes possible next? Include an ending, reset or voluntary stopping point that fits the game. In open-ended play the player may choose the goal.
+1. **Context:** Players, prior knowledge, participation, and session/control/component limits (for revisions, recover current rules and the trigger moment).
+2. **Experience:** Describe one recognizable player moment (not “exciting”), plus an expected behavior and a disconfirming one. A feeling is a hypothesis until players report it.
+3. **Core loop:** From the player's view, trace visible state → legal actions → costs → world response → next decision → fitting end/reset/stop point.
 
-The MDA framework connects authored mechanics, the behavior that emerges during play, and the experience players have. Work in both directions. When a rule is working as written but the play feels wrong, revisit the behavior the rule encourages. [Hunicke, LeBlanc and Zubek on MDA](https://www.cs.northwestern.edu/~hunicke/pubs/MDA.pdf)
+Use [MDA](https://www.cs.northwestern.edu/~hunicke/pubs/MDA.pdf) in both directions: if a rule works as written but play feels wrong, revisit the behavior it encourages.
 
 ## Make a playable slice
 
-- Pick the uncertainty that could change the design. For a turn-based choice, give enough initial state, legal actions, costs, turn order and resolution for a second person to play through it. For a movement or timing question, include the actual input and response being judged. For an information puzzle, preserve what each player can see and when they see it.
-- Match fidelity to the question. Tokens and a written rule can reveal an impossible trade. A rough playable level can reveal a route nobody takes. Input latency or the readability of a silhouette needs a sample at the intended speed or viewing size. When the assignment is design-only, deliver the slice as a playable-on-paper rule or a brief for the needed prototype. [The Level Design Book on blockouts](https://book.leveldesignbook.com/process/blockout)
-- When designing rules or level choices, compare two plausible ways to play from the same start. Include what happens if someone waits, rushes, or ignores the advertised objective when that would be allowed. Work through the state changes. Check that promised outcomes are reachable and whether a cheap strategy bypasses the decision the player is meant to face.
-- When a rule causes a mismatch, tune it. Predict who will experience the change, what they will do differently, and what might get worse. Preserve an earlier case that should still work. For levels, economies, learning curves or game feel, use the relevant section of [Levels, balance and feedback](references/levels-and-feedback.md).
+- **Pick the decisive uncertainty:** Initial state, legal actions, costs, turn order, and resolution (turn-based); actual input/response (movement/timing); exact player visibility (information puzzle).
+- **Match fidelity to the question:** Paper tokens test trades; blockouts test routes ([Level Design Book](https://book.leveldesignbook.com/process/blockout)); play-speed/viewing-size samples test latency and silhouette readability.
+- **Compare two paths from the same start:** Include waiting, rushing, or ignoring the objective when legal. Trace state changes to verify promised outcomes are reachable and no cheap bypass skips the intended choice.
+- **Tune mismatches:** Predict who notices, what changes, and what might worsen; preserve a working case. See [Levels, balance and feedback](references/levels-and-feedback.md) for levels, economies, learning curves, and feel.
 
 ## Hand off a design someone can try
 
-For a playable slice, name the intended player and experience, give the exact design, and identify one question for the next playtest. For rules or level choices, show the trade-off in a worked turn or input sequence. For changes to game feel, show the input and expected response at play speed. Record the build or rule revision if one exists. Keep calculated results, designer assumptions and actual player evidence distinguishable. If a missing build, rule or audience prevents a conclusion, say which check can still be performed.
+Deliver: intended player + experience, exact slice design, worked turn/input trade-off (or play-speed input/response), one next playtest question, and build/rule revision if present. Keep calculated results, assumptions, and player evidence separate; state remaining checks if a build/rule/audience is missing.
 
-**Example.** A ferry game starts a route choice with three daylight and two fuel. The channel costs one daylight and two fuel. The canal costs two daylight and one fuel. Both reach the dock. Taking the channel leaves enough daylight for an optional two-daylight parcel pickup. Taking the canal leaves fuel for an optional one-fuel beacon repair. If the level ends at the dock and discards both resources, the routes lose that distinction. Show the optional jobs before the fork and ask a player what they were saving. The arithmetic establishes feasibility. The playtest establishes whether anyone saw and cared about the choice.
+**Example.** Ferry fork: 3 daylight, 2 fuel. Channel (1 daylight, 2 fuel) leaves daylight for an optional 2-daylight pickup; canal (2 daylight, 1 fuel) leaves fuel for an optional 1-fuel beacon repair. If the level ends discarding both resources, the choice collapses—expose optional jobs before the fork and ask what the player saved for.

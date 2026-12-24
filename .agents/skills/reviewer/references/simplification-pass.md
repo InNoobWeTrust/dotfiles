@@ -1,103 +1,76 @@
 ---
 metadata:
   prototype-added: "2026-12-17"
-  origin: "User intent: an adversarial simplifier must challenge overengineering before and after implementation, with an independent judge stopping at an acceptable local minimum while preserving requirements and behavior."
-  evaluation: "Walkthrough only before addition; paired evaluation deferred to the first 1–2 real uses."
-  maintenance-review: "Prototype. Reassess after 1–2 real uses; check whether the judge stops at a credible local minimum, whether false cuts are caught, and whether the loop stays bounded."
+  origin: "Adversarial simplifier with independent judge stopping at an acceptable local minimum."
+  evaluation: "Walkthrough only; paired evaluation deferred to first 1–2 real uses."
 ---
 
 # Simplification pass
 
-Adversarial review that removes complexity which does not earn its keep. The pass is a **review role**, not self-editing: the author, the simplifier and the judge are separate agents. The target is an acceptable **local** minimum for the current delivery phase, not a global optimum or minimum code size.
-
-**Reader:** a separately dispatched simplifier, and a separate judge receiving the packet. **Inputs:** the original requirement and constraints, the design/change revision and footprint, declared acceptance checks and current results, phase/exposure, and per-finding author responses. **Output:** a compact simplification report, a judge decision and the evidence packet; or an explicit stop.
+Adversarial review removing complexity that does not earn its keep. It is a **review role**, not self-editing: **author, simplifier, and judge are separate agents**. Target is an acceptable **local** minimum for the current delivery phase—not a global optimum or minimum code size.
 
 ## Roles and independence
 
 | Role | Owns | Must not |
 |---|---|---|
-| Author / implementer | The design or change; responds per-finding to each challenge with evidence | Simplify its own work, judge the result, or move the rubric |
-| Simplifier (this reviewer) | Concrete cuts, requirement/behavior impact, evidence | Implement the fix, accept its own finding, or judge the outcome |
-| Judge | The local-minimum decision against the packet; independently verifies requirement conformance (rubric item 1) against the original requirement and cumulative constraints | Be the author or simplifier; invent requirements or widen scope |
+| Author / implementer | Design or change; per-finding responses with evidence | Simplify own work, judge result, move rubric |
+| Simplifier (reviewer) | Concrete cuts, requirement/behavior impact, evidence | Implement fix, accept own finding, judge outcome |
+| Judge | Local-minimum decision; independently verifies rubric item 1 against original requirement + cumulative constraints | Be author or simplifier; invent requirements or widen scope |
 
-A separate supplied conformance receipt may provide evidence for rubric item 1 but does not replace the judge's ownership. A design-acceptance reviewer that did not author the design or the simplification findings may judge when the packet is current; otherwise dispatch a separate judge. Missing independence or missing declared checks blocks the pass; do not self-certify.
+Missing independence or declared checks blocks the pass (`UNVERIFIED` / pending).
 
 ## When to run
 
-| Phase | Trigger | Boundary |
-|---|---|---|
-| Design | A material design choice adds an abstraction, layer, service, queue, config surface, generalized framework, or material file/edit surface | Before the first dependent source write; the receipt is design evidence, not implementation authority |
-| Implementation | A bounded slice adds material complexity, or the author claims a simplification is needed | One reviewable slice; not every trivial edit; tests and gates stay intact |
-| Post-lock | Behavior is locked and the change is inside the footprint | Behavior-preserving cuts only; protect locked behavior with end-to-end or characterization checks before cutting; keep existing checks intact; stay inside the declared footprint |
+- **Design:** Material abstraction, layer, service, queue, config surface, generalized framework, or file/edit surface. Before first dependent write; receipt is design evidence, not implementation authority.
+- **Implementation:** Bounded slice adds material complexity. Keep tests/gates intact.
+- **Post-lock:** Inside verified footprint; behavior-preserving cuts only, protected by E2E/characterization checks. The existing independent maintainability assessor may serve as simplifier (reusing its findings); a separate judge remains mandatory.
 
-Skip the pass when there is no material complexity to challenge, or when the change is mechanical or formatting-only. Do not use it to relitigate settled requirements or to demand a global optimum.
-
-**Post-lock overlap:** The existing maintainability assessor for the same footprint may serve as the simplifier when independent of the author/implementer; the assessor may reuse findings it authored from that assessment but cannot accept or judge them; a separate judge remains mandatory. Reuse the same assessment rather than running two redundant reviews; only material, concrete simplify/remove findings from that assessment become simplification findings. Missing independence or declared checks makes the simplification outcome pending; mandatory assessment and cleanup proceed independently.
+Skip for mechanical/formatting-only edits or trivial slices. Never relitigate settled requirements.
 
 ## Procedure
 
-1. **Establish the baseline.** Read the original requirement, cumulative constraints, phase/exposure, declared checks and current results, and the artifact revision. Predeclare checks before reviewing findings; if checks are absent and cannot be established before the findings review, the pass is pending (`UNVERIFIED`). The author does not author the acceptance rubric after seeing the findings. For a design-phase pass where checks are declared but not yet runnable, mark the packet state `PREDECLARED_DESIGN`; this closes only the design simplification outcome.
-2. **Extract complexity.** For a design: proposed abstractions, layers, patterns, services, config, migration or compatibility machinery, speculative generality, and extra files/edit surface. For code: dead or speculative abstraction, duplicate paths, pass-through layers, unnecessary configuration, defensive machinery, ceremony, and avoidable diff surface.
-3. **Triage.** Apply [pragmatic triage](sub-reviewers/pragmatic-triage.md) (Ostrich, probability × impact) to each item. Keep only material findings: the complexity has a real current cost and a concrete simpler alternative. Style preferences and optional polish are not findings.
-4. **Challenge with a concrete alternative.** For each material finding, fill the challenge record below. The alternative must be specific enough to implement or delete, and must state what required behavior or obligation survives.
-5. **Recommend one correction.** Rank by reduction versus risk. The simplifier recommends at most one correction cycle, not a laundry list; the judge decides whether to request it.
-6. **Hand off the packet.** Send the judge the original requirement, artifact revision, checks, findings and per-finding author responses. Do not forward raw prose or the author's narrative alone.
-7. **Judge.** The judge applies the rubric and returns exactly one decision. When `REQUEST_ONE_CORRECTION`: the author applies exactly one correction; the judge then reruns all declared checks in the packet covering preserved behavior, plus affected gates, before deciding again. Each correction-and-reevaluation counts as one round under the loop breaker.
+1. **Establish baseline.** Read original requirement, cumulative constraints, phase/exposure, declared checks/results, and revision. Predeclare checks before reviewing findings (if absent, pass is pending/`UNVERIFIED`). Design-phase passes with predeclared, not-yet-runnable checks are marked `PREDECLARED_DESIGN` (closes only the design outcome).
+2. **Extract complexity.** Design: abstractions, layers, patterns, services, config, migration/compat machinery, speculative generality, extra files. Code: dead/speculative abstraction, duplicate paths, pass-through layers, unnecessary config, defensive machinery, ceremony, avoidable diff surface.
+3. **Triage** via [pragmatic triage](sub-reviewers/pragmatic-triage.md) (Ostrich, probability × impact). Keep only material findings with real current cost and a concrete simpler alternative.
+4. **Challenge** using the record below. Findings missing concrete alternative, current evidence, or requirement-preservation statement are evidence gaps (not counted as cuts).
+5. **Recommend one correction** (ranked by reduction vs risk).
+6. **Hand off compact packet** (original requirement, revision, checks, findings, per-finding author responses) to the judge.
+7. **Judge** applies rubric in order and returns one decision. On `REQUEST_ONE_CORRECTION`: author applies exactly one correction; judge reruns all declared checks covering preserved behavior plus affected gates. Each correction-and-reevaluation counts as one round under the [loop breaker](loop-and-revert.md#progress-based-loop-breaker).
 
 ## Challenge record
 
 ```markdown
 ## Simplification finding: <item>
-
 **Complexity**: <what exists or is proposed>
-**Current evidence**: <who reaches it today, what it costs, or why it is speculative>
+**Current evidence**: <who reaches it today, real cost, or why speculative>
 **Concrete alternative**: <delete, inline, flatten, hard-code, defer, or replace with X>
-**Requirement preserved**: <the original requirement/constraint and how the alternative still satisfies it>
+**Requirement preserved**: <original requirement/constraint and how alternative satisfies it>
 **Behavior impact**: <declared checks affected; expected PASS/FAIL/UNVERIFIED>
 **Evidence**: <source, caller, measurement, or disconfirming check>
 **Recommendation**: REMOVE | SIMPLIFY | DEFER | KEEP
 ```
 
-A finding without a concrete alternative, current evidence, or requirement-preservation statement is not actionable; record it as an evidence gap and do not count it as a cut or toward the correction cycle. (`UNVERIFIED` is a check and closure evidence result, not a finding quality label.)
+## Judge rubric (in order; any failure blocks acceptance)
 
-## Judge rubric
-
-Apply in order; a failure at any step blocks acceptance.
-
-1. **Requirement conformance** — the original wording and cumulative constraints still hold; no silent scope or acceptance change.
-2. **Behavior and checks** — At `PREDECLARED_DESIGN`: declared checks are predeclared but not yet runnable; acceptable only for the design outcome. At implementation or post-lock: all declared tests and gates must actually pass on the current revision; `UNVERIFIED` blocks closure. No existing test or gate is weakened to make the cut fit; removing a test requires a separate authority decision removing the corresponding behavior.
-3. **Concrete reduction** — no material complexity with a concrete current-evidence cut path remains unresolved, or at least one material item is removed or justified with evidence; rhetorical claims and optional polish do not count.
-4. **Obligations and proportionality** — safety, security, data integrity, accessibility, explicit deliverables and root-enabled compatibility survive; the reduction is worth the risk and effort for the current phase.
-5. **Independence and local minimum** — the judge is separate from author and simplifier; no material unresolved cut has a credible path, or the remaining ideas are speculative or disproportionate.
+1. **Requirement conformance** — original wording and cumulative constraints hold; no silent scope/acceptance change.
+2. **Behavior and checks** — `PREDECLARED_DESIGN` accepted only for design outcome; implementation/post-lock require all declared tests/gates passing on current revision (`UNVERIFIED` blocks closure). Never weaken tests or gates to fit a cut.
+3. **Concrete reduction** — no unresolved material complexity with a credible cut path, or at least one item removed/justified with evidence.
+4. **Obligations and proportionality** — safety, security, data integrity, a11y, deliverables, and root-enabled compatibility survive; reduction worth risk/effort for current phase.
+5. **Independence and local minimum** — judge is separate from author and simplifier; remaining ideas are speculative or disproportionate.
 
 ## Judge decisions
 
 | Decision | Use when | Effect |
 |---|---|---|
-| `ACCEPT_LOCAL_MINIMUM` | Requirements and checks pass; no material unresolved simplification with a credible path; remaining ideas are speculative, disproportionate, or supported by KEEP evidence. A zero-finding pass with all items KEEP and evidence is a valid local minimum; a manufactured cut is not required. | Close the simplification outcome; continue normal delivery. Not user acceptance. |
-| `REQUEST_ONE_CORRECTION` | One specific, in-scope, testable reduction is credible and its benefit exceeds risk and effort | Author applies exactly one correction; judge reruns declared checks for preserved behavior plus affected gates; each correction-and-reevaluation is one round. Repeated decisions are permitted within the bounded counter. |
-| `ESCALATE_AMBIGUITY` | The proposed cut requires changing an original/cumulative requirement, required behavior, explicit obligation, trust boundary, acceptance check, test/gate strength, or authority boundary | Stop the affected outcome; return the exact decision to its owner. A cut that is simply unproven or invalid without requesting a boundary change retains the unchanged artifact and may still yield `ACCEPT_LOCAL_MINIMUM`. |
-| `STOP_BLOCKED` | Required independence, evidence, or declared checks are unavailable, or the loop breaker triggers with no supported recovery | This is a judge decision label (not a delivery controller code). Maps to `STOP_NOT_VERIFIABLE` for missing independence/evidence/checks, or `STOP_OSCILLATION` for loop-breaker exhaustion with no recovery. Record the blocker and resumption state; do not simulate a pass. |
+| `ACCEPT_LOCAL_MINIMUM` | Requirements/checks pass; no material unresolved cut with credible path (zero-finding pass with KEEP evidence is valid) | Close simplification outcome; not user acceptance |
+| `REQUEST_ONE_CORRECTION` | One specific, in-scope, testable reduction beats risk/effort | Author applies one correction; judge reruns checks; counts as one round |
+| `ESCALATE_AMBIGUITY` | Cut requires changing requirement, behavior, explicit obligation, trust boundary, check/gate strength, or authority | Stop affected outcome; return decision to owner |
+| `STOP_BLOCKED` | Missing independence/evidence/checks (`STOP_NOT_VERIFIABLE`) or loop-breaker exhaustion (`STOP_OSCILLATION`) | Record blocker and resumption state; never simulate pass |
 
-## Stop criteria
+## Stop criteria & bias controls
 
-Stop the simplification outcome when any is true:
-
-- The judge accepts an acceptable local minimum.
-- After `REQUEST_ONE_CORRECTION`, the correction removes no material complexity and does not improve evidence for that outcome.
-- The bounded loop breaker triggers: three consecutive no-progress attempts, five correction rounds on the same unresolved outcome, or a reopened blocker.
-- A cut would change a requirement, weaken a test or gate, or cross an authority boundary → `ESCALATE_AMBIGUITY`.
-
-Do not stop merely because the code is smaller or the design is prettier; stop when the next reduction would cost more risk or effort than it saves for the current phase.
-
-## Bias controls
-
-- Source-first: the judge reads the requirement, artifact and checks before the author's or simplifier's narrative.
-- Disconfirmer: ask "what required behavior or real failure mode would this cut break?" and record the answer.
-- Require a concrete alternative and current evidence; reject vague "simplify this" findings.
-- Predeclare checks and do not move the rubric after seeing the artifact.
-- Use a separate agent per role; prefer a different model family when practical.
-- Keep the packet compact; do not forward raw transcripts or let verbosity or confidence substitute for evidence.
+- Stop on `ACCEPT_LOCAL_MINIMUM`, no-progress correction, loop-breaker trip (3 consecutive no-progress / 5 total rounds / reopened blocker), or boundary change (`ESCALATE_AMBIGUITY`).
+- Source-first (judge reads requirement/artifact/checks before narrative); disconfirmer ("what required behavior or real failure would this cut break?"); separate model family when practical; compact packet only.
 
 ## Evidence packet
 
@@ -120,11 +93,3 @@ judge_decision: ACCEPT_LOCAL_MINIMUM | REQUEST_ONE_CORRECTION | ESCALATE_AMBIGUI
 judge_rationale: ...
 remaining_risks: ...
 ```
-
-## Stops
-
-- No separate simplifier or judge available → report the pass pending; do not self-review or self-approve.
-- No declared checks for a behavior the cut touches → `UNVERIFIED`; add the check or leave the path untouched.
-- The cut changes required behavior, a test or gate, a trust boundary, or an explicit obligation → `ESCALATE_AMBIGUITY`; the owner decides.
-- The loop breaker triggers → diagnose and record a bounded recovery before another pass.
-- The artifact revision changes materially → invalidate the packet and re-run the affected review.

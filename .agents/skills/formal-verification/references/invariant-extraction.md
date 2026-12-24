@@ -1,41 +1,29 @@
 # Invariant Extraction
 
-Do this before writing a model, contract or proof, and before editing the implementation to satisfy a guessed property. The goal is one settled, already-established promise — not a property the agent invented because it is convenient to prove.
+Extract one settled, already-established promise before writing any model, contract, proof, or implementation edit.
 
 ## Steps
 
-1. **Locate the source.** Find the required behavior in an accepted requirement, decision record, issue or owner statement, with its identifier and revision. Separate the requirement from an implementation preference: "always use a lock" is a mechanism; "cleanup must not erase a completed publication" is the promise.
-2. **Name one invariant.** Choose the already-established promise whose failure is costly. State it in plain language and as a checkable condition over observable or modeled state. Do not bundle several unrelated properties into one check.
-3. **Name the permitted exception.** State which intentional operation may violate or remove the invariant, and why. If whether that exception is allowed is a product decision, stop and return the candidate invariant, the exception question and the consequence to the owner; do not prove a guessed promise. Record the owner's decision against the candidate revision.
-4. **Write one bad sequence.** Give a concrete trace: starting state, actor steps (including interleavings), and the violated state. This is the counterexample target for the old design and the sanity check for a deliberate break.
-5. **State what the property is not.** Record excluded actors, operations, versions, environment assumptions and mappings between model and code. These are assumptions, not proved results: a pass cannot establish them in a running system.
+1. **Locate the source:** Accepted requirement, decision record, issue, or owner statement (ID + revision). Separate promise ("cleanup must not erase a completed publication") from mechanism ("always use a lock").
+2. **Name one invariant:** Single costly promise in plain language and checkable form. Do not bundle unrelated properties.
+3. **Name the permitted exception:** Intentional operation allowed to break/remove the invariant, and why. If it is a product decision, stop and ask the owner; record the decision against the candidate revision.
+4. **Write one bad sequence:** Starting state, actor steps/interleavings, and violated state (target counterexample and non-vacuity guide).
+5. **State what the property is not:** Excluded actors, operations, versions, environment assumptions, and model-to-code mappings (assumptions, not proved results).
 
-Record the invariant, source/revision, exception and owner decision, bad sequence and assumptions in the owning change note, spec or test map before model/proof work. Keep accepted sources at their reviewed revision while a proposed change is pending.
+Record all five in the owning change note, spec, or test map before modeling.
 
 ## Return to the owner when
-
-- the permitted exception is a product decision (for example, whether an intentional user clear may erase completed state);
-- two candidate invariants conflict or the costly failure is contested;
-- the prose intent is unsettled (for example, whether a draft is discarded or saved on cancellation);
-- closing a goal would require changing the promise rather than strengthening an invariant, contract or proof.
-
-Bring the owner the candidate statement, the source facts, the exception options, the bad sequence and what would change; wait rather than submitting a proof of the wrong promise.
+- the permitted exception is a product decision;
+- candidate invariants conflict or failure cost is contested;
+- prose intent is unsettled (e.g., draft discarded vs. saved on cancel);
+- closing a goal requires changing the promise rather than strengthening the invariant/contract/proof.
 
 ## Skip formalization when
+Product intent is unsettled; the issue is discoverability/interaction; it is an access boundary on a shared host (enforce it—modeling unreachable hosts proves nothing); or the property is trivial / covered by a cheaper rung.
 
-- The question is product intent: ask which behavior is intended.
-- The question is discoverability or interaction: show or test the interaction.
-- The question is an access boundary on a shared host: enforce the boundary; proving a model in which the host is unreachable does not make it unreachable.
-- The property is trivial or a cheaper rung (graph check, type, test, property test) already covers it.
-
-## Worked example: completed vectors remain (QMD)
-
-Background: no checker was executed for this example, so its expected outcomes are illustrative, not a reproduced run:
-
-- **Property:** `CompletedVectorsRemain` — one indexing run's cleanup must not delete another run's completed publication for the same item. The invariant is about the outcome, not a mandated mechanism.
-- **Costly failure / bad sequence:** (1) run A examines an incomplete vector set and decides to clean it up; (2) before A deletes, run B publishes a complete set for the same item; (3) A acts on its stale observation and deletes B's completed work.
-- **Permitted exception:** an intentional user clear may erase the completed vectors. This exception is a product decision; proving "published vectors are never removed" would formalize the wrong promise.
-- **Model:** one document and one hash, two embedding runs and a clear operation. The old unguarded design is expected to violate the property; the fixed design passes; an alternative that atomically rechecks before deleting is also expected to pass. The property can reject a bad design without requiring one preferred implementation.
-- **Assumptions and exclusions:** the model excludes writers bypassing the public API and mixed-version binaries, and assumes participants resolve the same lock path. A pass cannot establish those assumptions in a running system.
-
-The example shows the pattern: pick one already-established invariant with a costly failure, state its permitted exception as an owner decision, write the bad sequence and keep model-to-code assumptions explicit.
+## Worked example: `CompletedVectorsRemain` (illustrative, no checker executed)
+- **Property:** One indexing run's cleanup must not delete another run's completed publication for the same item.
+- **Bad sequence:** (1) Run A sees incomplete vector set and chooses cleanup; (2) Run B publishes complete set; (3) A acts on stale observation and deletes B's work.
+- **Permitted exception:** Intentional user clear (product decision—proving "never removed" would prove the wrong promise).
+- **Model:** One doc/hash, two embedding runs, one clear op. Old unguarded design violates; fixed design (or atomic recheck) passes.
+- **Assumptions/exclusions:** Excludes bypassing public API and mixed-version binaries; assumes shared lock path.

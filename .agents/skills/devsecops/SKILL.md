@@ -1,6 +1,6 @@
 ---
 name: devsecops
-description: "Build or audit CI/CD and deployment pipelines, environment separation, secret and dependency scanning, and release evidence. Excludes one-off local changes and ordinary code reviews."
+description: "Build or audit CI/CD pipelines, env separation, secret/dependency scanning, and release evidence. Excludes local one-off edits and ordinary reviews."
 ---
 
 # DevSecOps

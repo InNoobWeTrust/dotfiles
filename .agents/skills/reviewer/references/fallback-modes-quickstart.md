@@ -1,120 +1,26 @@
-## Fallback Strategy (No Suitable Independent Reviewers Available)
+# Fallback Modes & Quick Start
 
-If the current environment doesn't provide suitable delegated agents/workers for required multi-perspective or audit review:
+## Fallback Strategy (No Independent Reviewers Available)
 
-### When main agent is NOT the author:
-1. **Warn the user**: "This review ideally requires independent delegated reviewers, but none are available. Proceeding with single-context review; findings may have confirmation bias."
-2. **Downgrade the mode explicitly**: If the original request was an audit, state that this is now a heuristic or provisional review, not a true independent audit
-3. **Use sub-reviewer references directly**: Load applicable technical reviewers
-4. **Explicitly note bias risks**: In output, mark sections where independent judgment would be beneficial
-5. **Recommend external review**: For audit-critical work, suggest human review or external tool
+- **Main agent is NOT author:** (1) Warn that independent reviewers are unavailable and findings carry confirmation bias. (2) Downgrade audit requests to heuristic/provisional review. (3) Apply sub-reviewer refs directly. (4) Mark sections needing independent judgment. (5) Recommend human/external review for audit-critical work.
+- **Main agent IS author:** (1) Do **not** self-review. (2) State you authored the artifacts and no independent reviewer is available. (3) Recommend waiting for human review, running static analyzers/linters/scanners, or checkpointing for a fresh session. (4) Only trivial changes (<10 lines, no structural impact) may skip review.
 
-### When main agent IS the author:
-1. **Do NOT attempt self-review**: Author self-review is ineffective regardless of methodology
-2. **Inform the user**: "I created these artifacts and cannot objectively review them. No suitable independent delegated reviewers are available."
-3. **Recommend alternatives**:
-   - Wait for human review
-   - Use external code analysis tools (linters, static analyzers, security scanners)
-   - Checkpoint the work and request review in a fresh session
-4. **For trivial changes only**: Note that change is trivial (<10 lines, no structural impact) and can proceed without review
+## Review Modes
 
----
-
-## Review Modes (All Execution Paths)
-
-### Mode 1: Explicit Review (On-Demand)
-User explicitly requests review. Follow full protocol: decision framework → direct or delegate → findings.
-
-**Triggers**: "review this", "check for issues", "audit this", "challenge this design"
-
-### Mode 2: Self-Review (Before Presenting)
-When you produce work, **you MUST delegate review to independent agents/workers** due to confirmation bias.
-
-**DO NOT attempt self-review using sub-reviewer references** — this creates the illusion of objectivity while still suffering from author bias.
-
-**Proper approach**:
-1. Check available independent reviewers (general, debug, or strongest available)
-2. Delegate with appropriate review focus:
-   - For code: Check TODO/FIXME, debug statements, error handling, placeholder implementations
-   - For specs: Run adversarial challenge (assumptions, alternatives, failure scenarios)
-   - For architecture: Run design rigor (was this designed or grown?)
-3. Present delegated-review findings with your work
-
-**Exception**: For trivial changes (<10 lines, no structural impact), you may skip review entirely rather than self-review
-
-### Mode 3: Proactive Review (In Conversation)
-During conversation, when you spot review-worthy concerns, **flag without being asked**:
-
-- Structural decay being introduced
-- Security vulnerabilities in proposed changes
-- Unchallenged assumptions being built upon
-- Design decisions that won't age well
-
-**When NOT to challenge proactively**:
-- Rapid prototyping / throwaway code
-- Hotfix branches (speed is priority)
-- Trivial changes (<10 lines, no structural impact)
-- When concern already raised and addressed
-
----
-
-## Examples
-
-See the [worked delegation scenarios](examples/delegation-scenarios.md) for independent audits, stakeholder panels, specialized reviews, direct and mixed reviews, and unavailable reviewers.
-
-## References
-
-Use the [delegation framework](delegation/framework.md) for reviewer selection and synthesis, [personas](delegation/personas.md) for role-specific prompts, and the [artifact-to-lens table](artifact-review.md#direct-mode--routing-load-only-matching-lenses) for direct reviews.
+1. **Explicit:** user asks ("review this", "check for issues", "audit this", "challenge this design").
+2. **Self-review (before presenting):** MUST delegate to independent reviewer (no self-review with sub-reviewer refs). Trivial exception: <10 lines, no structural impact.
+3. **Proactive:** flag structural decay, security risks, unchallenged assumptions, or poor longevity unasked. Skip for rapid prototypes/throwaway code, hotfixes, trivial edits, or already-addressed concerns.
 
 ## Quick Start
 
-**FIRST**: Check if you (main agent) created/edited the artifacts. If YES → Skip to delegation mode below.
+**First:** authorship check. If you authored/edited the artifact → **MUST delegate** (stop if unavailable).
 
-### For Code Review (when NOT the author)
-1. Select the code review row in the [artifact-to-lens table](artifact-review.md#direct-mode--routing-load-only-matching-lenses) and apply the requested review depth.
-2. If multi-perspective needed (stakeholder sign-off) → Delegate with persona templates
-3. Aggregate findings by severity
+| Review type | Non-author direct path | Author path |
+|---|---|---|
+| Code | [Artifact review routing](artifact-review.md#direct-mode--routing-load-only-matching-lenses); delegate personas if stakeholder sign-off needed | Delegate technical review (TODO/FIXME, debug logs, error handling, stubs) |
+| Architecture | Routing table; add SRE persona if ops concerns | Delegate strongest independent / arch reviewer (adversarial + design-rigor; no defense) |
+| Spec / PRD / TRD | Routing table; add PO/PM/BA if multi-perspective | Delegate adversarial lens (assumptions, alternatives, failure scenarios) |
+| Security | `sub-reviewers/security.md` + `edge-case-hunter.md` (high stakes → audit delegation) | Delegate security specialist / strongest independent reviewer |
+| Web frontend / Browser QA | `sub-reviewers/black-box-qa.md` first; delegate live QA if runnable, mark browser-only claims `UNVERIFIED` if unavailable | Delegate browser/E2E-capable reviewer (stop if unavailable) |
 
-### For Code Review (when you ARE the author)
-1. **MUST delegate** → Check available independent reviewers (general, debug, strongest available)
-2. Delegate with technical review focus using sub-reviewer lens guidance
-3. Present delegated-review findings
-
-### For Architecture Review (when NOT the author)
-1. Check delegation framework → Is this audit-level? → Delegate if yes
-2. For direct review, use the Architecture row of the artifact-to-lens table above.
-3. Consider SRE perspective for operational concerns → Delegate if needed
-
-### For Architecture Review (when you ARE the author)
-1. **MUST delegate** → Prefer the strongest available independent reviewer or a specialized architecture reviewer
-2. Include full context but no defense of decisions
-3. Request adversarial challenge and design rigor lenses
-
-### For Spec Review (when NOT the author)
-1. Use the Specs / PRD / TRD row of the artifact-to-lens table above.
-2. Consider stakeholder perspectives (PO, PM, BA) → Delegate if multi-perspective needed
-3. Aggregate findings
-
-### For Spec Review (when you ARE the author)
-1. **MUST delegate** → Use a general independent reviewer with an adversarial lens
-2. Request challenge of assumptions, alternatives, and failure scenarios
-3. Consider stakeholder delegation if acceptance needed
-
-### For Security Review
-1. **Authorship check first** → If you're the author → MUST delegate
-2. Check delegation framework → Specialized security reviewer available? → Delegate if yes
-3. If not author and no specialized agent → Load: sub-reviewers/security, sub-reviewers/edge-case-hunter
-4. For high-stakes → MUST delegate to the strongest available independent reviewer (audit mode)
-
-### For Web Frontend / Browser QA Review (when NOT the author)
-1. Load: `sub-reviewers/black-box-qa` first
-2. If heuristic review is enough → score journeys, states, responsive behavior, and accessibility basics directly
-3. If the app is runnable and live proof is needed → delegate executable QA rather than expanding the reviewer lens into a run-book
-4. If the journey is stable and regression protection is needed → delegate a dedicated QA automation/materialization workflow rather than repeating manual review
-5. If browser-capable delegation is unavailable → downgrade explicitly to heuristic review and mark any browser-audit-only claims as `UNVERIFIED` rather than implied facts
-
-### For Web Frontend / Browser QA Review (when you ARE the author)
-1. **MUST delegate** → Prefer an independent reviewer with browser or E2E capability
-2. Ask for either browser audit evidence or test-materialization recommendations, depending on the goal
-3. If the needed capability is unavailable, stop instead of self-certifying browser behavior or regression design
-4. Present findings plus any regression candidates worth promoting into a durable suite
+See [delegation framework](delegation/framework.md), [personas](delegation/personas.md), and [worked scenarios](examples/delegation-scenarios.md).

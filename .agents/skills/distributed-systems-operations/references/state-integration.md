@@ -1,57 +1,49 @@
-# State integration, sync, consensus and recovery
+# State Integration, Sync, Consensus, and Recovery
 
-Operate an already-chosen storage/sync/consensus system through its documented client and administration surfaces. Establish [the contract](run-contract.md): target identity, writers, invariants, authority, consistency, retention and recovery expectations. [Sources](sources.md) cover specific guarantees; generic guidance below is not proof of an implementation.
+Operate an already-chosen storage/sync/consensus system through documented interfaces. Establish [run-contract.md](run-contract.md) first; see [sources.md](sources.md).
 
-## 1. Integrate clients around ambiguity and concurrency
+## 1. Ambiguity and concurrency
 
-- Bind credentials and configuration to the verified environment/cluster/chain identity. Separate reader, writer, operator and signer privileges. Do not expose peer/admin APIs or signing keys to untrusted workers, logs or input payloads; discover the approved secret mechanism rather than inventing one.
-- Use stable operation IDs and documented conditional writes/transactions for shared state. On a timeout, the write may already be committed; query its identity/effect before retry. An HTTP/client error is not proof of rollback.
-- Choose read semantics per decision. A stale replica can serve display/cache use cases but cannot silently replace the required authoritative read for membership, quotas or coordination. etcd's serializable reads and watches have different guarantees from its default KV operations [S1].
-- For snapshot + watch clients, bind the initial snapshot to its revision, then resume the watch using the service's documented revision rule. Handle disconnect, duplicate events, compaction and required full relist; persist consumer progress only consistently with applied effects. Do not silently skip a compacted range.
-- A lease/lock expiring does not physically stop the former holder. Where stale writes are harmful, require sink-enforced fencing (e.g. a monotonically increasing token/epoch rejected when stale), or another proven conditional-write protocol. A token checked only by the worker does not fence a paused/disconnected worker. No fencing API is assumed here.
+- Bind credentials/config to verified cluster/chain identity. Separate reader, writer, operator, and signer privileges; keep admin/signing APIs off untrusted workers/logs.
+- Use stable operation IDs and conditional writes/transactions. On timeout, query authoritative identity/effect before retry—client error ≠ rollback.
+- Choose read semantics per decision: stale replicas cannot silently serve membership, quotas, or coordination (etcd serializable reads/watches differ from default KV [S1]).
+- For snapshot + watch: bind snapshot to revision, resume watch per documented rule, handle disconnect/duplicates/compaction (full relist when compacted—never silently skip).
+- Expired lease/lock ≠ stopped former holder. Require sink-enforced fencing (monotonic token/epoch rejected when stale) or conditional-write protocol; worker-only checks cannot fence paused workers.
 
-## 2. Replication and sync must preserve application meaning
+## 2. Replication and sync
 
-**Files/objects:** define single-writer vs multiwriter ownership, version/conditional-write behavior, conflict handling, deletion propagation, retention and immutable snapshot identities. Dry-run proposed sync/delete changes with authorized tools; a sync can faithfully copy corruption or deletions to every replica. Keep a separately retained recovery source and perform retrieval/restore checks.
+- **Files/objects:** Define writer ownership, conditional writes, conflict/deletion propagation, retention, immutable snapshots. Dry-run sync/delete (sync copies corruption/deletions too). Keep an independent retained recovery copy and test restore.
+- **Content addressing/IPFS:** Verify bytes against trusted manifest CID. Inspect actual pin holders across surviving failure domains (`ipfs add` pins recursively on one node—not a backup SLA [S2]). Keep sensitive bytes/metadata off public tests.
+- **CRDTs/local-first:** Test concurrent/offline edits with actual merge rules [S3] for semantic conflicts, resurrections, duplicates, auth, and history growth. Convergence cannot prevent two legal offline edits from jointly violating quotas/exclusivity. Gate compaction with version-specific evidence.
 
-**Content addressing/IPFS:** verify bytes against the intended CID through a trusted manifest/name mapping. Retention requires actual holders: inspect pin state and retrieve from the intended surviving failure domains. `ipfs add` pins recursively by default, but a pin on one node is not a hosting/backup SLA [S2]. Encryption, key distribution, mutable naming and authorized deletion need separate policies; never publish sensitive bytes or metadata as a “test”.
+## 3. Membership and quorum
 
-**CRDTs/local-first sync:** exercise concurrent/offline edits using the exact data model and library merge rules [S3]. Check semantic conflicts, deleted/resurrected records, repeated delivery, authorization and history growth. Convergence is not sufficient if two legal offline edits jointly violate a quota or exclusive assignment. Keep those operations behind suitable coordination or a proven invariant-preserving design. Define tombstone/history compaction only with version-specific evidence; offline replicas may later reconnect.
+- **etcd:** Needs a functioning majority; change sequentially and verify health/catch-up between steps. Adding a voter changes denominator immediately. Add as learner/nonvoter and promote after catch-up [S4].
+- Count configured **voters** (Raft majority = `floor(N/2)+1`), not pingable processes. Spread across required failure domains. Check disk/replication latency and leader churn before tuning timeouts or adding voters.
+- Before maintenance: verify target/member IDs, healthy majority, backups, compatibility, operator authority, and abort conditions. Never force a new cluster, remove members, rotate identities, or restart user services to fix a client symptom.
 
-## 3. Membership and quorum changes are controlled operations
+## 4. Backup and restore
 
-For etcd, reconfiguration requires a functioning majority; execute changes sequentially and verify each member's health/catch-up before the next. Adding a voter changes the denominator even if it cannot start. Where supported, add a new member as a learner/nonvoter and promote only after catch-up checks [S4]. Follow the documented replacement sequence for the actual failure state; do not blindly add voters to a degraded cluster.
+Record snapshot ID, revision/height, integrity hash, key/config deps, retention, and RPO/RTO. Restore first into an authorized isolated target and validate app state + client behavior.
 
-Count configured **voters**, not processes responding to ping. For a fixed Raft membership of N voters, majority is `floor(N/2)+1`: three voters need two, four need three. Spread members across the failure domains required by the contract; several containers on one host do not survive that host's loss. Inspect disk/replication latency and leadership churn before tuning timeouts or increasing membership. These counts do not describe every BFT or weighted-validator protocol.
+**etcd v3.6 [S5]:**
+- Online backup: `etcdctl snapshot save`; restore: `etcdutl snapshot restore`. Copying `snap/db` omits WAL data and integrity hashes—never bypass integrity checks.
+- Restore creates a new logical cluster/member identity; all members use the same snapshot/topology. Isolate/fence old members and client routes before cutover.
+- Bump revision and mark compaction for watch/cache consumers (e.g., K8s informers) so they relist; pick a bump above prior observed revisions.
+- `--force-new-cluster` is a dangerous last resort, not routine repair. Unknown survivor state, missing snapshot, or unclear cutover owner = STOP.
 
-Before maintenance, verify target/member IDs, healthy majority, backups/recovery evidence, compatibility, operator authority and abort conditions. Preserve client/peer identity and TLS configuration. Never force a new cluster, remove members, rotate cluster identities or restart the user's services merely to fix a client symptom.
+## 5. Ledger, validator, and transparency discovery gates
 
-## 4. Backup is evidence only after recovery is demonstrated
-
-Record snapshot identity, logical revision/height, storage integrity check, key/config dependencies, retention location and recovery-point/time objectives. Protect snapshots as sensitive data. Restore first into an authorized isolated target using a version-matched procedure; validate application state and client behavior, not just process startup.
-
-For etcd v3.6 [S5]:
-- The documented online snapshot uses `etcdctl snapshot save`; restore uses `etcdutl snapshot restore`. Copying a member's `snap/db` can omit WAL-backed data and lacks the online snapshot's integrity hash. Do not bypass integrity checks to make an uncertain backup appear valid.
-- Restoration creates a new logical cluster/member identity; restored members use the same selected snapshot and a consistent approved topology. Isolate/fence old members and old client routes before cutover; otherwise stale survivors or dual writers can defeat the recovery plan.
-- Restoring older revisions can invalidate assumptions in watch/cache consumers (notably Kubernetes informers). The v3.6 guide strongly recommends revision bumping and compaction marking for such consumers so they relist. Choose a bump justified above prior observed revisions; do not copy an example number or restore flag blindly.
-- Treat `--force-new-cluster` as a dangerous, discouraged shortcut, not routine repair. Unknown survivor state, missing snapshot or unclear cutover ownership is a stop.
-
-A successful restore test establishes only its tested scope: snapshot age may still imply lost acknowledged updates relative to the intended recovery point. Record what is missing before declaring service restored.
-
-## 5. Ledger/validator and transparency integrations
-
-These are **mandatory discovery gates**, not an implementation-independent validator runbook. No chain, wallet, validator or storage-market provider was validated in this research.
-
-| Surface | Establish before the corresponding action |
+| Surface | Establish before acting |
 |---|---|
-| Transactions | Correct chain/genesis/network, signer/account, destination, method/parameters, fee cap, nonce/sequence rules, simulation support and approval. Persist request/transaction IDs; on RPC timeout reconcile before replacing/resending. Do not approve/sign/pay from this checklist alone. |
-| Finality/indexers | Protocol's finality/reorg rules; pending vs included vs finalized states; block identity/cursor, deduplication and rollback/replay handling. A transaction hash or one inclusion response is not a universal finality proof. |
-| Validators | Membership/voting weight, quorum/fault assumptions, version/upgrade policy, peer trust, key custody and protocol-specific slashing/double-sign rules. Never run two active copies of a signing identity or restore signer state without an approved anti-double-sign recovery procedure. |
-| Untrusted compute/storage | Actual result verification, data confidentiality, retrieval/repair, proof-verification assumptions, availability and cost bounds. Payment or accepted ledger state does not prove scientific computation correct or private. |
-| Transparency logs | Artifact/signature binding, authorized identity, trusted roots/checkpoints, inclusion/consistency checks, witness/monitor coverage and retained verification material. Log inclusion does not establish truth or exclude split views by itself [S6]. |
+| Transactions | Chain/genesis/network, signer, destination, method/params, fee cap, nonce/sequence, simulation, approval. Persist IDs; reconcile on timeout before replacing. |
+| Finality/indexers | Finality/reorg rules, pending vs. included vs. finalized, cursor, dedup, rollback/replay (tx hash ≠ finality). |
+| Validators | Voting weight, quorum/fault model, upgrade policy, peer trust, key custody, slashing/double-sign rules. Never run two active copies of one signer. |
+| Untrusted compute/storage | Result verification, confidentiality, retrieval/repair, proof assumptions, availability, cost bounds (payment ≠ correctness/privacy). |
+| Transparency logs | Artifact/signature binding, trusted roots/checkpoints, inclusion/consistency, witness coverage (inclusion ≠ truth or split-view exclusion [S6]). |
 
-Keep large/private bytes off public ledgers/logs unless explicitly approved; hashes, identities, timestamps and links can also leak information. Key rotation, revocation, deletion and retention are application obligations, not properties supplied merely by cryptography.
+Keep large/private bytes off public ledgers/logs unless approved.
 
-## Failure triage before repair
+## Failure triage
 
-Separate application conflict, authentication, storage fullness/corruption, connectivity, lagging replica, leader churn, quorum loss and unsafe client assumptions. Collect scoped sanitized evidence; do not repeatedly restart every component. Cloudflare's published incident shows how partial connectivity plus recovery automation can prolong disruption; its postscript classifies the event as an omission fault, not proof BFT is required [S7]. Stop writes or route to the declared degraded mode when the invariant cannot be preserved; do not invent a split-brain merge policy mid-incident.
+Separate app conflict, auth, storage fullness/corruption, connectivity, lagging replica, leader churn, quorum loss, and unsafe client assumptions. Collect sanitized evidence; avoid blind restarts (partial connectivity + recovery automation prolonged the Cloudflare outage—an omission fault, not proof BFT is required [S7]). Stop writes or enter declared degraded mode rather than inventing split-brain merge policies mid-incident.

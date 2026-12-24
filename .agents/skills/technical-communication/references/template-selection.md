@@ -1,39 +1,33 @@
 ---
 metadata:
   catalog-snapshot: "2026-10-24"
-  validation-history: "The eight catalog entries were inspected at their linked source/metadata pages. No external package was downloaded or compiled as part of this catalog, and no publisher, ATS or recipient acceptance was tested."
+  validation-history: "8 catalog entries source-inspected; no external package downloaded/compiled; no publisher/ATS/recipient acceptance tested."
 ---
 
 # Select a Document Template
 
-For an agent choosing a document structure or page-layout starting point. The output is one suitable candidate with its version, requirements, limitations and check status—not a claim that attractive preview pages prove usability.
+Return one suitable candidate with version, requirements, limitations, and check status. Query the searchable [document template catalog](../assets/document-templates.csv) (do not duplicate its table here).
 
-Use the searchable [document template catalog](../assets/document-templates.csv), resolving it relative to this reference. Keep alternatives and their metadata in that CSV rather than maintaining a second comparison table here.
+## Select by Fit, Not Appearance
 
-## Select by fit, not appearance
+1. **Check destination:** Document type, audience, native consumer format, language, page size/limits, required venue/company template. Keep suitable existing templates; follow [Document format selection](document-formats.md).
+2. **Separate structure from styling:** Outlines (e.g., PRD) organize questions; themes control typography/pagination. Content comes from its authoritative owner—never invent missing requirements/claims with a template.
+3. **Retrieve a few candidates:** Query `document_types` and `resource_type` with a CSV-aware tool (plain-text search is discovery fallback only). Do not load the whole CSV into every task or install tools.
+4. **Inspect exact candidate:** Check source page for release, license, compiler compatibility, fonts, dependencies, and config. Pin selected package version; snapshots are not "latest forever."
+5. **Try before adopting:** When acquisition is authorized and deps available, compile the smallest official example, then test real content per [Typography and spacing](typography.md). Else return metadata-only and name the missing check.
 
-1. **Check the destination:** Identify document type, audience, native consumer format, language, page size/limits and required publisher/company/institution template. Preserve a suitable existing template; follow [Document format selection](document-formats.md), not a blanket conversion to Typst.
-2. **Separate structure from styling:** A PRD outline identifies content questions; a report theme controls typography and pagination. Product, architecture and scientific content must come from its authoritative owner/source; do not use a template to settle missing requirements or research claims.
-3. **Retrieve a few candidates:** Query `document_types` and `resource_type` in the CSV with an available CSV-aware tool; inspect at most a few matching rows first. Plain-text search is a fallback for discovery, not a CSV parser; do not install tools or load the whole catalog into every writing task.
-4. **Inspect the exact candidate:** Open its source page for current release, license, compiler compatibility, fonts, package dependencies and configuration. Versions in the catalog are inspected snapshots, not “latest forever”; pin the selected package version in the document.
-5. **Try before adopting:** When acquisition is authorized and dependencies are available, compile the smallest official example, then test representative real content with [Typography and spacing](typography.md). Otherwise return the candidate as metadata-only, name the missing check and stop short of claiming it is ready.
+**Notes:**
+- **PRDs:** Atlassian's public PRD walkthrough is content structure only (not a redistributable Typst theme). For PDF delivery, neutral report layouts like `basic-report` compact mode are candidates while preserving approved sections/native source.
+- **Scientific papers:** Follow actual venue instructions first. `charged-ieee` is IEEE-style only, not proof of IEEE/conference acceptance.
 
-**Catalog coverage:** Short technical reports/manuals and product PDF layout; long nonfiction reports/books; IEEE-style scientific papers; résumés; slides; letters; architecture structure; product requirements structure. A resource can serve more than one type, but neither a cover page nor a PRD outline is a complete product-document system.
+## Adoption and Failure Contract
 
-**Product-document path:** The catalog includes Atlassian's public PRD walkthrough as a content-structure reference, not a native Typst theme or freely redistributable template. If an approved PRD needs PDF delivery, a neutral report layout such as `basic-report` compact mode is a candidate for its presentation; retain the approved sections and native source if required, and verify the resulting layout.
+- **Dependencies:** Template names do not prove local availability. Follow bounded acquisition in [Typst workflow](typst-workflow.md); missing access is a blocker, never install/upload authorization.
+- **Font changes:** Keep defaults initially; recheck measure, leading, tables, and pagination after substitution (`basic-report` tunes spacing to Vollkorn).
+- **License:** Verify license for exact package, examples, and fonts. Catalog holds pointers, not vendored templates.
+- **Accessibility/extraction:** Check heading semantics, PDF reading order, and text extraction; ATS-friendly claims and compiler tagging ≠ independent certification.
+- **No fitting tricks:** Never delete substance, shrink body type, or use negative spacing/tracking to force page counts.
 
-**Scientific-document path:** Use the actual venue's current instructions first. `charged-ieee` is an IEEE-style candidate, not evidence that IEEE or a particular conference accepts the output; do not generalize its two-column format to all scientific papers or theses.
+## Verification Limits
 
-## Adoption and failure contract
-
-- **Dependencies:** A template name/import is not proof its packages or fonts are locally available. Follow the bounded acquisition rules in [Typst workflow](typst-workflow.md); missing access is a blocker, not installation or upload authorization.
-- **Font changes:** Preserve defaults initially, then recheck line measure, leading, tables and pagination after substitutions. `basic-report` explicitly warns that its spacing is tuned to Vollkorn; changing to a “similar” face is not a cosmetic-only edit.
-- **License and reuse:** Verify the license for the exact package, included examples and fonts. A linked proprietary preview is not permission to copy or redistribute its content; the catalog is a set of pointers, not a vendored template pack.
-- **Accessibility and extraction:** Check heading semantics, PDF reading order, text extraction and the actual target workflow. Resume authors' ATS-friendly claims and compiler tagging are not independent certification.
-- **No fitting tricks:** Do not rewrite substantive claims, shrink body type indiscriminately or use negative spacing/tracking to imitate a screenshot or force a page count. Fix the relevant layout layer or return an unresolved content/space trade-off to its owner.
-
-## Verification limits
-
-`source-inspected;not-compiled` means precisely that, not recommended-for-production or tested with the recipient's content. For non-Typst structure resources, compilation is not applicable and native workflow usability remains unchecked.
-
-Keep these limits when handing off a selection; record actual adoption/build/render observations separately rather than upgrading all candidates after one template succeeds.
+`source-inspected;not-compiled` means not compiled, not production-ready, and not recipient-tested. For non-Typst structures, compilation is N/A and native usability remains unchecked.

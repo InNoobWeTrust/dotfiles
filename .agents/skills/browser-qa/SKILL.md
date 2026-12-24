@@ -1,6 +1,6 @@
 ---
 name: browser-qa
-description: "Operate a live browser for navigation, forms, downloads, screenshots or reproduction. Plan and run browser QA, including spot checks, release audits, E2E or accessibility scenarios and stakeholder reports."
+description: "Operate a live browser for navigation, forms, downloads, screenshots, or repros. Plan and run QA audits, E2E/a11y scenarios, and stakeholder reports."
 metadata:
   lifecycle: "Prototype"
   revised: "2026-12-02"

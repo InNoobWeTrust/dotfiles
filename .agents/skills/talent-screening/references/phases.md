@@ -1,110 +1,56 @@
 ## Phase 1: Context & Candidate Profiling
 
-Define the ideal target profile before looking at individual applications.
-
-1. **Analyze the Job Description (JD)**: Extract must-have hard requirements (skills, years of experience, certifications) and soft signals (culture fit, mindset, communication style).
-2. **Profile the Hiring Organization**: Do not rely solely on self-reported hiring context. Independently research:
-   - Financials, funding status, recent news (layoffs, pivots).
-   - Glassdoor / Blind reviews to identify recurring cultural themes or high-attrition indicators.
-   - LinkedIn turnover signals (how long do employees stay in similar roles?).
-   - Legal filings, labor disputes, or regulatory issues.
-   - Leadership stability and team growth context (expanding vs. backfilling attrition).
-3. **Produce Candidate Profile**: Save a structured profile containing must-have traits, strong-signal traits, bonus traits, candidate red flags, and 2-3 persona sketches of ideal candidates. Apply a document format and presentation capability: Typst + PDF for human readers; if unavailable, use plain structured Markdown. Preserve an identified ATS/parser's required format.
-
----
+1. **JD analysis:** extract must-have hard requirements (skills, years, certs) and soft signals (culture, mindset, communication).
+2. **Hiring org profile:** independently verify beyond self-reports—financials/funding/news (layoffs, pivots), Glassdoor/Blind recurring themes, LinkedIn turnover/tenure, legal/labor/regulatory issues, leadership stability and team growth (expanding vs. backfill).
+3. **Candidate profile:** capture must-have, strong-signal, bonus traits, red flags, and 2–3 ideal personas. Output format: Typst + PDF for human readers when available (else structured Markdown), preserving any required ATS/parser format.
 
 ## Phase 2: Resume Screening & Claim Extraction
 
-Audit resumes methodically against the Candidate Profile created in Phase 1.
-
-1. **Claim Extraction**: Parse employment history, education, skills, key achievements, certifications, and project descriptions.
-2. **Trait Matching**: Rate the candidate on each must-have and strong-signal trait (Strong Match, Partial Match, Missing, or Unverifiable).
-3. **Inconsistency Flagging**: Spot gaps in timelines, vague employment claims, inflated titles, or skills listed without corresponding hands-on experience.
-   Do not assign an unattributed duration to a period before/after a listed role unless the CV dates establish that chronology; state the gap neutrally and ask which projects or periods support it.
-
----
+1. Extract employment history, education, skills, achievements, certs, and projects.
+2. Rate each must-have and strong-signal trait: **Strong Match / Partial Match / Missing / Unverifiable**.
+3. Flag gaps, vague claims, inflated titles, or listed skills lacking hands-on evidence. Never assign unattributed durations before/after a listed role unless CV dates establish chronology; state gaps neutrally and ask.
 
 ## Phase 3: OSINT Verification
 
-Validate professional credentials and trace digital footprint to confirm claims and surface insights not visible on the resume.
+| Source | Check |
+|---|---|
+| **LinkedIn** | Title/date alignment, endorsements, public activity |
+| **GitHub / GitLab** | Contributions, code quality, complexity, commit patterns |
+| **Technical forums** | Depth, tone, community helpfulness |
+| **Personal site / blog** | Writing, side projects, leadership, values |
+| **Registries / press** | Directorships, press, accomplishments, disputes |
 
-| Source | What to Look For |
-| :--- | :--- |
-| **LinkedIn** | Title/date alignment with resume, network growth, endorsements, public activity. |
-| **GitHub / GitLab** | Actual contribution history, code cleanliness, project complexity, commit patterns. |
-| **Technical Forums** | (e.g., Stack Overflow) Technical depth, communication tone, community helpfulness. |
-| **Personal Site / Blog** | Written communication, side projects, technical leadership, values. |
-| **Registries / Press** | Company directorships (for senior roles), press mentions, public accomplishments, or disputes. |
-
-### Verification Principles
-- **No speculation**: Absence of online evidence is not proof of misrepresentation. Note what was unverifiable; do not guess.
-- **Traceability**: Every claim made in the evaluation must link directly to a source or cite a specific quote.
-- **Legal applicability**: Do not state jurisdiction-specific legal coverage from a jurisdiction-neutral packet. If legal applicability matters, identify the jurisdiction and cite an authoritative source; otherwise state the role-relevance/privacy boundary without asserting a legal rule.
-- **Privacy Boundaries**: Confine checks strictly to professional and public footprints. Avoid personal or private spaces unless directly relevant to professional risk.
-
----
+- **No speculation:** absent online evidence ≠ misrepresentation; mark unverifiable.
+- **Traceability:** link every claim to a source or exact quote.
+- **Legal applicability:** never claim jurisdiction-specific legal coverage from a jurisdiction-neutral packet; cite an authoritative jurisdiction source or state the role-relevance/privacy boundary.
+- **Privacy:** stay within professional/public footprints only.
 
 ## Phase 4: Tri-Directional Risk Assessment
 
-Assess potential liabilities for all parties involved:
-
-### 1. Risks About the Candidate
-- **Misrepresentation**: Inflated accomplishments, degree mills, ghost-written portfolios.
-- **Flight Risk**: History of extremely short tenures, mismatched salary expectations.
-- **Conflict of Interest**: Active parallel ventures, undisclosed advisory positions.
-- **Reputational Exposure**: Public controversies or discriminatory public speech.
-
-### 2. Risks About the Hiring Company
-- **Financial Instability**: Downsizing signals, funding limits, legal exposures.
-- **Employer Brand Issues**: Negative worker reviews, systemic burnout patterns.
-- **bait-and-switch**: The actual role differs substantially from the advertised JD.
-
-### 3. Risks for the Recruiter / Intermediary
-*(Skip if hiring directly)*
-- **Asymmetric Information**: Critical timeline details hidden by either party.
-- **Scope Creep**: Described requirements don't map to what the team actually needs.
-
----
+1. **Candidate risks:** misrepresentation (inflated wins, degree mills, ghost portfolios), flight risk (very short tenures, salary mismatch), conflicts of interest (parallel ventures, undisclosed advising), reputational exposure.
+2. **Company risks:** financial instability (downsizing, funding, legal), employer brand/burnout patterns, bait-and-switch vs. advertised JD.
+3. **Recruiter/intermediary risks** (skip if direct): asymmetric info (hidden timeline details), scope creep vs. real team need.
 
 ## Phase 5: Evaluation Report Format
 
-Produce a standalone evaluation report for each candidate:
-
-Use the same format gate as the profile; the Markdown outline below describes sections, not a saved-file requirement. Keep candidate information local and within the existing privacy/authorization boundaries.
+Same format gate as Phase 1; keep candidate data local within privacy/authorization boundaries:
 
 ```markdown
 # Candidate Evaluation: [Name]
-
 ## Summary Verdict
-[STRONG FIT / POTENTIAL FIT / WEAK FIT / NO FIT]
-*One-paragraph summary justification outlining core alignment and major concerns.*
-
+[STRONG FIT / POTENTIAL FIT / WEAK FIT / NO FIT] — one-paragraph justification.
 ## 1. Trait Match
-| Trait | Rating | Evidence / Notes |
-| :--- | :--- | :--- |
-| [Trait name] | Strong / Partial / Missing / Unverifiable | [Citations or notes] |
-
+| Trait | Rating (Strong/Partial/Missing/Unverifiable) | Evidence / Notes |
 ## 2. Resume Verification
-| Claim | Status | Verification Source / Note |
-| :--- | :--- | :--- |
-| [e.g., Senior Developer at X] | Verified / Unverifiable / Inconsistent | [Citations or notes] |
-
+| Claim | Status (Verified/Unverifiable/Inconsistent) | Source / Note |
 ## 3. OSINT Findings & Digital Footprint
-- **LinkedIn**: [Summary with links]
-- **GitHub / Projects**: [Summary of codebase quality with links]
-- **Thought Leadership / Public**: [Summary with links]
-
+- LinkedIn / GitHub / Public writing (with links)
 ## 4. Risk Assessment
-- **Risks to Hiring Party**: [e.g., flight risk, non-compete constraints]
-- **Risks to Candidate**: [e.g., company's recent team restructuring]
-
+- Risks to hiring party | Risks to candidate
 ## 5. Recommendation & Interview Probes
-*Explicit recommendation (Proceed / Pass / Request Info) and 3-4 highly specific interview questions designed to probe identified discrepancies or key areas of interest.*
+[Proceed / Pass / Request Info] + 3–4 targeted questions for discrepancies/key areas.
 ```
 
----
-
 ## Data Retention & Deletion
-- Delete candidate evaluation reports once the hiring decision is finalized.
-- Do not retain OSINT files beyond the active screening window.
-- Apply strict need-to-know access controls to folders containing candidate evaluations.
+
+Delete candidate evaluation reports once hiring concludes; discard OSINT files after the active screening window; apply strict need-to-know access controls.

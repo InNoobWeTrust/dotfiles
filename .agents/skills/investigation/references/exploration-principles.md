@@ -8,7 +8,7 @@ Use for targeted, read-only source inspection. Report searched versus uninspecte
 
 - **High-Signal Orientation**: Rapidly locate sources of truth, primary entry points, and critical execution paths without unbounded exploration.
 - **Pattern Recognition**: Identify established project conventions, directory structures, architectural patterns, and typing idioms so downstream work conforms to them.
-- **Surgical Scoping**: Use targeted search to answer specific structural questions. Avoid sprawling, unfocused dumps of unrelated files.
+- **Surgical Scoping**: Use available LSP symbols/definitions/references for structural questions and scoped text search for literals, paths, and configs. Avoid sprawling, unfocused dumps of unrelated files.
 
 ### Operational Behavior
 

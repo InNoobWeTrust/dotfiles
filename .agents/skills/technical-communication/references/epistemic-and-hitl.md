@@ -2,119 +2,77 @@
 
 ## Epistemic Confidence Contract
 
-Every material claim must carry a confidence profile separate from the causal threshold.
+Every material claim carries a confidence profile separate from the causal threshold:
+- `confidence_label`: `very_low` | `low` | `medium` | `high` | `very_high`
+- `confidence_score`: `0.0`–`1.0` (internal-only)
+- `confidence_basis`: short justification (data quality, sample sufficiency, baseline quality, method fit)
+- `limitation_notes`: what weakens the claim (internal-only)
+- `claim_ceiling`: max language allowed after combining confidence + threshold
 
-Required fields:
+**Rendering:** Show `confidence_label`, `confidence_basis`, and `claim_ceiling` **per claim/row** (not one document-level block). Keep `confidence_score` and `limitation_notes` in intermediate artifacts for calibration.
 
-- `confidence_label`: `very_low`, `low`, `medium`, `high`, or `very_high`.
-- `confidence_score`: numeric score from `0.0` to `1.0`.
-- `confidence_basis`: short justification using data quality, sample sufficiency, baseline quality, and method fit.
-- `limitation_notes`: what weakens the claim.
-- `claim_ceiling`: maximum language allowed after confidence and threshold are combined.
-
-Rendering rule:
-
-- `confidence_label`, `confidence_basis`, and `claim_ceiling` must be rendered for every material claim.
-- Multi-claim templates must render those fields per claim or per insight row; a single document-level confidence block is not sufficient.
-- `confidence_score` and `limitation_notes` are internal-only fields used to calibrate ranking, caveats, and claim ceilings; they must be preserved in intermediate artifacts but do not need to appear in final rendered templates.
-
-Interpretation rules:
-
-- High confidence does not permit stronger language than the approved threshold.
+**Interpretation:**
+- High confidence never overrides the approved threshold.
 - Low confidence forces explicit caveats even at low thresholds.
-- Missing baselines or weak sample quality cap the claim at descriptive or temporal language.
-- Keep every narrative sentence within the approved claim ceiling, including hedged or labeled inferences. At a descriptive ceiling, report co-movement/temporal observations; frame competing explanations as questions to investigate, not as a preferred explanation.
+- Missing baselines or weak samples cap claims at descriptive/temporal.
+- Keep every sentence within its `claim_ceiling` (at descriptive ceiling, frame competing explanations as questions to investigate, not preferred causes).
 
 ## Causal Threshold Scale
 
 | Level | Label | Allowed phrasing | Minimum evidence bar |
 | --- | --- | --- | --- |
 | 1 | Descriptive | "X changed alongside Y" | Observation only |
-| 2 | Temporal | "X preceded Y" | Ordered sequence with timestamps |
-| 3 | Correlational | "X correlated with Y" | Stable association with stated limitations |
-| 4 | Inferential | "X may help explain Y" | Strong correlation plus mechanism or comparative support |
-| 5 | Causal (guarded) | "X may have contributed to Y" | Accepted evidence class, documented confounder analysis, human approval, and no observational-only fallback |
-| 6 | Causal (strong) | "X likely drove Y" | Experimental or strong quasi-experimental evidence, documented confounder analysis, counterfactual logic, human approval, and explicit caveat path |
+| 2 | Temporal | "X preceded Y" | Ordered timestamps |
+| 3 | Correlational | "X correlated with Y" | Stable association + stated limits |
+| 4 | Inferential | "X may help explain Y" | Strong correlation + mechanism or comparative support |
+| 5 | Causal (guarded) | "X may have contributed to Y" | Accepted evidence class, confounder analysis, human approval, no obs-only fallback |
+| 6 | Causal (strong) | "X likely drove Y" | Experimental/strong quasi-exp, confounder analysis, counterfactual, human approval, caveat path |
 
-## Causal Evidence Gate For Levels 5-6
+## Causal Evidence Gate for Levels 5-6
 
-Levels 5 and 6 are only available when the evidence passes this gate.
+**Accepted evidence classes:** randomized/controlled experiments; quasi-experiments (natural experiments, interrupted time series with credible comparison); instrumental variables; regression discontinuity; synthetic control; matching/weighting with sensitivity analysis.
 
-Accepted evidence classes:
-
-- Experimental evidence, including randomized or controlled tests.
-- Quasi-experimental evidence, including natural experiments or interrupted time series with a credible comparison group.
-- Instrumental variables.
-- Regression discontinuity.
-- Synthetic control.
-- Statistical matching or weighting approaches with sensitivity analysis.
-
-Required checks before a level 5 or 6 claim is allowed:
-
-- State the evidence class explicitly in the signal record.
-- Document the baseline or counterfactual used.
-- List the main confounders and explain how each was tested, controlled, or left unresolved.
+**Required checks:**
+- State evidence class in signal record.
+- Document baseline/counterfactual.
+- List main confounders and how each was tested, controlled, or left unresolved.
 - Record robustness limits in `limitation_notes`.
-- Obtain explicit human approval for level 5 or 6 language.
+- Obtain explicit human approval for level 5/6 language.
 
-Escalation rules:
-
-- Observational correlation alone is capped at level 4.
-- Human approval does not override the evidence gate.
-- If the analysis is observational but uses one of the accepted quasi-experimental or matching designs with documented justification, the skill may consider level 5 or 6 subject to the full gate.
-- If the evidence is purely observational, the skill must not emit level 5 or 6 language under any circumstance, including direct user override.
-
-Threshold policy:
-
-- The skill recommends a threshold based on context.
-- The human decides the requested threshold and can override it at any time, but the rendered claim language may not exceed the causal evidence gate.
-- The skeptic layer may temporarily downgrade language even if the threshold remains unchanged.
+**Escalation rules:**
+- Purely observational correlation caps at **level 4**; human approval never overrides this gate or direct user override.
+- Observational data using an accepted quasi-experimental/matching design with justification may qualify for 5–6 subject to the full gate.
+- Skeptic layer may downgrade language temporarily even if threshold stays unchanged.
 
 ## Lens Orchestration Modes
 
-### Adaptive
-
-- Default mode.
-- Choose the smallest lens set that can answer the goal well.
-- Usually 3 to 7 primary lenses plus skeptic validation.
-
-### Exhaustive
-
-- Broad survey mode.
-- Run all relevant core lenses that the available data can support.
-- Use when the user wants maximum coverage, audits, or open exploration.
-
-### User-Specified
-
-- Use only the lenses requested through `include_lenses`, minus any `exclude_lenses`, plus mandatory skeptic QA.
-- Warn when the selected set cannot answer the stated goal cleanly.
+- **Adaptive (default):** Smallest lens set that answers the goal (typically 3–7 primary lenses + skeptic QA).
+- **Exhaustive:** All relevant core lenses supported by data (audits, broad exploration).
+- **User-Specified:** Only `include_lenses` minus `exclude_lenses` + mandatory skeptic QA. Warn if set cannot answer the goal cleanly.
 
 ## Canonical HITL State Machine
 
 | Stage | Artifact | `continuous-feedback` | `checkpoint` | `review-and-revise` |
 | --- | --- | --- | --- | --- |
-| 1 | Analysis brief and parameter resolution | Approval is available at any time. Approval is required only when `threshold`, `mode`, or `template` was inferred. | Approval is required when any of `threshold`, `mode`, or `template` was inferred; otherwise the artifact may be shown without blocking progress. | Approval is required when `threshold`, `mode`, or `template` was inferred; otherwise continue to the first full draft. |
-| 2 | Lens plan | Approval is available but not required. | Pause and require approval before signal mining. | Approval is available but not required. |
-| 3 | First formatted draft | Approval is available but not required. | Pause and require approval before finalizing or continuing revisions. | Pause and require consolidated feedback or approval before the next pass. |
-| 4 | Subsequent revisions | Continue iterating inline with short audit notes. | Resume from the affected checkpoint, then pause again at the first downstream required checkpoint. | Resume from the affected checkpoint and return a revised full draft with a revision summary. |
+| 1 | Brief & param resolution | Approval required only if `threshold`/`mode`/`template` inferred | Required if inferred; else show without blocking | Required if inferred; else continue to draft |
+| 2 | Lens plan | Optional | **Pause** before signal mining | Optional |
+| 3 | First formatted draft | Optional | **Pause** before finalizing/revising | **Pause** for consolidated feedback |
+| 4 | Subsequent revisions | Iterate inline + audit note | Resume from affected checkpoint; pause at next required checkpoint | Resume from affected checkpoint; return revised draft + summary |
 
-Correction handling:
-
-- If the user changes goal, audience, KPI, threshold, mode, or template, rerun from goal interpretation.
-- If the user changes `include_lenses`, `exclude_lenses`, or lens emphasis, rerun from lens planning.
-- If the user challenges evidence, confidence, or claim strength, rerun from signal mining and continue through scoring, narrative planning, skeptic QA, and output.
-- If the user only changes wording, audience fit, or formatting, rerun from audience adaptation or output rendering.
-- The user may abort at any pause point. Otherwise the skill resumes from the earliest affected checkpoint.
+**Correction routing:**
+- Goal, audience, KPI, threshold, mode, or template change → rerun from goal interpretation.
+- `include_lenses`/`exclude_lenses`/emphasis → rerun from lens planning.
+- Evidence, confidence, or claim strength challenge → rerun from signal mining through scoring, narrative, skeptic QA, output.
+- Wording, audience fit, or formatting only → rerun from audience adaptation or output rendering.
+- User may abort at any pause; else resume from earliest affected checkpoint.
 
 ## Human Feedback Contract
 
-Recognize and act on the following feedback intents:
-
-- `Deeper on X` or `Skip Y`: adjust lens allocation and narrative emphasis.
-- `Wrong direction`: restate the goal, discard weak branches, and re-ground.
-- `Missing context`: request or absorb missing definitions, events, or business context.
-- `Overclaiming`: lower language strength, add caveats, and note evidence gaps.
-- `Too noisy`: raise signal thresholds and shorten lower-value details.
+- `Deeper on X` / `Skip Y`: adjust lens allocation and emphasis.
+- `Wrong direction`: restate goal, discard weak branches, re-ground.
+- `Missing context`: absorb missing definitions/events/context.
+- `Overclaiming`: lower language strength, add caveats, note evidence gaps.
+- `Too noisy`: raise signal thresholds, trim low-value details.
 - `Format wrong`: switch template or audience adaptation.
 
-The skill must explain what changed after each revision in one short audit note and follow the canonical HITL state machine when deciding whether to pause or continue.
+Add a short one-line audit note after each revision explaining what changed.

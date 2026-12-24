@@ -1,45 +1,41 @@
 # Skill Index
 
-Match intent below, then load only the selected `<skill>/SKILL.md` and references it requests. Prefer one narrow domain owner; add review/safety lenses only when needed. Simple formatting, renames and config-value edits need no skill.
-
-This is an installation discovery map. Concrete skill names belong here and in WIRING; reusable skill bundles describe capability handoffs without depending on sibling identities or paths.
-
-For non-trivial work, load `team-operating-model` before substantive work: activation requires a real primary-plus-worker team; unavailable permitted delegation blocks affected work, never solo/simulated fallback. Exclude trivial work before activation. `subagent-dispatch` governs every worker launch; skill selection grants no launch or implementation authority.
+Select one narrow domain owner below, then load only `<skill>/SKILL.md` and requested references. Simple formatting, renames, and config-value edits need no skill. For non-trivial work, load `team-operating-model` (real primary + worker mandatory; no solo/simulated fallback); `subagent-dispatch` governs every worker launch.
 
 | Skill | Cost | Use When | Do Not Use When |
 | --- | --- | --- | --- |
-| `code-craft` | low | Implementation/fixes, approved refactoring, cleanup passes, code-intent fit, behavior specs and OpenSpec-style changes; structure plan before code, early test-flight slice, then mandatory structural cleanup after lock | Formatting/config-only edits; maintainability-only assessment |
-| `investigation` | varies | Locate unfamiliar code, trace callers and dependencies, or diagnose failures and poor scaling. | Known implementation work or a settled mechanical edit. |
-| `research-discovery` | varies | Explore ideas and scientific hypotheses, test a prototype or process with intended users, write a product brief, build a domain playbook, or research public evidence for strategy and outreach. | Root-cause diagnosis, hiring decisions or investment sizing. |
-| `game-design` | medium | Design or tune a tabletop or video game's core loop, rules, level, balance, progression, feel or art direction. | Conducting a playtest of an existing design, fixing a known implementation defect, or producing a finished asset. |
-| `game-playtesting` | varies | Plan, run or interpret a game playtest using a ruleset, prototype, build or session evidence. Compare play styles and learn what players understand or experience. | A new or revised design as the deliverable, ordinary software QA, or evaluating a non-game product. |
-| `decision-methods` | varies | Analyze incentives and interdependent choices, test whether a success measure rewards a shortcut, or consult an available advisor to weigh a consequential trade-off. | Routine decisions, fact lookup or substituting advice for the decision owner. |
-| `distributed-systems-operations` | medium | Integrate/operate chosen workers, distributed map-reduce/early-terminating reductions, HPC/Hadoop/Spark, storage/sync/ledgers; placement, bounded concurrency, retries/commit/recovery | Ordinary local filtering; stack selection only; AI-subagent dispatch; model methodology; protocol invention; unauthorized infrastructure/signing |
-| `reviewer` | varies | Review code, designs, documents, infrastructure, UI or investment memos; proof-first phased review (behavior proof before maintainability); adversarial simplification pass with an independent judge; calibrate reviewers; separately assess working/legacy code for structural cleanup, optional improvements and defects | Implementation, cleanup execution, or collecting live QA evidence |
-| `ui-ux` | medium | Draft or critique interface copy, consequence previews and first-use cues. Design or implement UI journeys, states and tokens under UX-SPEC, including generative UI with OpenUI. | Backend-only work. Static UI can skip generative references. |
-| `developer-experience` | medium | DX/DevX friction: typed configs/templates/defaults, task entry points, project/module dependency and dataflow views, optional diagnostics, reproducible runs/checkpoints, contribution conventions | Root-cause diagnosis only; architecture decisions; UI design; automatic refactoring; foundation/platform bootstrap |
-| `browser-qa` | varies | Operate a live browser or run web QA. Interaction covers navigation, DOM, screenshots and repros. QA covers run cards, spot checks, audits, E2E/a11y scenarios and evidence reports. | Static source inspection or a heuristic review of existing evidence |
-| `technical-communication` | varies | Write technical documentation, interpret metrics for an audience, or author and check a Mermaid diagram. | Owning domain decisions, original illustration or video production. |
-| `visual-production` | varies | Compose an original poster, infographic or figure, or produce a narrated, animated or cinematic video. | Routine charts and Mermaid diagrams, software UI or audio-only editing. |
-| `talent-screening` | medium | CVs, candidate verification, role/JD-based hiring and talent-market screening | General positioning/OSINT, private investigation, non-hiring intelligence |
-| `investment-assessment` | medium | Multi-asset allocation/sizing, risk/gain, opportunity/product diligence, portfolios, cycles, inflation/FX/gold; includes bonds/credit | Software security; OSINT without capital decisions; day-trading spam; licensed-advice engagement |
-| `ml-training` | medium | Classical/tabular or neural/multimodal training, HF where appropriate, edge/ONNX targets, splits/CV, preflight, metrics, recovery | Hypotheses only; inference packaging only; agent-model benchmarks |
-| `model-benchmarking` | low | Task-fit agent-model assignments/descriptions using practitioner, outcome, benchmark, cost and access evidence | Non-LLM pricing; permission changes |
-| `memory-techniques` | low–medium | Scoped capture, recall and verification of formal requirements, plans and checkpoints; project knowledge vs external global/private/task stores; requested consolidation/eviction | Trivial one-shot edits; human-facing docs; automatic profiling/consolidation; no global notes in `~/.agents/memories/` |
-| `team-operating-model` | low–high | Non-trivial delivery/planning/architecture/diagnosis, high-stakes decisions, independent checks, deliberation and continuing roles; real team mandatory | Trivial work (exclude before activation); no solo/simulated fallback or authority expansion |
-| `working-principles` | low | Task-appropriate reasoning styles; original-source walkthrough and affected input integrity | Mechanical tasks need baseline only; not domain workflow, authority or safety replacement |
-| `subagent-dispatch` | low | Every worker launch, periodic check or delayed reminder; bounded actions/evidence/stops, native waits where suitable | No delegation/monitoring needed; replacing live dialogue or inseparable primary judgment |
-| `project-foundation` | high | Bootstrap, audit or evolve a repository, module, package or sub-project foundation. Materialize core skills, maintain a project domain ontology, wire lint/format/typecheck/quality commands, detect drift, or sync `.agents` or native harness MCP configurations | Single rule/skill-body edits without pack-level change |
-| `devsecops` | high | CI/CD and deployment pipelines with change detection, environment separation, security scanning, evidence/retention/audit trails | One-off local scripts/changes; ordinary code review |
-| `skill-author` | medium | Create/modify skills and governance; lifecycle, routing, audits, failure-driven maintenance | Non-governance work; do not invent reusable skills for one-off tasks |
-| `architecture-design` | medium | System/component/DDD/C4 design, technical specs/TRDs, ADRs/audits, API/data/security/MCP, storage/sync and compute/runtime selection | Minor code edits without architectural impact |
-| `database-engineering` | medium | Design operational schemas, indexes and migrations, or implement ORM/SQL/document adapters, transactions and safe writes. | Analytical platform selection or an undeclared data change. |
-| `formal-verification` | medium | Use when required behavior is clear but failure modes are hard to enumerate: extract one costly invariant, escalate proof rungs one at a time (graph checks, types/tests/property tests, bounded model checking, deductive contracts, temporal model checking, kernel-checked proofs), run the contract-first proof loop and judge checker reports. | Unsettled product intent, trivial property or a cheaper rung already covers it; installing/reconfiguring checkers; substituting for tests or runtime evidence. |
+| `code-craft` | low | Non-trivial code, fixes, refactors, behavior/BDD/OpenSpec specs, post-lock cleanup | Formatting/config-only; assessment-only |
+| `investigation` | varies | Locate unfamiliar code, trace callers/deps, diagnose failures or slowness | Known edits or settled mechanical patches |
+| `research-discovery` | varies | Ideation, hypotheses, user tests, product briefs, domain playbooks, public research | Root-cause debug, hiring, capital sizing |
+| `game-design` | medium | Game core loop, rules, level, balance, progression, feel, art direction | Playtesting existing build; asset production |
+| `game-playtesting` | varies | Plan, run, or interpret game playtests and rule traces | New design deliverable; ordinary software QA |
+| `decision-methods` | varies | Interdependent incentives, metric gaming tests, advisor trade-offs | Routine facts or replacing decision owner |
+| `distributed-systems-operations` | medium | Operate chosen workers, HPC/Spark, distributed storage/sync/ledgers, retries | Local filtering; stack choice; AI dispatch |
+| `reviewer` | varies | Proof-first review, adversarial simplification, calibration, post-lock/legacy audit | Implementation or live QA collection |
+| `ui-ux` | medium | Interface copy/previews, UX-SPEC journeys/states/tokens, generative UI (OpenUI) | Backend-only work |
+| `developer-experience` | medium | DX friction: typed configs, task entry points, dep views, diagnostics, reproducibility | Root-cause only; arch design; UI |
+| `browser-qa` | varies | Live browser interaction or web QA (repros, E2E, a11y, reports) | Static source inspection |
+| `technical-communication` | varies | Tech docs, metric interpretation, Mermaid diagrams | Domain decisions; original art/video |
+| `visual-production` | varies | Original posters/infographics/figures, animated/narrated/cinematic video | Routine charts/Mermaid; UI; audio-only |
+| `talent-screening` | medium | CVs, candidate checks, JD-based hiring screening | Non-hiring OSINT |
+| `investment-assessment` | medium | Multi-asset sizing, risk/return, diligence, portfolios, cycles, FX/gold/credit | Software security; licensed advice |
+| `ml-training` | medium | Classical/neural/multimodal training, HF, edge/ONNX, splits/CV, preflight, recovery | Hypotheses only; inference only; LLM evals |
+| `model-benchmarking` | low | Task-fit LLM routing/assignments from benchmarks, outcomes, cost, access | Non-LLM pricing; permission edits |
+| `memory-techniques` | low–med | Scoped capture, recall, requirements, checkpoints, requested consolidation/eviction | Trivial edits; human docs; auto-profiling |
+| `team-operating-model` | low–high | Non-trivial delivery, planning, design, diagnosis, review, deliberation (real team) | Trivial single-pass work |
+| `working-principles` | low | Task-appropriate reasoning, original-source walkthrough, input integrity | Mechanical edits (baseline only) |
+| `subagent-dispatch` | low | Every worker launch, periodic check, or delayed reminder | No delegation needed |
+| `project-foundation` | high | Bootstrap/audit/evolve repo or module foundation, ontology, quality gates, MCP sync | Single rule/skill-body edits |
+| `devsecops` | high | CI/CD pipelines, env separation, security scanning, audit evidence | One-off scripts; ordinary review |
+| `skill-author` | medium | Create/revise/audit skills, rules, governance; post-edit context-budget check | Non-governance work |
+| `architecture-design` | medium | C4/DDD/TRDs/ADRs, system/API/data/security/MCP, compute/storage selection | Minor code edits without arch impact |
+| `database-engineering` | medium | Operational schemas, indexes, migrations, ORM/SQL adapters, transactions | Analytical stack choice; undeclared changes |
+| `formal-verification` | medium | Hard-to-enumerate failure modes on settled invariants; proof rung escalation | Unsettled intent; trivial properties; installs |
 
-## Routing Rules
+## Quick Routing Rules
 
-- **Planning/specifications:** use [lightweight planning](working-principles/references/planning.md) as needed. Product intent → the ideation route in `research-discovery`; technical constraints → `architecture-design`; behavior/BDD/acceptance → `code-craft`; journeys/states → `ui-ux`; presentation → `technical-communication`. For every project request, use the [four-layer context guide](project-foundation/references/domain-ontology.md#project-context-on-every-request) with the selected domain owner. Research can keep the owner’s audit in a study note. No mandatory artifact ladder; specification authority is not implementation authority.
-- **Reviews:** narrow reviews use the matching lens; broad/mixed/deep reviews use `reviewer` (or an available built-in review command); adversarial simplification uses the reviewer simplification pass with a separate judge. **Governance:** `skill-author` audit/modify; `project-foundation` for pack/foundation gaps. **Project setup:** foundation before `devsecops` hardening.
-- **Investing:** `investment-assessment` owns allocation/diligence; team finance deliberation or reviewer `investment-memo` supplies warranted challenge, not a separate default credit skill.
-- **Documents:** [format selection](technical-communication/references/document-formats.md) preserves native/existing formats; concise entries in Markdown, comprehensive human-facing detail in Typst/PDF. Management reports use `../docs/ai-augmented-project-setup-and-evolution.md` §9 for topics, not a fixed workflow/template.
-- **Maintenance:** project indexes include core pack + actually used skills, not the entire global catalog. Keep detailed methods in skill bodies/references; see [WIRING](WIRING) for composition and handoffs.
+- **Specs:** `research-discovery` (product) · `architecture-design` (technical) · `code-craft` (behavior) · `ui-ux` (journeys/states) · `technical-communication` (presentation). Always apply the [four-layer context guide](project-foundation/references/domain-ontology.md#project-context-on-every-request).
+- **Reviews:** narrow lens → owning skill; broad/deep → `reviewer`; simplification → `reviewer` simplification pass with separate judge.
+- **Governance & setup:** `skill-author` for skill/rule edits; `project-foundation` before `devsecops`.
+- **Formats:** [document-formats](technical-communication/references/document-formats.md) (Markdown entries, Typst/PDF depth).
+- **Composition:** see [WIRING](WIRING) for cross-skill handoffs. Project indexes list core + used skills only.

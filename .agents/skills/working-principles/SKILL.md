@@ -15,34 +15,24 @@ metadata:
 
 # Working Principles
 
-Read the [baseline](references/baseline.md) once per context. Infer the judgment the assignment needs from the outcome, open questions and action limits. A short hint or explicit reference is optional. A mechanical task can use the baseline alone.
+Read [baseline](references/baseline.md) once per context. Infer needed judgment from the outcome, open questions, and action limits; hints/explicit refs are optional. Mechanical tasks can use the baseline alone.
 
 ## Select guidance
 
-For substantive specialist judgment, search the [catalog](assets/catalog.csv) using an authorized BM25 or CSV query. Inspect the header. Rank at most three candidates on `id`, `use_when` and `perspective`, then screen those rows using `avoid_when` and the `reference` path. Open only the sections you select. A known ID allows an exact lookup, and an explicit reference can be loaded directly. Resolve paths from the loaded skill directory. Resolve shared guidance from its actual root and use a project overlay only when explicitly identified.
+For substantive judgment, search [catalog](assets/catalog.csv) with an authorized BM25/CSV query (inspect header first). Rank at most 3 candidates on `id`, `use_when`, `perspective`; screen by `avoid_when` and `reference`. Open only selected sections. Known IDs allow exact lookup; explicit refs load directly. Resolve paths from the loaded skill dir (shared guidance from its actual root; project overlay only if explicitly identified). If search is unavailable, do targeted lookup or fall back to baseline + domain guidance. No full catalog dumps, installs, uploads, or persistent indexes; keep temp query artifacts in temporary storage.
 
-Read the smallest set of applicable reference sections. If search is unavailable, use a targeted lookup or accessible reference. If nothing fits, use the baseline and applicable domain guidance. Avoid full catalog dumps, installations, uploads and persistent indexes. Use temporary storage for local query artifacts.
+## Apply & extend
 
-## Apply the guidance
+Workers establish their own access; otherwise supply a short accessible pointer plus authority/evidence boundaries. Style selection grants no permission or expertise; domain workflows still govern on trigger. When coordinating, inspect disputed contracts or missed acceptance criteria; rely on sufficient worker evidence for settled points. Apply [source-integrity](references/source-integrity.md) when interpreting intent from repo guidance/code.
 
-Workers establish their own access. Where discovery is unavailable, supply a short accessible pointer and the assignment's authority and evidence boundaries. Style selection confers no additional permission or expertise. Apply a domain workflow when its own trigger fires.
+Disclose material access gaps. Missing optional style guidance falls back to baseline; missing mandatory safety instructions, required evidence, settled authority, or an implementable contract blocks affected work.
 
-When coordinating work, inspect disputed contracts or evidence that misses an acceptance criterion. Rely on sufficient worker evidence for settled points. Apply the [source-integrity check](references/source-integrity.md) when using repository guidance or code to interpret intent.
-
-Use the selected principles in the requested result. Disclose material access gaps. Missing optional style guidance permits the known baseline; missing mandatory safety instructions, required evidence, settled authority or an implementable contract blocks the affected work.
-
-## Extending the catalog
-
-Add a descriptive row to `assets/catalog.csv` and a reference only when an existing source cannot cover a recurring need. Columns are `id,use_when,avoid_when,perspective,reference`; IDs are unique lowercase kebab-case, references are portable file paths with optional heading anchors. Prefer linking an existing authoritative section over copying its text. Quoted CSV fields may contain commas; use CSV-aware tooling when parsing rather than splitting on commas.
-
+To extend `assets/catalog.csv`: add a unique lowercase kebab-case `id` row with `id,use_when,avoid_when,perspective,reference` (portable paths + optional anchors) only when no existing source covers a recurring need. Prefer linking authoritative sections; use CSV-aware tooling for quoted commas.
 
 ## References
 
-- [Catalog](assets/catalog.csv)
-- [Baseline](references/baseline.md)
-- [Reality-grounded thinking](references/reality-grounded-thinking.md) — 4-level reasoning toolkit and `When -> Do` reflexes for problem framing, hidden assumptions, sunk-cost checks, second-order effects, base rates, and scenario robustness
-- [Planning and shared understanding](references/planning.md) — lightweight discovery, bounded plans and consumer transitions; usable without formal specifications
-- [Multi-level planning orchestration](references/multi-level-planning.md) — for design before non-trivial implementation: the primary dispatches a separate author and a separate independent reviewer per level (outcome/stack → architecture → structure → slices), records approval, and descends only after each level passes
-- [Research](references/research.md)
-- [Delegation setup](references/domain-principles.md#primary-collaboration) — keep outcome ownership and synthesis with the primary; a worker receives a short accessible guidance pointer and the assignment's authority/evidence boundaries
-- [Artifact context](references/artifact-context.md) — settle audience, purpose and constraints before authoring or updating any artifact
+- [Catalog](assets/catalog.csv) · [Baseline](references/baseline.md) · [Research](references/research.md)
+- [Reality-grounded thinking](references/reality-grounded-thinking.md) — 4-level toolkit & reflexes
+- [Planning](references/planning.md) — discovery, bounded plans, transitions
+- [Multi-level planning](references/multi-level-planning.md) — author/reviewer per level
+- [Delegation setup](references/domain-principles.md#primary-collaboration) · [Artifact context](references/artifact-context.md)

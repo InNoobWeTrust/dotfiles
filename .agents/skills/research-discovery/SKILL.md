@@ -1,6 +1,6 @@
 ---
 name: research-discovery
-description: "Explore product and scientific questions, test a prototype or process with intended users, build a domain playbook, or use public sources to inform strategy and outreach."
+description: "Explore product/scientific questions, test prototypes with users, build domain playbooks, or use public sources for strategy and outreach."
 ---
 
 # Research and discovery

@@ -1,88 +1,43 @@
-# Cynefin — optional investigation context lens
+# Cynefin — Optional Investigation Context Lens
 
-Use when the situation is uncertain, mixed, or resisting the assumed diagnostic
-approach. Skip this lens for an evident deterministic defect. Inputs are the
-bounded concern, observed constraints and causal evidence, uncertainty, and action
-limits. Output is a provisional posture with evidence, disconfirmers and a next
-review point, not a required label or a resolution certificate.
+Use when the situation is uncertain, mixed, or resisting the assumed diagnostic approach (skip for evident deterministic defects).
+- **Inputs:** bounded concern, observed constraints/causal evidence, uncertainty, action limits.
+- **Output:** provisional posture with evidence, disconfirmers, and next review point (not a required label or resolution certificate).
 
-## Framework, not method
+## Framework, Not Method
 
-Cynefin is a sense-making and decision-support framework, not a diagnostic method
-or predictive model. Its principle of **bounded applicability** means an approach
-can be valid in one context and wrong in another. The five domains are not
-Cartesian quadrants, a difficulty score, or a permanent taxonomy. Situations can
-move between domains and one incident can contain differently situated concerns.
-Classify the situation, never people, teams or their competence.
+Cynefin is sense-making, not a diagnostic method or Cartesian quadrant. Situations shift between domains and one incident can mix domains. Classify the **situation**, never people or teams.
 
-Cynefin classifies the situation; it grants no action authority. In a chaotic context, only if the human owner has explicitly authorized the specific containment scope, stabilize minimally within that scope and then reassess; otherwise escalate without acting. Urgency alone is not evidence of chaos. Containment and probes never establish verified resolution.
+**Authority rule:** Cynefin grants no action authority. In chaotic contexts, stabilize minimally **only** if the human owner explicitly authorized the specific containment scope; else escalate without acting. Urgency ≠ chaos. Containment and probes never prove verified resolution.
 
-## Retrieve cues, then challenge the fit
+## Retrieve Cues, Then Challenge Fit
 
-The local [domain catalog](../assets/cynefin-domains.csv) lives at
-`assets/cynefin-domains.csv`, resolved from the loaded skill root. Inspect its
-header; use an available authorized text or CSV search to retrieve a few rows by
-observed cues or keywords, then check `disconfirmers` and `posture`. A search hit
-is not evidence that a domain applies. If search is unavailable, use header and
-known-ID lookup: `clear`, `complicated`, `complex`, `chaotic`, `confusion`. Do not
-install tools, create a store or upload the catalog to perform this lookup.
+Inspect [domain cues](../assets/cynefin-domains.csv) header; search by observed cues/keywords (fallback IDs: `clear`, `complicated`, `complex`, `chaotic`, `confusion`), then check `disconfirmers` and `posture`. Search hit ≠ proof a domain applies. Never install tools, create stores, or upload the catalog.
 
-1. Bound the concern and time window; separate observations from inference.
-2. Compare cues and disconfirmers. Missing knowledge alone does not establish
-   complexity; an unfamiliar bug may be complicated and amenable to analysis.
-3. Select a provisional posture, or remain in confusion and decompose the concern
-   into coherent parts while gathering evidence. Do not force a single label.
-4. Reassess after new evidence, containment, a probe, or changed constraints. State
-   what would change the posture; do not treat today's context as permanent.
+1. Bound concern and time window; separate observations from inference.
+2. Compare cues and disconfirmers (missing knowledge ≠ complexity; unfamiliar bug may be complicated).
+3. Pick a provisional posture, or stay in confusion and decompose while gathering evidence.
+4. Reassess after new evidence, containment, probe, or changed constraints; state what would shift posture.
 
-## Keep investigation as the owner
+## Posture Guidance
 
-For clear concerns, use established practice only after checking its applicability
-and evidence; a familiar error string is not sufficient. For complicated concerns,
-apply the existing diagnostic protocol and appropriate expertise. 5 Whys, Fishbone,
-Iceberg and First Principles remain available within their applicable boundaries;
-do not force a single linear root cause when causal factors branch or evidence is
-incomplete.
+- **Clear:** Established practice only after checking applicability/evidence (familiar error string ≠ sufficient).
+- **Complicated:** Standard diagnostic protocol + expertise (5 Whys, Fishbone, Iceberg, First Principles where applicable; don't force one linear cause).
+- **Complex:** Bounded hypothesis probes to reveal patterns through interaction (no promised outcomes or final root cause).
+- **Chaotic:** Specific human-authorized containment only, then reassess. (Confusion ≠ chaos—decompose first.)
 
-For complex concerns, propose bounded hypothesis probes that reveal patterns
-through interaction, without promising predictable outcomes or a final root cause.
-For chaotic concerns, use only the authority contract above, then reassess and
-resume investigation. Confusion is not chaos: separate concerns and obtain evidence
-rather than using it as a license to intervene.
+## Probe Contract
 
-### Probe contract
+Record concisely before any probe:
+- **Hypothesis:** proposed mechanism, strongest alternative, disconfirming observation.
+- **Owner & authority:** accountable owner + actual authorization (proposal-only cannot execute).
+- **Limits:** affected surface, permitted changes, time/resource budget, bounded downside (if harm can't be bounded, escalate).
+- **Observation:** baseline, signals to collect, what results can/cannot establish.
+- **Stop/rollback:** thresholds, who stops it, feasible rollback/containment path.
+- **Review:** when/who reviews results and reassesses posture (preserve negative results; promising probe ≠ permission to scale).
 
-Before any probe, record concisely in the existing investigation/report:
+Missing capability/permission → return proposal and exact gap without acting. Durable remediation still requires causal investigation, evidence, challenge, and verification.
 
-- **Hypothesis:** proposed mechanism or pattern, strongest relevant alternative,
-  and observation that would disconfirm it.
-- **Owner and authority:** accountable owner and actual authorization; a diagnostic
-  or proposal-only assignment cannot execute an experiment.
-- **Limits:** affected surface, permitted changes, time/resource budget and bounded
-  downside. If harm cannot be bounded, propose a safer check or escalate.
-- **Observation:** baseline where available, signals to collect, and what the
-  observations can and cannot establish.
-- **Stop/rollback:** thresholds, who stops it, and a feasible rollback or containment
-  path. Do not call a probe safe-to-fail without these limits.
-- **Review:** when/who reviews results and reassesses posture. Preserve negative
-  results; a promising probe is not verified remediation or permission to scale.
+## Sources
 
-If a required capability or permission is missing, return the proposal and exact
-gap without acting. Containment reports record specific human authorization,
-scope, observations, stop/rollback and next review too; containment is not an
-experiment that proves the suspected cause. Durable remediation still requires
-causal investigation, evidence, challenge and verification under the main flow.
-
-## Official sources and limits
-
-- [Cynefin](https://cynefin.io/wiki/Cynefin), inspected revision 5860: framework,
-  bounded applicability, dynamics, and misconceptions about models/quadrants.
-- [Cynefin Domains](https://cynefin.io/wiki/Cynefin_Domains), inspected revision
-  5763: constraints, order/complexity/chaos, confusion, practice and liminality.
-- [The Cynefin Company overview](https://thecynefin.co/about-us/about-cynefin-framework/):
-  decisions and approaches matched to context.
-
-This is a small operational adaptation of those sources, not their full treatment
-of liminal areas or a guarantee that an agent's classification is correct. The
-framework can be used in prose independently of any diagram syntax or renderer;
-no beta diagram is needed or supplied here.
+Operational adaptation (not full treatment of liminality or guaranteed accuracy): [Cynefin wiki](https://cynefin.io/wiki/Cynefin) (rev 5860), [Cynefin Domains](https://cynefin.io/wiki/Cynefin_Domains) (rev 5763), [The Cynefin Company](https://thecynefin.co/about-us/about-cynefin-framework/).

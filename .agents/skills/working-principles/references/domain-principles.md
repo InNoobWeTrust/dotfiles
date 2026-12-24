@@ -28,7 +28,7 @@ Use when the best action depends on other actors' choices. State the outcome and
 
 ## Source scouting
 
-Orient to sources of truth, entry points and critical paths with targeted read-only search. Report file/symbol/line evidence and searched versus uninspected coverage; never claim whole-repository understanding from a narrow pass. Keep consequential wiring and uncertainty visible, and stop when more exploration cannot improve the next decision.
+Orient to sources of truth, entry points and critical paths with available LSP symbols/definitions/references for structural work, and targeted read-only text search for literals, paths, configs, and prose. Report file/symbol/line evidence and searched versus uninspected coverage; never claim whole-repository understanding from a narrow pass. Keep consequential wiring and uncertainty visible, and stop when more exploration cannot improve the next decision.
 
 ## Editorial
 
