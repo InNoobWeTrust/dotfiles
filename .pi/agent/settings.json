@@ -1,6 +1,6 @@
 {
   "$schema": "https://pi.dev/schemas/settings.schema.json",
-  "lastChangelogVersion": "1.10.0",
+  "lastChangelogVersion": "1.11.0",
   "packages": [
     "npm:@kkkiio/pi-web-ui",
     "npm:@tintinweb/pi-subagents"
@@ -40,14 +40,12 @@
     "opencode-go/muse-ember-1.1",
     "opencode-go/deepseek-v4.1-flash",
     "opencode-go/beam-contributor",
-    "opencode-go/subq-savant-1.4-free",
     "opencode-go/iceman-contributor-free"
   ],
   "defaultProvider": "opencode-go",
-  "defaultModel": "subq-savant-1.4-free",
+  "defaultModel": "hy4-flash",
   "defaultTools": [
-    "+codemode",
-    "+grep"
+    "+codemode"
   ],
   "extensionChangelogVersions": {
     "{\"source\":\"npm:@tintinweb/pi-subagents\",\"scope\":\"user\"}": "0.27.0"

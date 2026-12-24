@@ -1,5 +1,5 @@
 ---
-description: "Preferred over the Go agent profile with the same model. Architecture/contract design, decomposition of work into atomic scoped tasks with explicit acceptance checks, and skeptical code-quality/maintainability review; substantiate defects against behavior and consumers, not style alone. Not an implementation route."
+description: "Preferred over the Go twin for scoped multi-file implementation or architecture/contract decomposition with explicit acceptance checks, and for skeptical code-quality/maintainability review that substantiates defects against behavior and consumers rather than style alone. Verify its patch with the repository's tests; it is not a design-approval route."
 mode: subagent
 model: "opencode/deepseek-v4.1-flash-free"
 variant: max
