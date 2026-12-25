@@ -1,9 +1,6 @@
----
-metadata:
-  official-sources-read: "2026-10-15"
----
-
 # Deployment-Target-Aware Training
+
+Official sources read: 2026-10-15.
 
 Use when training must produce a model for a named edge device, runtime, or hardware profile (apply alongside [model-families.md](model-families.md); inference-only packaging is out of scope).
 

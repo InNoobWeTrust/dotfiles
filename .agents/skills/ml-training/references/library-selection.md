@@ -1,9 +1,6 @@
----
-metadata:
-  official-sources-read: "2026-10-15"
----
-
 # Library Selection — Hugging Face First, Fit Before Adoption
+
+Official sources read: 2026-10-15.
 
 Choose [model-families.md](model-families.md) first (classical/statistical estimators are first-class; HF-first applies to compatible new neural workflows). Resolve [deployment-targets.md](deployment-targets.md) before locking architecture/precision when targeting a named device/runtime.
 

@@ -4,28 +4,31 @@ purpose: Explain supported gateways and additional decision-model candidates
 scope: Provider contracts and public catalogs; not a guarantee of account access
 metadata:
   sources-checked: "2026-10-19"
-  decision-catalog-checked: "2026-11-16"
+  decision-catalog-checked: "2026-12-26"
 ---
 # Decision providers and candidates
 
 [Back to Decisions MCP](../README.md)
 
-OpenRouter's [decision catalog](https://openrouter.ai/api/v1/models?output_modalities=decisions) is separate from its chat catalog. The MCP uses the fixed chain Zen → OpenRouter Clef → OpenRouter Gemini Decision 1 → OpenRouter GPT Luna, advancing only on HTTP 429 and skipping unconfigured/ineligible routes. The fixed chain does not track temporary free OpenRouter models; decision models are not chat subagents.
+OpenRouter's [decision catalog](https://openrouter.ai/api/v1/models?output_modalities=decisions) is separate from its chat catalog. The MCP uses the quota-weighted chain Zen → OpenRouter Perplexity free → OpenRouter Ant Digital free → OpenRouter Clef → OpenRouter GPT Luna, advancing only on HTTP 429 and skipping unconfigured/ineligible routes. Decision models are not chat subagents.
 
 ## Configured routes
 
 These are the only routes used by the MCP, in attempt order:
 
-| Order | Gateway | Model | Listed input price / 1M tokens |
-|---|---|---|---|
-| Primary | OpenCode Zen | `jev-1.13-free` | Free |
-| First fallback | OpenRouter | `cloudflare/clef-flash` | $0.019 |
-| Second fallback | OpenRouter | `google/gemini-decision-1` | $0.10 |
-| Last fallback | OpenRouter | `openai/gpt-6-luna-decisions` | $0.10 |
+| Order | Gateway | Model | Live input price / 1M | Verified response alias |
+|---|---|---|---|---|
+| Primary | OpenCode Zen | `jev-1.13-free` | Free | Requested ID |
+| 1st fallback | OpenRouter | `perplexity/pplx-decider-v1.3:free` | Free | `perplexity/pplx-decider-v1.3-20261112` |
+| 2nd fallback | OpenRouter | `antdigital/lingdt-decision-fast-1.0:free` | Free | `antdigital/lingdt-decision-fast-1.0-20261126` |
+| 3rd fallback | OpenRouter | `cloudflare/clef-flash` | $0.038 list | Requested ID |
+| 4th fallback | OpenRouter | `openai/gpt-6-luna-decisions` | $0.10 | `openai/gpt-6-luna-decisions-20261006` |
 
-The primary Jev request uses `https://opencode.ai/zen/v1/systemone` with inherited `OPENCODE_API_KEY`. It does not use OpenRouter; the paid OpenRouter Jev offerings below are separate, unconfigured alternatives.
+The free ordering uses Perplexity's strongest verified quality/limited-quota trade-off first. Ant Digital follows because a different provider has a separate free quota and offers a fast, SWE-tuned alternative. Paid BYOK is reserved for the tail. A successful route stops the chain, avoiding wasted quota and spend; only HTTP 429 advances it.
 
-The three OpenRouter fallbacks use inherited `OPENROUTER_API_KEY` and OpenRouter's [alpha decision API](https://openrouter.ai/docs/guides/community/jev), not chat completions; revisit the adapter if that alpha contract changes. Google and OpenAI BYOK stay inside OpenRouter; no direct Google or OpenAI key is read.
+The primary Jev request uses `https://opencode.ai/zen/v1/systemone` with inherited `OPENCODE_API_KEY`. The four OpenRouter routes use inherited `OPENROUTER_API_KEY` and OpenRouter's [alpha decision API](https://openrouter.ai/docs/guides/community/jev), not chat completions; revisit the adapter if that alpha contract changes. Cloudflare and OpenAI BYOK stay inside OpenRouter; no direct provider key is read. They have no `:free` decision IDs on OpenRouter, and BYOK billing is 5% of list price, not a catalog-free route.
+
+Startup probes all five configured routes in parallel: one tiny request per configured route, with 4-second timeouts, 16 KiB response caps and no retries. This consumes quota (and may incur normal inference charges) even when Zen is healthy. The two dated free aliases above were live-probed with HTTP 200 and accepted `choice`, `score` and `noul` response shapes. `nvidia/nemotron-3.5-decision-8b:free` was rejected with HTTP 400 `DEGRADED` and is not configured. `google/gemini-decision-1` is removed, not retained as another route.
 
 ## Unconfigured alternatives
 

@@ -1,9 +1,6 @@
----
-metadata:
-  sources-read: "2026-10-15"
----
-
 # Transfer Learning and Attention Backends
+
+Sources read: 2026-10-15.
 
 Apply for pretrained feature extraction, fine-tuning, or attention-backend changes alongside [model-families.md](model-families.md).
 

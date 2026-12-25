@@ -19,22 +19,14 @@ export const acquireSchema = z
       .string()
       .min(1)
       .optional()
-      .describe("Optional absolute workspace bind. Omit for a clean isolated scratch workspace."),
+      .describe("Optional absolute host bind; omit for scratch."),
     access: z.enum(["ro", "rw"]).default("ro"),
     network: z.enum(["none", "bridge"]).default("none"),
-    image: z
-      .string()
-      .min(1)
-      .default(DEFAULT_IMAGE)
-      .describe(
-        "Linux image for the container. Default mcr.microsoft.com/devcontainers/base:ubuntu. " +
-          "Missing images are pulled automatically using the engine's configured registry credentials before container creation; " +
-          "no extra login or secret handling is added. Workload network remains none by default.",
-      ),
+    image: z.string().min(1).default(DEFAULT_IMAGE).describe("Linux image; host network pulls it."),
     idleSeconds: positive
       .max(86400)
       .default(900)
-      .describe("Automatic inactivity expiry; exec refreshes it. Default 900 seconds."),
+      .describe("Expiry seconds; default 900; exec refreshes."),
     budgets: budgetsSchema.default(() => budgetsSchema.parse({})),
   })
   .strict()

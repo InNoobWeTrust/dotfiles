@@ -148,11 +148,26 @@ wrapper.
 
 ## Running a task
 
+### Cross-harness routing
+
+Use the current harness's native subagent facility for work that belongs to that
+harness. Use `delegate_run` only to reach a **different** harness, or when the
+current harness lacks a capable non-GPT route. Never delegate back to the harness
+already running the caller: that duplicates process and round trips, detaches the
+turn and loses in-harness context and notifications. `delegate_status` and
+`delegate_models` inform cross-harness readiness and selector choice; choose by
+task suitability, capabilities, interface needs and observed availability rather
+than a fixed provider priority. Keep tightly coupled work with the main agent.
+
 ### Dispatch
 
-Each harness uses its preconfigured native permission profile, with no caller-selectable
-permission mode. State read-only or edit scope in the prompt; this guides the worker,
-not hard enforcement. AGY uses its fixed headless profile.
+`delegate_run` executes one detached, non-interactive task and returns its final
+message plus retained streams; no parent chat, follow-up or resumable session is
+shared between turns. Each harness uses its preconfigured native permission profile,
+with no caller-selectable permission mode. State read-only or edit scope in the
+prompt; this guides the worker, not hard enforcement, and cannot be treated as a
+sandbox. AGY uses its fixed headless profile; the child cannot be supervised once
+it starts.
 A selected model's quota failure is not a harness outage. Use `delegate_models`
 to inspect selectors and `agy --app_data_dir=antigravity-delegate --print /usage`
 to check current quota pools. Choose

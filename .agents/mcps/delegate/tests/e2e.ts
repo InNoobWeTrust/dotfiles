@@ -255,13 +255,38 @@ async function verifyStubbedEndToEnd() {
     expect(runTool.description).toMatch(/task suitability/i)
     expect(runTool.description).not.toMatch(/\bprefer(?:red|ence)?\b/i)
     expect(runTool.description).toMatch(/native.*subagent/i)
+    expect(runTool.description).toMatch(/different harness|never.*same harness/i)
     expect(statusTool.description).toMatch(/external.*subagent/i)
+
+    // The SDK exposes initialization instructions when available; otherwise
+    // reconstruct the startup text from the compact source policy used by this
+    // stubbed four-harness connection and enforce the same context budget.
+    const instructionClient = api.client as Client & {
+      getInstructions?: () => string | undefined
+    }
+    let serverInstructions = instructionClient.getInstructions?.()
+    if (!serverInstructions) {
+      const source = await readFile(path.join(root, "src/server.ts"), "utf8")
+      const policy = source.match(
+        /const instructionPolicy = `([\s\S]*?)`\n\nfunction instructions/,
+      )?.[1]
+      if (!policy) throw new Error("Could not read the compact instruction policy")
+      serverInstructions = `${policy
+        .replace(/\$\{depth\}/, "0")
+        .replace(
+          /\$\{MAX_DEPTH\}/,
+          "2",
+        )} Configured CLI workers at startup: agy, claude, codex, opencode; use delegate_status for current readiness.`
+    }
+    expect(serverInstructions).toMatch(/different harness|never.*harness.*delegate_run/i)
+    expect(serverInstructions.length).toBeLessThan(2000)
     const properties = runTool.inputSchema.properties as
       | Record<string, { description?: string }>
       | undefined
     expect(properties?.prompt?.description).toMatch(/self-contained/i)
     expect(properties?.harness?.description).toMatch(/task suitability/i)
     expect(properties?.harness?.description).not.toMatch(/\bprefer(?:red|ence)?\b/i)
+    expect(properties?.harness?.description).toMatch(/different harness|never.*same harness/i)
     expect(Object.keys(runTool.inputSchema.properties ?? {}).sort()).toEqual([
       "agySandbox",
       "harness",

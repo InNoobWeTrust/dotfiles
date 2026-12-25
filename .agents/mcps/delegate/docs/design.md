@@ -24,10 +24,14 @@ main agent ──MCP stdio──▶ delegate server ──argv──▶ harness 
 ## Subagent discovery and selection
 
 Initialization instructions and tool descriptions identify this as an external
-AI subagent route. The main agent chooses external workers or native subagents
-by task suitability, capabilities, interface needs and observed availability,
-without a fixed harness or provider priority. A configured route is not a
-comparative speed result or proof that an agent will select the tool.
+AI subagent route. The current harness's native subagent facility handles
+current-harness work; Delegate is cross-harness only, or an exception when the
+current harness lacks a capable non-GPT route. Never delegate back to the running
+harness: a detached duplicate loses in-harness context/notifications and adds
+process and round trips. For cross-harness work, choose by task suitability,
+capabilities, interface needs and observed availability, without a fixed harness
+or provider priority. Keep tightly coupled work in the main agent. A configured
+route is not a comparative speed result or proof that an agent will select it.
 
 Calls need complete context and action boundaries because
 the external worker receives no parent chat, follow-up or resumable session.

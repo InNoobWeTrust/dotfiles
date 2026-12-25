@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from "bun:test"
 import { mkdtempSync, readdirSync, readFileSync, rmSync } from "node:fs"
 import { join } from "node:path"
 import { evaluate, failure } from "../src/evaluation/api.ts"
-import { ENDPOINT, FALLBACK_MODEL, MODEL, GEMINI_MODEL, GPT_MODEL, OPENROUTER_ENDPOINT } from "../src/evaluation/providers/config.ts"
+import { ENDPOINT, FALLBACK_MODEL, MODEL, SECOND_FREE_MODEL, CLOUDFLARE_MODEL, GPT_MODEL, OPENROUTER_ENDPOINT } from "../src/evaluation/providers/config.ts"
 import type { DecisionModel, EvaluateArgs, ResponsePayload } from "../src/evaluation/schema.ts"
 
 const envNames = ["OPENCODE_API_KEY", "CLOUDFLARE_ACCOUNT_ID", "CLOUDFLARE_API_TOKEN", "OPENROUTER_API_KEY", "XDG_CACHE_HOME"] as const
@@ -56,7 +56,7 @@ const args: EvaluateArgs = {
 }
 const choice = { type: "choice" as const, choice: "a", probabilities: { a: 0.75, b: 0.25 } }
 const primary429 = () => new Response("private-primary-quota", { status: 429 })
-const cf = (answers: Record<string, unknown> = { "public choice / α": choice }, model: DecisionModel = FALLBACK_MODEL) =>
+const routerReply = (answers: Record<string, unknown> = { "public choice / α": choice }, model: DecisionModel = FALLBACK_MODEL) =>
   new Response(JSON.stringify({ model, answers }))
 
 // Actual Zod/alias validation runs in the real-launcher E2E suite.
@@ -81,9 +81,9 @@ async function failed(input = args, signal = new AbortController().signal) {
   throw new Error("Expected evaluation to fail")
 }
 
-describe("429-only Clef fallback security and state", () => {
-  test("Clef uses fixed OpenRouter endpoint and key, shares signal and retains both raw captures", async () => {
-    replies.push(primary429(), cf())
+describe("429-only Perplexity fallback security and state", () => {
+  test("Perplexity uses fixed OpenRouter endpoint and key, shares signal and retains both raw captures", async () => {
+    replies.push(primary429(), routerReply())
     const result = await run()
     expect(result.ok).toBe(true)
     expect(calls).toHaveLength(2)
@@ -113,14 +113,14 @@ describe("429-only Clef fallback security and state", () => {
     expect(bodies).toContain(raw)
   })
 
-  test("Clef choice, noul and fractional score fixtures preserve arbitrary public IDs", async () => {
+  test("Perplexity choice, noul and fractional score fixtures preserve arbitrary public IDs", async () => {
     const input: EvaluateArgs = { ...args, questions: {
       "choice with spaces": args.questions["public choice / α"],
       "__proto__?": { type: "boolean", instructions: "Likely?", criteria: { true: null, false: "No" } },
       "score/非ASCII": { type: "score", instructions: "Rate", criteria: [null, "Middle", "High"] },
     } }
     const score = { type: "score", score: 1.5, probabilities: { "0": 0.1, "1": 0.3, "2": 0.6 } }
-    replies.push(primary429(), cf({ "choice with spaces": choice, "__proto__?": { type: "noul", noul: 0.7 }, "score/非ASCII": score }))
+    replies.push(primary429(), routerReply({ "choice with spaces": choice, "__proto__?": { type: "noul", noul: 0.7 }, "score/非ASCII": score }))
     const result = await run(input)
     expect(result.answers).toEqual({ "choice with spaces": choice, "__proto__?": { type: "boolean", probability: 0.7 }, "score/非ASCII": score })
     const sent = JSON.parse(String(calls[1].init.body))
@@ -159,32 +159,35 @@ describe("429-only Clef fallback security and state", () => {
     expect(calls).toHaveLength(2)
   })
 
-  test("UTF-8 body over 12000 bytes and single-option choices skip Clef to Gemini without truncation", async () => {
+  test("Clef 12 KiB and choice-option guards do not affect either free route", async () => {
     const large = { ...args, state: "界".repeat(4100) }
     expect(large.state.length).toBeLessThan(12000)
     expect(Buffer.byteLength(large.state)).toBeGreaterThan(12000)
     const single: EvaluateArgs = { ...args, questions: { only: { type: "choice", instructions: "Pick", criteria: { a: null } } } }
     for (const input of [large, single]) {
       const id = Object.keys(input.questions)[0]
-      replies.push(primary429(), cf({ [id]: choice }, GEMINI_MODEL))
-      expect((await run(input)).model).toBe(GEMINI_MODEL)
-      expect(JSON.parse(String(calls.at(-1)!.init.body)).state).toBe(input.state)
-      expect(JSON.parse(String(calls.at(-1)!.init.body)).questions).toEqual(input.questions)
+      replies.push(primary429(), routerReply({ [id]: choice }, FALLBACK_MODEL))
+      expect((await run(input)).model).toBe(FALLBACK_MODEL)
+      replies.push(primary429(), primary429(), routerReply({ [id]: choice }, SECOND_FREE_MODEL))
+      expect((await run(input)).model).toBe(SECOND_FREE_MODEL)
+      const sent = JSON.parse(String(calls.at(-1)!.init.body))
+      expect(sent.state).toBe(input.state)
+      expect(sent.questions).toEqual(input.questions)
     }
-    expect(calls).toHaveLength(4)
+    expect(calls).toHaveLength(10)
     expect(JSON.parse(String(calls[0].init.body)).state).toBe(large.state)
   })
 
-  test("Clef 429 advances to Gemini without retaining a provider cooldown", async () => {
+  test("Perplexity 429 advances to Ant Digital without retaining a provider cooldown", async () => {
     for (const header of ["120", new Date(Date.now() + 180000).toUTCString(), null, "invalid"]) {
-      replies.push(primary429(), new Response("private-clef-quota", { status: 429, headers: header === null ? {} : { "retry-after": header } }), cf(undefined, GEMINI_MODEL))
-      expect((await run()).model).toBe(GEMINI_MODEL)
+      replies.push(primary429(), new Response("private-clef-quota", { status: 429, headers: header === null ? {} : { "retry-after": header } }), routerReply(undefined, SECOND_FREE_MODEL))
+      expect((await run()).model).toBe(SECOND_FREE_MODEL)
     }
     expect(calls).toHaveLength(12)
     expect(calls.filter(call => JSON.parse(String(call.init.body)).model === FALLBACK_MODEL)).toHaveLength(4)
   })
 
-  test("Clef HTTP errors are final, sanitized and retain the last raw response", async () => {
+  test("Perplexity HTTP errors are final, sanitized and retain the last raw response", async () => {
     for (const status of [401, 403, 500]) {
       replies.push(primary429(), new Response("private-cf-body fake-cf-token", { status }))
       const result = await failed()
@@ -198,7 +201,7 @@ describe("429-only Clef fallback security and state", () => {
     expect(calls).toHaveLength(6)
   })
 
-  test("Clef connection, malformed JSON and invalid response failures do not retry", async () => {
+  test("Perplexity connection, malformed JSON and invalid response failures do not retry", async () => {
     for (const [reply, code] of [[new TypeError("fake-cf-token private detail"), "CONNECTION_FAILED"], [new Response("private malformed"), "INVALID_RESPONSE"], [new Response('{"success":false,"errors":["private"]}'), "INVALID_RESPONSE"]] as const) {
       replies.push(primary429(), reply)
       const result = await failed()
@@ -210,20 +213,20 @@ describe("429-only Clef fallback security and state", () => {
   })
 
   test("selected model, original question set, choice labels and score range are enforced", async () => {
-    const invalid = [cf(undefined, MODEL), cf({ wrong: choice }), cf({ "public choice / α": choice, extra: choice }), cf({ "public choice / α": { ...choice, choice: "injected" } })]
+    const invalid = [routerReply(undefined, MODEL), routerReply({ wrong: choice }), routerReply({ "public choice / α": choice, extra: choice }), routerReply({ "public choice / α": { ...choice, choice: "injected" } })]
     for (const reply of invalid) {
       replies.push(primary429(), reply)
       expect((await failed()).error.code).toBe("INVALID_RESPONSE")
     }
     const scoreArgs: EvaluateArgs = { ...args, questions: { rating: { type: "score", instructions: "Rate", criteria: [null, null] } } }
-    replies.push(primary429(), cf({ rating: { type: "score", score: 2, probabilities: {} } }))
+    replies.push(primary429(), routerReply({ rating: { type: "score", score: 2, probabilities: {} } }))
     expect((await failed(scoreArgs)).error.code).toBe("INVALID_RESPONSE")
     expect(calls).toHaveLength(10)
   })
 
-  test("Clef schema rejection is explicit INVALID_PAYLOAD with sanitized persisted error", async () => {
+  test("Perplexity schema rejection is explicit INVALID_PAYLOAD with sanitized persisted error", async () => {
     class ZodError extends Error {}
-    replies.push(primary429(), cf())
+    replies.push(primary429(), routerReply())
     let caught: unknown
     try {
       await evaluate(args, new AbortController().signal, (raw, expectedModel) => {
@@ -281,33 +284,40 @@ describe("ordered OpenRouter fallbacks and spending boundary", () => {
     new Response(JSON.stringify({ model, answers }))
 
   test("Clef byte eligibility checks the final serialized request including normalized criteria", async () => {
-    const empty = JSON.stringify({ model: FALLBACK_MODEL, state: "", questions: args.questions })
+    const empty = JSON.stringify({ model: CLOUDFLARE_MODEL, state: "", questions: args.questions })
     const boundary = { ...args, state: "x".repeat(12000 - Buffer.byteLength(empty)) }
-    replies.push(primary429(), router(FALLBACK_MODEL))
-    expect((await run(boundary)).model).toBe(FALLBACK_MODEL)
+    replies.push(primary429(), primary429(), primary429(), router(CLOUDFLARE_MODEL))
+    expect((await run(boundary)).model).toBe(CLOUDFLARE_MODEL)
     expect(Buffer.byteLength(String(calls.at(-1)!.init.body))).toBe(12000)
 
-    replies.push(primary429(), router(GEMINI_MODEL))
-    expect((await run({ ...boundary, state: boundary.state + "x" })).model).toBe(GEMINI_MODEL)
+    replies.push(primary429(), primary429(), primary429(), router(GPT_MODEL))
+    expect((await run({ ...boundary, state: boundary.state + "x" })).model).toBe(GPT_MODEL)
 
     const questions: EvaluateArgs["questions"] = { flag: { type: "boolean", instructions: "Likely?", criteria: { true: null } } }
     const native = { flag: { ...questions.flag, type: "noul" } }
-    const beforeNormalization = JSON.stringify({ model: FALLBACK_MODEL, state: "", questions: native })
+    const beforeNormalization = JSON.stringify({ model: CLOUDFLARE_MODEL, state: "", questions: native })
     const input = { ...args, questions, state: "x".repeat(12000 - Buffer.byteLength(beforeNormalization)) }
-    replies.push(primary429(), new Response(JSON.stringify({ model: GEMINI_MODEL, answers: { flag: { type: "noul", noul: 0.5 } } })))
-    expect((await run(input)).model).toBe(GEMINI_MODEL)
+    replies.push(primary429(), primary429(), primary429(), new Response(JSON.stringify({ model: GPT_MODEL, answers: { flag: { type: "noul", noul: 0.5 } } })))
+    expect((await run(input)).model).toBe(GPT_MODEL)
     expect(JSON.parse(String(calls.at(-1)!.init.body)).questions.flag.criteria).toEqual({ true: "true", false: "false" })
   })
 
-  test("429 chain is Zen → OpenRouter Clef → Google Gemini Decision 1 → GPT with isolated credentials and one deadline", async () => {
+  test("Clef alone skips single-option choices without weakening either free route", async () => {
+    const input: EvaluateArgs = { ...args, questions: { only: { type: "choice", instructions: "Pick", criteria: { a: null } } } }
+    replies.push(primary429(), primary429(), primary429(), new Response(JSON.stringify({ model: GPT_MODEL, answers: { only: choice } })))
+    expect((await run(input)).model).toBe(GPT_MODEL)
+    expect(calls.map(call => JSON.parse(String(call.init.body)).model)).toEqual([MODEL, FALLBACK_MODEL, SECOND_FREE_MODEL, GPT_MODEL])
+  })
+
+  test("429 chain is Zen → Perplexity → Ant Digital → Clef → GPT with isolated credentials and one deadline", async () => {
     process.env.OPENROUTER_API_KEY = "fake-router-key"
-    replies.push(primary429(), primary429(), primary429(), router(GPT_MODEL))
+    replies.push(primary429(), primary429(), primary429(), primary429(), router(GPT_MODEL))
     const result = await run()
     expect(result.model).toBe(GPT_MODEL)
-    expect(calls.map(call => JSON.parse(String(call.init.body)).model)).toEqual([MODEL, FALLBACK_MODEL, GEMINI_MODEL, GPT_MODEL])
-    expect(calls.slice(1).map(call => call.url)).toEqual([OPENROUTER_ENDPOINT, OPENROUTER_ENDPOINT, OPENROUTER_ENDPOINT])
+    expect(calls.map(call => JSON.parse(String(call.init.body)).model)).toEqual([MODEL, FALLBACK_MODEL, SECOND_FREE_MODEL, CLOUDFLARE_MODEL, GPT_MODEL])
+    expect(calls.slice(1).map(call => call.url)).toEqual(Array(4).fill(OPENROUTER_ENDPOINT))
     expect(calls.map(call => new Headers(call.init.headers).get("authorization"))).toEqual([
-      "Bearer fake-zen-key", "Bearer fake-router-key", "Bearer fake-router-key", "Bearer fake-router-key",
+      "Bearer fake-zen-key", "Bearer fake-router-key", "Bearer fake-router-key", "Bearer fake-router-key", "Bearer fake-router-key",
     ])
     for (const call of calls) {
       expect(call.init.signal).toBe(calls[0].init.signal)
@@ -318,18 +328,23 @@ describe("ordered OpenRouter fallbacks and spending boundary", () => {
       expect(JSON.stringify(call.init)).not.toContain("fake-zen-key")
       expect(JSON.stringify(call.init)).not.toContain("fake-cf-token")
     }
-    expect(readdirSync(join(cache, "decisions"))).toHaveLength(4)
+    expect(readdirSync(join(cache, "decisions"))).toHaveLength(5)
     expect(JSON.parse(readFileSync(result.responsePath, "utf8")).model).toBe(GPT_MODEL)
   })
 
-  test("Gemini success after Clef 429 never spends on GPT", async () => {
+  test("free-route success stops the chain before paid models", async () => {
     process.env.OPENROUTER_API_KEY = "fake-router-key"
-    replies.push(primary429(), primary429(), router(GEMINI_MODEL))
-    expect((await run()).model).toBe(GEMINI_MODEL)
-    expect(calls).toHaveLength(3)
+    replies.push(primary429(), router(FALLBACK_MODEL))
+    expect((await run()).model).toBe(FALLBACK_MODEL)
+    expect(calls).toHaveLength(2)
+    replies.push(primary429(), primary429(), router(SECOND_FREE_MODEL))
+    expect((await run()).model).toBe(SECOND_FREE_MODEL)
+    expect(calls).toHaveLength(5)
+    expect(calls.map(call => JSON.parse(String(call.init.body)).model)).not.toContain(CLOUDFLARE_MODEL)
+    expect(calls.map(call => JSON.parse(String(call.init.body)).model)).not.toContain(GPT_MODEL)
   })
 
-  test("Gemini non-429 errors never escalate to paid GPT", async () => {
+  test("Ant Digital non-429 errors never escalate to paid routes", async () => {
     process.env.OPENROUTER_API_KEY = "fake-router-key"
     for (const status of [400, 401, 402, 403, 500, 503]) {
       replies.push(primary429(), primary429(), new Response("private router failure fake-router-key", { status }))
@@ -345,7 +360,7 @@ describe("ordered OpenRouter fallbacks and spending boundary", () => {
     expect(calls.every(call => JSON.parse(String(call.init.body)).model !== GPT_MODEL)).toBe(true)
   })
 
-  test("Clef non-429 errors stop before Gemini and GPT", async () => {
+  test("Perplexity non-429 errors stop before all later routes", async () => {
     process.env.OPENROUTER_API_KEY = "fake-router-key"
     replies.push(primary429(), new Response("private", { status: 401 }))
     expect((await failed()).error.status).toBe(401)
@@ -372,14 +387,14 @@ describe("ordered OpenRouter fallbacks and spending boundary", () => {
     expect(result.answers.optional).toEqual({ type: "boolean", probability: 0.6 })
   })
 
-  test("abort after Gemini 429 prevents GPT", async () => {
+  test("abort on Clef after free-route 429s prevents GPT", async () => {
     process.env.OPENROUTER_API_KEY = "fake-router-key"
     const controller = new AbortController()
-    replies.push(primary429(), primary429(), async () => {
+    replies.push(primary429(), primary429(), primary429(), async () => {
       controller.abort(new DOMException("cancel", "AbortError"))
       return primary429()
     })
     expect((await failed(args, controller.signal)).error.code).toBe("CANCELLED_OR_TIMED_OUT")
-    expect(calls).toHaveLength(3)
+    expect(calls).toHaveLength(4)
   })
 })

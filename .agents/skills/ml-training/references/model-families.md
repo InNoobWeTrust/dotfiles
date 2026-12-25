@@ -1,9 +1,6 @@
----
-metadata:
-  sources-read: "2026-10-15"
----
-
 # Model Families and Modality Contracts
+
+Sources read: 2026-10-15.
 
 Choose this branch before neural-specific checks. Model family, modality, adaptation method, and backend are separate decisions.
 
@@ -15,7 +12,7 @@ Choose this branch before neural-specific checks. Model family, modality, adapta
 | Audio | Domain stack / HF model+processor | Sample rate, channels, padding/masks, transcript alignment, speaker/session splits |
 | Time series | Naive/seasonal + statistical/domain; justified neural | Rolling-origin splits, horizon, available future covariates |
 | Multimodal / scientific | Unimodal baselines, late fusion, paired encoders | Pair/group ID, objective, missingness, per-modality contribution |
-| Language / token seq | Transformers or domain arch | Vocab/feature semantics, masking (TRL only for matching LM post-training) |
+| Language / token seq | Transformers or domain arch | Vocab/feature semantics, masking (TRL only for matching LM post-training); latent-predictive/JEPA → [latent-predictive-training.md](latent-predictive-training.md) |
 
 ## Classical / tabular path
 

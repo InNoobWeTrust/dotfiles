@@ -1,42 +1,42 @@
 // Evaluation input and provider-response contracts.
 import { z } from "zod@4"
 
-import { MODEL, FALLBACK_MODEL, GEMINI_MODEL, GPT_MODEL, OPENROUTER_RESPONSE_MODELS } from "./providers/config.ts"
+import { MODEL, FALLBACK_MODEL, SECOND_FREE_MODEL, CLOUDFLARE_MODEL, GPT_MODEL, OPENROUTER_RESPONSE_MODELS } from "./providers/config.ts"
 export { MODEL, FALLBACK_MODEL } from "./providers/config.ts"
-export type DecisionModel = typeof MODEL | typeof FALLBACK_MODEL | typeof GEMINI_MODEL | typeof GPT_MODEL
+export type DecisionModel = typeof MODEL | typeof FALLBACK_MODEL | typeof SECOND_FREE_MODEL | typeof CLOUDFLARE_MODEL | typeof GPT_MODEL
 
 const label = z.string().min(1).max(100)
 const instructions = z.string().min(1).max(8000)
-  .describe("The decision question and judging criteria. Ask one focused question; do not request chat prose or tool actions.")
+  .describe("Focused question; no chat/tool requests.")
 const criterion = z.string().max(8000).nullable()
-  .describe("A neutral option or scale-point description; null omits its description.")
+  .describe("Neutral option/scale point; null omits.")
 const choiceCriteria = z.record(label, criterion).refine(
   (value) => Object.keys(value).length >= 1 && Object.keys(value).length <= 255,
   "Choice requires 1–255 options",
-).describe("1–255 answer labels mapped to comparable, neutrally worded alternatives. Include plausible alternatives; avoid steering toward a preselected answer.")
+).describe("Neutral, comparable alternatives.")
 const question = z.discriminatedUnion("type", [
   z.object({ type: z.literal("choice"), instructions, criteria: choiceCriteria }).strict(),
   z.object({
     type: z.literal("score"), instructions,
     criteria: z.array(criterion).min(2).max(10)
-      .describe("2–10 scale points in order, e.g. [Low, Moderate, High]. The returned score ranges from 0 to length minus 1 and may be fractional."),
+      .describe("2–10 ordered points; score 0..n-1."),
   }).strict(),
   z.object({
     type: z.literal("boolean"),
     instructions,
     criteria: z.object({ true: criterion.optional(), false: criterion.optional() }).strict().optional()
-      .describe("Optional descriptions of the true and false outcomes. The answer is the estimated probability of true, not a yes/no verdict."),
+      .describe("Optional true/false descriptions; P(true), not verdict."),
   }).strict(),
 ])
 export const evaluateSchema = z.object({
   state: z.string().min(1).max(64000).refine((value) => value.trim().length > 0, "State must not be blank")
-    .describe("Self-contained decision context: relevant facts, goals, constraints, evidence and uncertainties. The model cannot see this chat, repository, files or tools; gather needed evidence first. Do not include secrets."),
+    .describe("Self-contained facts, goals, constraints, evidence, unknowns; no chat/files/repo; no secrets."),
   questions: z.record(label, question).refine(
     (value) => Object.keys(value).length >= 1 && Object.keys(value).length <= 16,
     "Supply 1–16 questions",
-  ).describe("1–16 named decision questions. Batch related questions into one call; each answer uses the same name. Use choice for alternatives, score for an ordered scale, boolean for probability of true."),
+  ).describe("1–16 named questions; choice=alternatives, score=scale, boolean=prob."),
   timeoutMs: z.number().int().min(1000).max(120000).default(20000)
-    .describe("Request timeout in milliseconds; default 20000. Does not cap spend or guarantee upstream generation stops."),
+    .describe("Timeout ms; default 20000."),
 }).strict()
 
 export type EvaluateArgs = z.infer<typeof evaluateSchema>
@@ -44,7 +44,7 @@ export type EvaluateArgs = z.infer<typeof evaluateSchema>
 const probability = z.number().min(0).max(1)
 const probabilities = z.record(z.string(), probability)
 const responseSchema = z.object({
-  model: z.enum([MODEL, FALLBACK_MODEL, GEMINI_MODEL, GPT_MODEL]),
+  model: z.enum([MODEL, FALLBACK_MODEL, SECOND_FREE_MODEL, CLOUDFLARE_MODEL, GPT_MODEL]),
   answers: z.record(z.string(), z.discriminatedUnion("type", [
     z.object({ type: z.literal("choice"), choice: z.string(), probabilities: probabilities.optional(), confidence: probability.optional() }),
     z.object({ type: z.literal("score"), score: z.number(), probabilities: probabilities.optional(), confidence: probability.optional() }),

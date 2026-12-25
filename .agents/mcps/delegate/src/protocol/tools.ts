@@ -32,7 +32,7 @@ export function registerDelegateTools(server: McpServer, handlers: DelegateToolH
     "delegate_status",
     {
       description:
-        "Discover configured external AI subagents, readiness and OpenCode Zen base-model hints whose display name or native ID contains 'free' (case-insensitive). This is not price verification or a billing guarantee. Hints are not the full catalog or a quota/access guarantee; use delegate_models for explicit model discovery. Status is authoritative for readiness; startup instructions are not regenerated. Pass refresh:true after account/config changes; discovery runs no model task.",
+        "Discover external subagent IDs/readiness and OpenCode Zen 'free' name hints. Status is authoritative; hints prove no catalog, price, access or quota—use delegate_models. refresh:true rechecks; no startup rewrite; discovery runs no task.",
       inputSchema: {
         refresh: z
           .boolean()
@@ -55,7 +55,7 @@ export function registerDelegateTools(server: McpServer, handlers: DelegateToolH
     "delegate_models",
     {
       description:
-        "Explicitly inspect available model selectors for OpenCode or AGY, with optional literal case-insensitive text filtering and pagination. Does not run a model or enable delegation. Each call gets a fresh snapshot; returned selectors can be passed to delegate_run.model. Unsupported discovery and failed inspection return errors, distinct from a valid empty catalog.",
+        "Inspect OpenCode/AGY selectors with literal case-insensitive filtering and pagination. No model runs or delegation starts; each call is fresh. Pass selectors to delegate_run.model. Unsupported/failed discovery errors differ from a valid empty catalog.",
       inputSchema: modelsInputSchema.shape,
       outputSchema: resultEnvelope(modelsOutputSchema),
     },
@@ -66,7 +66,7 @@ export function registerDelegateTools(server: McpServer, handlers: DelegateToolH
     "delegate_run",
     {
       description:
-        "Spawn an external AI subagent for one bounded task and return its result. Choose external workers or native subagents by task suitability, capabilities, interface needs and observed availability, without a fixed harness or provider priority. Check delegate_status first. Supply a self-contained prompt: no parent chat, follow-up or resumable session is provided. Output size never ends a turn: oversized replies have bounded inline previews and full XDG cache paths to read. Wall-clock expiry, capture failure or client cancellation can return partial output; cancellation sends SIGINT to the process group and escalates to SIGKILL after the grace period if needed.",
+        "Run one bounded external AI subagent task in a different harness than the current one; never delegate back to the same harness—use its native subagent. Select by task suitability, capabilities, interface needs and readiness; no fixed priority. Check delegate_status. One detached turn; self-contained prompt, no parent chat/follow-up.",
       inputSchema: delegateRunSchema,
       outputSchema: resultEnvelope(delegateOutputSchema),
     },

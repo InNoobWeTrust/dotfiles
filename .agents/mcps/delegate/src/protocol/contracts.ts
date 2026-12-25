@@ -32,7 +32,7 @@ export const delegateInputSchema = {
     .min(1)
     .refine(notAnOption, optionSafe("prompt"))
     .describe(
-      "Complete, self-contained instructions for the external AI subagent: the goal, necessary context, allowed actions, exact paths, acceptance criteria, and output format. For image generation with agy or codex, an explicit absolute output file path is required in the prompt: obtain it from the caller before launching if missing, and require saving the image there and returning the actual path or a failure report. No parent conversation, follow-up, or resumable session is supplied. Passed literally as one argv element that is not interpreted by a shell; it allows at most 64 KiB of UTF-8 bytes, cannot start with '-', and text that looks like shell syntax is passed through unchanged.",
+      "Self-contained external-subagent task: goal, context, allowed actions, exact paths, acceptance criteria and output format; no parent chat, follow-up or resumable session. AGY/Codex image tasks require an explicit absolute output path in the prompt and a saved-path or failure report. One literal argv element, max 64 KiB UTF-8, cannot start with '-'; shell-looking text is passed unchanged.",
     ),
   workdir: z
     .string()
@@ -46,12 +46,12 @@ export const delegateInputSchema = {
     .refine(notAnOption, optionSafe("model"))
     .optional()
     .describe(
-      "Harness-native model identifier or alias. Leave unset to use that harness's configured default. Use delegate_models for explicit discovery where supported; status contains only name-matched Zen hints, not the full catalog. Must not start with '-'.",
+      "Harness-native model identifier or alias; unset uses its default. Use delegate_models for explicit selectors where supported; status has only name-matched Zen hints, not a full catalog. Cannot start with '-'.",
     ),
   wallTimeMs: positiveInt(MAX_WALL_TIME_MS)
     .default(DEFAULT_WALL_TIME_MS)
     .describe(
-      "Wall-clock limit for the whole delegated turn: CLI startup, model/tool round trips, internal swarm coordination and final synthesis. Default 900000 (15 min), maximum 7200000 (2 h). Keep the default for substantive AGY work unless evidence justifies a different bound; do not infer a two-minute task from a fast model. Match any prompt budget to this deadline. On expiry the harness process group is killed and partial output is returned; expiry alone does not prove the route is broken.",
+      "Whole-turn wall-clock limit covering startup, model/tool rounds, swarm coordination and synthesis; default 900000 ms, maximum 7200000. Match effort guidance to it; keep the default for substantive AGY unless evidence warrants otherwise. Expiry kills the process group and returns partial output; it does not prove a broken route.",
     ),
   piSessionDir: z
     .string()
@@ -79,7 +79,7 @@ export const delegateRunSchema = delegateInput.extend({
     .string()
     .min(1)
     .describe(
-      "External subagent CLI ID from delegate_status, selected by task suitability, capabilities, interface needs and observed availability. No harness has a fixed priority. This selects a CLI worker, not a model.",
+      "External subagent CLI ID from delegate_status, for a different harness than the current one; never delegate back to the same harness. Select by task suitability, capabilities, interface needs and availability; this chooses a CLI worker, not a model, with no fixed priority.",
     ),
 })
 export type DelegateRunInput = z.infer<typeof delegateRunSchema>

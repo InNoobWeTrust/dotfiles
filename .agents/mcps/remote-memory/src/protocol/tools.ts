@@ -34,14 +34,12 @@ const graphTools = [
   {
     name: "sparql_query",
     operation: "query",
-    description:
-      "Run a local read-only SPARQL query over the selected Turtle data. Returns an ASK boolean, typed SELECT bindings or CONSTRUCT/DESCRIBE triples, up to 100 rows or triples. Select a .rq/.sparql file or a named sparql fence for the query.",
+    description: "Read-only SPARQL on selected graph; ASK/SELECT/CONSTRUCT/DESCRIBE; max 100.",
   },
   {
     name: "shacl_validate",
     operation: "validate",
-    description:
-      "Validate selected Turtle data against SHACL Core shapes. Returns conformance and up to 100 structured validation results. A violation is a completed check. Select a .ttl file or a named turtle fence for the shapes.",
+    description: "SHACL Core validation for selected data; conformance plus max 100 results.",
   },
 ] as const
 
@@ -78,8 +76,7 @@ function registerSearchTool(
     "search",
     {
       title: "Search target",
-      description:
-        "Fresh in-process MiniSearch BM25+ search of one explicit target; query is required unless filters alone retrieve CSV rows; terms are OR, filters are exact AND applied before ranking.",
+      description: "Fresh MiniSearch BM25+ search of explicit target; query or exact AND filters.",
       inputSchema: searchInput as unknown as typeof searchShape,
     },
     async (request) => {
@@ -136,8 +133,7 @@ function registerScratchpadTool(server: McpServer): void {
     "resolve_scratchpad",
     {
       title: "Resolve project scratchpad",
-      description:
-        "Return the private disposable cache directory for one repository ID. Pass create=true to create it, then use the returned absolute path for temporary files.",
+      description: "Return/create one repo scratchpad absolute path.",
       inputSchema: scratchpadInput as unknown as typeof scratchpadShape,
       outputSchema: scratchpadOutput,
     },
@@ -163,7 +159,7 @@ export function registerMemoryTools(
     {
       title: "Resolve memory root",
       description:
-        "Resolve one external memory scope to its absolute path (create only with create=true), verifying .scope.md identity metadata.",
+        "Resolve memory scope and verify .scope.md; create=true creates dirs/metadata only.",
       // The SDK types raw shapes only; runtime uses the strict checked schema (verified by E2E).
       inputSchema: resolveRootInput as unknown as typeof resolveRootShape,
       outputSchema: resolveOutput,
@@ -189,8 +185,7 @@ export function registerMemoryTools(
     "index",
     {
       title: "Index target",
-      description:
-        "Rebuild a fresh in-memory index of one explicit target; returns counts, bytes, skip reasons and indexed relative paths.",
+      description: "Fresh in-memory index: one explicit target; counts, skips and relative paths.",
       inputSchema: indexInput as unknown as typeof indexShape,
     },
     async (request) => {

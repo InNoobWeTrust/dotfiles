@@ -1,6 +1,6 @@
 import { afterEach, expect, test } from "bun:test"
 import { discoverProviders } from "../src/evaluation/providers/availability.ts"
-import { MODEL, FALLBACK_MODEL, GEMINI_MODEL, GPT_MODEL, OPENROUTER_ENDPOINT } from "../src/evaluation/providers/config.ts"
+import { MODEL, FALLBACK_MODEL, SECOND_FREE_MODEL, CLOUDFLARE_MODEL, GPT_MODEL, OPENROUTER_ENDPOINT } from "../src/evaluation/providers/config.ts"
 import type { DecisionModel, ResponsePayload } from "../src/evaluation/schema.ts"
 
 const originalFetch = globalThis.fetch
@@ -19,24 +19,23 @@ test("missing or invalid configuration sends no requests and cannot enable evalu
   globalThis.fetch = async () => { calls++; throw new Error("No HTTP permitted") }
   const missing = await discoverProviders(validate, {})
   expect(missing.evaluateAvailable).toBe(false)
-  expect(missing.providers.zen.status).toBe("unconfigured")
-  expect(missing.providers.cloudflare.status).toBe("unconfigured")
+  expect(Object.values(missing.providers).every(provider => provider.status === "unconfigured")).toBe(true)
   const invalid = await discoverProviders(validate, { CLOUDFLARE_ACCOUNT_ID: "invalid", CLOUDFLARE_API_TOKEN: "fake-token" })
   expect(invalid.providers.cloudflare.status).toBe("unconfigured")
   expect(invalid.evaluateAvailable).toBe(false)
   expect(calls).toBe(0)
 })
-for (const [zenStatus, cfStatus, enabled, classification] of [
+for (const [zenStatus, routerStatus, enabled, classification] of [
   [200, 200, true, "available"], [429, 200, true, "rate_limited"],
   [401, 200, false, "unauthorized"], [403, 200, false, "unauthorized"],
   [500, 200, false, "http_error"], [429, 401, false, "rate_limited"],
 ] as const) {
-  test(`discovery gate: Zen ${zenStatus}, CF ${cfStatus}`, async () => {
+  test(`discovery gate: Zen ${zenStatus}, OpenRouter ${routerStatus}`, async () => {
     let calls = 0
     globalThis.fetch = async (url, init) => {
       calls++
       const zen = String(url).includes("opencode.ai")
-      const status = zen ? zenStatus : cfStatus
+      const status = zen ? zenStatus : routerStatus
       expect(init?.method).toBe("POST")
       expect(init?.redirect).toBe("error")
       expect(new Headers(init?.headers).get("authorization")).toBe(zen ? "Bearer fake-zen-key" : "Bearer fake-router-key")
@@ -51,7 +50,7 @@ for (const [zenStatus, cfStatus, enabled, classification] of [
     expect(result.evaluateAvailable).toBe(enabled)
     expect(result.providers.zen.status).toBe(classification)
     expect(result.providers.zen.httpStatus).toBe(zenStatus)
-    expect(calls).toBe(4)
+    expect(calls).toBe(5)
     expect(JSON.stringify(result)).not.toContain("private error body")
   })
 }
@@ -59,7 +58,7 @@ test("legacy Cloudflare credentials do not configure any fallback", async () => 
   let calls = 0
   globalThis.fetch = async () => { calls++; return success(FALLBACK_MODEL) }
   const result = await discoverProviders(validate, { CLOUDFLARE_ACCOUNT_ID: "a".repeat(32), CLOUDFLARE_API_TOKEN: "fake-cf-token" })
-  expect(result.providers.cloudflare.available).toBe(false)
+  expect(Object.values(result.providers).every(provider => !provider.available)).toBe(true)
   expect(result.evaluateAvailable).toBe(false)
   expect(calls).toBe(0)
 })
@@ -99,7 +98,7 @@ test("network failure is sanitized and never enables evaluate", async () => {
   expect(result.evaluateAvailable).toBe(false)
   expect(JSON.stringify(result)).not.toContain("private network detail")
 })
-test("four stalled probes run concurrently and abort at the four-second bound", async () => {
+test("five stalled probes run concurrently and abort at the four-second bound", async () => {
   let calls = 0
   globalThis.fetch = async (_url, init) => {
     calls++
@@ -111,14 +110,13 @@ test("four stalled probes run concurrently and abort at the four-second bound", 
   }
   const start = performance.now()
   const result = await discoverProviders(validate, bothEnv)
-  expect(calls).toBe(4)
+  expect(calls).toBe(5)
   expect(performance.now() - start).toBeGreaterThanOrEqual(3900)
   expect(performance.now() - start).toBeLessThan(5500)
-  expect(result.providers.zen.status).toBe("unreachable")
-  expect(result.providers.cloudflare.status).toBe("unreachable")
+  expect(Object.values(result.providers).every(provider => provider.status === "unreachable")).toBe(true)
   expect(result.evaluateAvailable).toBe(false)
 }, 6000)
-test("caller abort terminates all four probes without retry", async () => {
+test("caller abort terminates all five probes without retry", async () => {
   const controller = new AbortController()
   let calls = 0
   globalThis.fetch = async (_url, init) => {
@@ -128,35 +126,35 @@ test("caller abort terminates all four probes without retry", async () => {
   }
   controller.abort()
   const result = await discoverProviders(validate, bothEnv, controller.signal)
-  expect(calls).toBe(4)
-  expect(result.providers.zen.status).toBe("unreachable")
-  expect(result.providers.cloudflare.status).toBe("unreachable")
+  expect(calls).toBe(5)
+  expect(Object.values(result.providers).every(provider => provider.status === "unreachable")).toBe(true)
 })
-test("OpenRouter rate limits do not create direct-Cloudflare cooldown state", async () => {
+test("OpenRouter rate limits do not create provider cooldown state", async () => {
   let calls = 0
   globalThis.fetch = async url => {
     calls++
     return String(url).includes("opencode.ai") ? success(MODEL) : new Response("", { status: 429, headers: { "retry-after": "60" } })
   }
   const first = await discoverProviders(validate, bothEnv)
-  expect(first.providers.cloudflare.status).toBe("rate_limited")
-  expect(calls).toBe(4)
+  expect(first.providers.perplexity.status).toBe("rate_limited")
+  expect(calls).toBe(5)
   const second = await discoverProviders(validate, bothEnv)
-  expect(calls).toBe(8)
-  expect(second.providers.cloudflare.status).toBe("rate_limited")
-  expect(second.providers.cloudflare).not.toHaveProperty("retryAt")
+  expect(calls).toBe(10)
+  expect(second.providers.perplexity.status).toBe("rate_limited")
+  expect(second.providers.perplexity).not.toHaveProperty("retryAt")
 })
-
-for (const [cfStatus, geminiStatus, gptStatus, enabled] of [
-  [429, 200, 200, true], [429, 429, 200, true], [401, 200, 200, false],
-  [429, 401, 200, false], [429, 429, 429, false], [200, 401, 401, true],
+for (const [perplexityStatus, antdigitalStatus, cloudflareStatus, gptStatus, enabled] of [
+  [200, 401, 401, 401, true], [429, 200, 401, 401, true],
+  [429, 429, 200, 401, true], [429, 429, 429, 200, true],
+  [401, 200, 200, 200, false], [429, 401, 200, 200, false],
+  [429, 429, 401, 200, false], [429, 429, 429, 429, false],
 ] as const) {
-  test(`four-route discovery gate ${cfStatus}/${geminiStatus}/${gptStatus}`, async () => {
+  test(`five-route discovery gate ${perplexityStatus}/${antdigitalStatus}/${cloudflareStatus}/${gptStatus}`, async () => {
     let calls = 0
     globalThis.fetch = async (url, init) => {
       calls++
       const model = JSON.parse(String(init!.body)).model as DecisionModel
-      const status = model === MODEL ? 429 : model === FALLBACK_MODEL ? cfStatus : model === GEMINI_MODEL ? geminiStatus : gptStatus
+      const status = model === MODEL ? 429 : model === FALLBACK_MODEL ? perplexityStatus : model === SECOND_FREE_MODEL ? antdigitalStatus : model === CLOUDFLARE_MODEL ? cloudflareStatus : gptStatus
       if (model !== MODEL) {
         expect(String(url)).toBe(OPENROUTER_ENDPOINT)
         expect(new Headers(init!.headers).get("authorization")).toBe("Bearer fake-router-key")
@@ -165,8 +163,10 @@ for (const [cfStatus, geminiStatus, gptStatus, enabled] of [
     }
     const result = await discoverProviders(validate, bothEnv)
     expect(result.evaluateAvailable).toBe(enabled)
-    expect(calls).toBe(4)
-    expect(result.providers.gemini.httpStatus).toBe(geminiStatus)
+    expect(calls).toBe(5)
+    expect(result.providers.perplexity.httpStatus).toBe(perplexityStatus)
+    expect(result.providers.antdigital.httpStatus).toBe(antdigitalStatus)
+    expect(result.providers.cloudflare.httpStatus).toBe(cloudflareStatus)
     expect(result.providers.gpt.httpStatus).toBe(gptStatus)
   })
 }
@@ -174,7 +174,8 @@ test("OpenRouter credentials alone cannot enable evaluation", async () => {
   globalThis.fetch = async (_url, init) => success(JSON.parse(String(init!.body)).model)
   const result = await discoverProviders(validate, { OPENROUTER_API_KEY: "fake-router-key" })
   expect(result.evaluateAvailable).toBe(false)
+  expect(result.providers.perplexity.available).toBe(true)
+  expect(result.providers.antdigital.available).toBe(true)
   expect(result.providers.cloudflare.available).toBe(true)
-  expect(result.providers.gemini.available).toBe(true)
   expect(result.providers.gpt.available).toBe(true)
 })

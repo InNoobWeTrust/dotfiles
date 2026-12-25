@@ -10,7 +10,7 @@ scope: External memory, project scratchpads, lexical search and graph operations
 
 Resolve scoped memory, search notes, query RDF facts and validate SHACL constraints. `resolve_root` returns the absolute path of one
 external memory scope so the agent can edit its notes and formal sources directly; this server
-never writes memory files (only its own scope metadata on creation). Project formal sources stay in their owning scope’s `docs/`. Reusable project working knowledge can live in `<git-root>/.agents/memories`. A project that keeps its specs in external memory uses the existing
+never edits memory documents. `create:true` may create directories and `.scope.md` metadata only. Project formal sources stay in their owning scope’s `docs/`. Reusable project working knowledge can live in `<git-root>/.agents/memories`. A project that keeps its specs in external memory uses the existing
 `repository` scope. Task plans and checkpoints use the `task` scope.
 Use `resolve_scratchpad` for disposable files that agents working on the same repository can reuse.
 

@@ -8,24 +8,7 @@ import { BaseResolver } from "./scopes/scope.ts"
 const { runEngine } = await import("./retrieval/engine.ts")
 const { ScopedGraphs } = await import("./retrieval/graph.ts")
 
-const instructions = `Scoped external-memory resolver and read-only BM25 search. resolve_root returns the
-absolute path of one external scope so the agent reads/edits Markdown and YAML there directly; this server
-never writes or manages memory files. Scope identities are caller-selected stable nonsecret IDs; metadata in
-.scope.md is verified on every memory scope lookup and mismatches fail closed.
-resolve_scratchpad returns the private cache directory for disposable files shared by callers with the
-same repo_id. Set create=true to create it. Cache contents may be cleared at any time.
-index/search rebuild an ephemeral in-memory
-MiniSearch BM25+ index per call, so direct edits appear on the next call. Targets are explicit: a memory scope
-(optionally one subdirectory) or a custom directory with optional exact relative files; never glob patterns,
-never parents.
-Custom walks skip and count hidden/build/dependency entries; memory walks fail closed on symlinks and
-non-UTF-8 Markdown. fields/filters apply to explicitly selected CSV files only; filters are exact case-sensitive
-equality ANDed before ranking.
-sparql_query and shacl_validate evaluate the explicitly selected files or named Markdown blocks in one
-target. Select a native .ttl, .rq or .sparql source, or a Markdown path#block-id with a turtle or sparql
-fence whose first line is "# id: block-id". Supply dataFiles and an explicit inference mode.
-Host-local paths require the same filesystem namespace or a user-supplied
-mount. Scope conventions are not filesystem ACLs; normal filesystem permissions still apply.`
+const instructions = `External memory/read-only search. Stable caller-selected nonsecret IDs; verify .scope.md each lookup; mismatch fails closed. resolve_root returns scope path; create=true creates dirs/.scope.md only, never memory docs. resolve_scratchpad optional-create. index/search rebuild ephemeral BM25+ index per call. Targets: memory scope [+subdir] or absolute dir [+exact files]; no globs/parents. Graph: explicit files or Markdown path#block-id (# id: block-id), dataFiles/inference. Host-local: same namespace or mount.`
 
 const server = new McpServer({ name: "remote-memory", version: "0.1.0" }, { instructions })
 const baseResolver = new BaseResolver()

@@ -38,6 +38,19 @@ mismatch. An offline check with Bun and its dependencies already available in th
 there. Containers do not forward the host environment or mount the engine socket by default. Host files
 are exposed only through an explicit `workspace` bind (read-only by default); one session owns each handle.
 
+Host calls accept `command` and an optional absolute `workdir`; shells never load login profiles. Without
+`workdir`, the server uses one usable client-provided MCP root or the inferred server launch directory.
+Multiple or unusable roots require an explicit directory, and callers should also provide one whenever the
+default is uncertain—especially for `sandbox_rw`. Results report the resolved directory and its source, but
+launch-directory inference is not verified agent context. Use `$TMPDIR` for host scratch/cache writes.
+Host resource budgets apply on every invocation; limit overrides affect only that call. Investigate a
+boundary failure before retrying, and obtain human permission before raising defaults. The MCP applies
+requested budgets; it does not supply human authorization. A known environment mismatch should be handled
+by choosing another compatible, authorized sandbox, not by bypassing isolation, widening access, or
+silently retrying unrestricted. Remaining process-group children are targeted for termination, and cleanup
+failures are reported. Host files and inherited environment remain readable, so this is not hostile-code
+isolation. Native read/edit tools do not need wrapping; commands should avoid exposing secrets.
+
 ## Container engine selection (startup snapshot)
 
 Container tools are registered only when a usable engine is detected while the server starts, probed in the

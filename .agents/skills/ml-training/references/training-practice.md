@@ -1,9 +1,6 @@
----
-metadata:
-  sources-read: "2026-10-15"
----
-
 # Training Practice — Earn Trust Before Scaling
+
+Sources read: 2026-10-15.
 
 For new objectives/pipelines or material changes (reuse attributable receipts for unchanged paths). Run diagnostics with small-run bounds, isolated outputs, and untouched test set. Apply [model-families.md](model-families.md) first (gradient/LR/accum checks are for gradient training; fit-level estimators use fold-local fit/score/reload).
 

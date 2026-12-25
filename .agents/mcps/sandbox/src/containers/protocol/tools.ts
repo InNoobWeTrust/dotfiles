@@ -5,7 +5,6 @@ import type { TraceReference } from "../../execution/contracts.ts"
 import { preserveFailure } from "../../execution/diagnostics.ts"
 import {
   acquireSchema,
-  DEFAULT_IMAGE,
   type ExecResult,
   execSchema,
   type Owner,
@@ -14,14 +13,8 @@ import {
 import type { ContainerManager } from "../manager.ts"
 
 export const CONTAINER_INSTRUCTIONS =
-  "Use container_acquire, container_exec, and container_release directly when a suitable Linux image can provide a build or test runtime, its dependencies, and writable scratch without ad hoc host-sandbox workarounds. Do not try the host sandbox first when it is a known mismatch. " +
-  "Acquire without workspace mounts no host files; an explicit workspace bind is read-only by default. " +
-  "Pass the returned container handle to exec/release. Each exec automatically refreshes inactivity expiry. " +
-  "Expired or missing container? Simply acquire a new one. No renew/status/attach workflow. " +
-  "Containers default to no workload network and non-root execution with bounded writable scratch. Missing images are pulled using the host network even when workload networking is off. If pulls are not authorized, acquire only with an image known to be local. " +
-  "Obtain human permission before increasing budgets or exposing writable host files or workload networking. " +
-  "Output volume has no limit: complete stdout/stderr are always retained in the private cache and bounded previews point to those files. " +
-  "A command timeout or an output-cache failure destroys only its container; workspace writes are not rolled back."
+  "Use container_acquire → container_exec/container_release for runtimes or scratch. Omit mounts to expose no host files; binds default read-only. " +
+  "exec refreshes expiry; reacquire after expiry. Defaults: non-root, bounded scratch, no workload network. Pulls use host network. Approval is required for higher budgets, writable host files, or workload network."
 
 const outputSchema = {
   ok: z.boolean(),
@@ -79,11 +72,7 @@ export function registerContainerTools(
     "container_acquire",
     {
       description:
-        `Start an isolated Linux sandbox for builds or tests that need a self-contained runtime and scratch. Default: writable /workspace scratch, no host mounts or workload network. ` +
-        `Default image ${DEFAULT_IMAGE}; missing images are pulled automatically from the registry using normal engine credentials before container creation — ` +
-        `image fetch uses the host network, separate from the container workload network which remains none by default. ` +
-        `If pulls are not authorized, acquire only with an image known to be local. Optional image selects the runtime; optional workspace binds host files (ro by default). ` +
-        `Returns data.container for exec/release. Inactivity expiry and cleanup are automatic.`,
+        "Acquire isolated Linux runtime; returns handle. Defaults: writable scratch, no mounts/network, non-root.",
       inputSchema: acquireSchema.shape,
       outputSchema,
     },
@@ -96,7 +85,7 @@ export function registerContainerTools(
     "container_exec",
     {
       description:
-        "Execute command using the acquired container handle. Automatically refreshes idle lifetime; no renewal required. Non-root /workspace, bounded time, separate streams and exact exit code. Complete output is always retained in the private cache with bounded previews; stdoutPath/stderrPath and byte counts point to the raw files. Missing/expired? Acquire a new container. Timeout or output-cache failure destroys this container.",
+        "Execute by handle; refreshes expiry. Timeout/capture failure destroys it; reacquire if expired.",
       inputSchema: execSchema.shape,
       outputSchema,
     },
@@ -106,8 +95,7 @@ export function registerContainerTools(
   server.registerTool(
     "container_release",
     {
-      description:
-        "Finish and remove your container. Idempotent; safe after expiry. Idle containers also expire automatically. Cleanup failure is reported and can be retried; host workspace writes are not rolled back.",
+      description: "Release owned container; idempotent after expiry.",
       inputSchema: { container: tokenSchema },
       outputSchema,
     },

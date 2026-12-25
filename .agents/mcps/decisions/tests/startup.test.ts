@@ -133,20 +133,20 @@ test("real launcher without credentials exposes discover only and makes no HTTP 
     const availability = await call(client, "discover")
     expect(availability.evaluateAvailable).toBe(false)
     expect(availability.providers.zen.status).toBe("unconfigured")
-    expect(availability.providers.cloudflare.status).toBe("unconfigured")
+    expect(Object.values(availability.providers).every(provider => provider.status === "unconfigured")).toBe(true)
     expect(client.events()).toEqual([])
   })
 })
 for (const scenario of [
   { label: "healthy Zen", zen: 200, available: true, status: "available" },
-  { label: "Zen 429 and healthy OpenRouter Clef", zen: 429, available: true, status: "rate_limited" },
-  { label: "Zen 401 cannot use healthy OpenRouter Clef", zen: 401, available: false, status: "unauthorized" },
+  { label: "Zen 429 and healthy OpenRouter Perplexity", zen: 429, available: true, status: "rate_limited" },
+  { label: "Zen 401 cannot use healthy OpenRouter Perplexity", zen: 401, available: false, status: "unauthorized" },
 ]) {
   test(`real startup gate: ${scenario.label}; probes complete before initialize`, async () => {
     await withServer({ zen: scenario.zen, cf: 200, delayMs: 100 }, "both", async client => {
       const events = client.events()
-      expect(events.filter(event => event.phase === "start")).toHaveLength(4)
-      expect(events.filter(event => event.phase === "end")).toHaveLength(4)
+      expect(events.filter(event => event.phase === "start")).toHaveLength(5)
+      expect(events.filter(event => event.phase === "end")).toHaveLength(5)
       for (const event of events) {
         expect(event.probe).toBe(true)
         expect(event.method).toBe("POST")
@@ -156,7 +156,10 @@ for (const scenario of [
       expect(await names(client)).toEqual(scenario.available ? ["discover", "evaluate"] : ["discover"])
       const discovered = await call(client, "discover")
       expect(discovered.providers.zen.status).toBe(scenario.status)
+      expect(discovered.providers.perplexity.status).toBe("available")
+      expect(discovered.providers.antdigital.status).toBe("available")
       expect(discovered.providers.cloudflare.status).toBe("available")
+      expect(discovered.providers.gpt.status).toBe("available")
       expect(discovered.evaluateAvailable).toBe(scenario.available)
       if (scenario.available) expect((await call(client, "evaluate", args)).ok).toBe(true)
     })
