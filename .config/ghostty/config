@@ -45,12 +45,6 @@ macos-option-as-alt = true
 keybind = alt+arrow_left=unbind
 keybind = alt+arrow_right=unbind
 
-# Clean window behavior (Background Quake daemon mode)
-confirm-close-surface = false
-quit-after-last-window-closed = false
-initial-window = false
-macos-hidden = never
-
 # ------------------------------------------------------------------------------
 # Cursor
 # ------------------------------------------------------------------------------
@@ -80,12 +74,4 @@ link-url = true
 # Show preview tooltip when hovering over detected URLs
 link-previews = true
 
-# ------------------------------------------------------------------------------
-# Dropdown / Quick Terminal (Quake Hotkey Window)
-# ------------------------------------------------------------------------------
-# Global shortcut for Quake-style dropdown terminal.
-# Uses `super+alt+t` (Opt+Cmd+T on macOS / Super+Alt+T on Linux)
-# to avoid conflicting with macOS native Cmd+` (switch windows of the same app).
-keybind = global:super+alt+t=toggle_quick_terminal
-quick-terminal-position = top
-quick-terminal-screen = mouse
+# Quake / Quick Terminal mode is disabled; Zellij is launched from the OS tray/status icon.
