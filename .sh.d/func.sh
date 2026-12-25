@@ -356,6 +356,7 @@ tiktok_id() {
 dotfiles_clean() {
     local dry_run=0 2>/dev/null || true
     local cache_dir="${XDG_CACHE_HOME:-$HOME/.cache}"
+    local cargo_target_safe=0 2>/dev/null || true
 
     while [ $# -gt 0 ]; do
         case "$1" in
@@ -365,7 +366,8 @@ dotfiles_clean() {
                 ;;
             --help|-h)
                 printf 'usage: dotfiles_clean [--dry-run] [--mac-cleanup]\n'
-                printf 'Clean known tool caches (uv, bun, npm, pnpm, go, gh, Podman or Docker builds), temporary files, and platform junk.\n'
+                printf 'Clean known tool caches (uv, bun, npm, pnpm, go, cargo, gh, Podman or Docker builds), temporary files, and platform junk.\n'
+                printf 'Cargo cleanup removes build artifacts from the configured target dir and, with cargo-cache, prunes stale registry crates.\n'
                 printf 'Podman cleanup removes dangling images and, when supported, persistent build cache; not containers or volumes.\n'
                 return 0
                 ;;
@@ -417,7 +419,43 @@ dotfiles_clean() {
         fi
     fi
 
-    # 6. GitHub CLI temporary logs
+    # 6. Cargo build and registry caches
+    if usable cargo; then
+        cargo_target_safe=0
+        if [ -n "${CARGO_TARGET_DIR:-}" ]; then
+            case "$CARGO_TARGET_DIR" in
+                /*)
+                    if [ "$CARGO_TARGET_DIR" != "/" ] &&
+                        [ "$CARGO_TARGET_DIR" != "${HOME:-}" ] &&
+                        [ -d "$CARGO_TARGET_DIR" ]; then
+                        cargo_target_safe=1
+                    fi
+                    ;;
+            esac
+        fi
+
+        if [ "$cargo_target_safe" -eq 1 ]; then
+            printf "Removing Cargo build artifacts in %s...\n" "$CARGO_TARGET_DIR"
+            if [ "$dry_run" -eq 0 ]; then
+                rm -rf "$CARGO_TARGET_DIR" 2>/dev/null || true
+            fi
+        else
+            printf 'Skipping Cargo target-dir cleanup: CARGO_TARGET_DIR is unset or unsafe.\n'
+        fi
+
+        if cargo cache --help >/dev/null 2>&1; then
+            printf "Pruning stale Cargo registry crates with cargo-cache...\n"
+            if [ "$dry_run" -eq 0 ]; then
+                if ! cargo cache --autoclean >/dev/null; then
+                    printf 'Warning: Cargo registry cache cleanup failed; check the error above.\n' >&2
+                fi
+            fi
+        else
+            printf 'Skipping cargo registry autoclean: cargo-cache is unavailable.\n' >&2
+        fi
+    fi
+
+    # 7. GitHub CLI temporary logs
     if [ -d "$cache_dir/gh" ]; then
         printf "Removing gh run-log archives...\n"
         if [ "$dry_run" -eq 0 ]; then
@@ -425,7 +463,7 @@ dotfiles_clean() {
         fi
     fi
 
-    # 7. Chrome DevTools MCP cache
+    # 8. Chrome DevTools MCP cache
     if [ -d "$cache_dir/chrome-devtools-mcp" ]; then
         printf "Removing chrome-devtools-mcp cache...\n"
         if [ "$dry_run" -eq 0 ]; then
@@ -433,7 +471,7 @@ dotfiles_clean() {
         fi
     fi
 
-    # 8. OpenCode npm cache
+    # 9. OpenCode npm cache
     if [ -d "$cache_dir/opencode/npm" ]; then
         printf "Removing opencode npm cache...\n"
         if [ "$dry_run" -eq 0 ]; then
@@ -441,7 +479,7 @@ dotfiles_clean() {
         fi
     fi
 
-    # 9. Prefer Podman image/build-cache pruning; never system-prune Distroboxes.
+    # 10. Prefer Podman image/build-cache pruning; never system-prune Distroboxes.
     # Probe the installed CLI: older Podman versions lack --build-cache.
     if command -v podman >/dev/null 2>&1; then
         set -- image prune --force
@@ -470,7 +508,7 @@ dotfiles_clean() {
         fi
     fi
 
-    # 10. Platform-specific cleanup
+    # 11. Platform-specific cleanup
     case "$(uname -s)" in
         Darwin)
             if usable macos_cleanup; then
