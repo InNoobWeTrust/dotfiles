@@ -3,7 +3,7 @@
   // and suggests legacy fields V2 ignores (server, compaction.prune /
   // tail_turns, experimental.batch_tool, ...). Source of truth:
   // https://opencode.ai/v2/docs/config
-  "small_model": "opencode/mimo-v2.6-flash-free",
+  "small_model": "opencode-go/hy4-flash",
   "default_agent": "build",
   "compaction": {
     "auto": true,
@@ -17,10 +17,10 @@
   },
   "agents": {
     "title": {
-      "model": "opencode/mimo-v2.6-flash-free",
+      "model": "opencode-go/hy4-flash",
     },
     "summary": {
-      "model": "opencode/mimo-v2.6-flash-free",
+      "model": "opencode-go/hy4-flash",
     },
     "general": {
       "disabled": true
