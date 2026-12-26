@@ -26,6 +26,7 @@ Select one narrow domain owner below, then load only `<skill>/SKILL.md` and requ
 | `working-principles` | low | Task-appropriate reasoning, original-source walkthrough, input integrity | Mechanical edits (baseline only) |
 | `subagent-dispatch` | low | Every worker launch, periodic check, or delayed reminder | No delegation needed |
 | `project-foundation` | high | Bootstrap/audit/evolve repo or module foundation, ontology, quality gates, MCP sync | Single rule/skill-body edits |
+| `agentic-defense` | high | Money/PII risk: on-path AI deception and deploy-injected cryptic payloads | CI/CD DevSecOps; general review; unsupported/unauthorized production claims |
 | `devsecops` | high | CI/CD pipelines, env separation, security scanning, audit evidence | One-off scripts; ordinary review |
 | `skill-author` | medium | Create/revise/audit skills, rules, governance; post-edit context-budget check | Non-governance work |
 | `architecture-design` | medium | C4/DDD/TRDs/ADRs, system/API/data/security/MCP, compute/storage selection | Minor code edits without arch impact |
