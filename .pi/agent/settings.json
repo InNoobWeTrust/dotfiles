@@ -27,7 +27,6 @@
   "theme": "system",
   "hideThinkingBlock": true,
   "enabledModels": [
-    "openrouter/openrouter/free",
     "openrouter/~openai/gpt-luna-latest",
     "openrouter/~openai/gpt-terra-latest",
     "radius/recursive/flint",
@@ -39,8 +38,7 @@
     "opencode-go/hy4-flash",
     "opencode-go/muse-ember-1.1",
     "opencode-go/deepseek-v4.1-flash",
-    "opencode-go/beam-contributor",
-    "opencode-go/iceman-contributor-free"
+    "opencode-go/beam-contributor"
   ],
   "defaultProvider": "opencode-go",
   "defaultModel": "hy4-flash",

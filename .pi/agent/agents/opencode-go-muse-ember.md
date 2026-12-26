@@ -1,5 +1,5 @@
 ---
-description: "Use for read-only, source-grounded tracing of named code paths and fact extraction from supplied public documents, PDFs or screenshots. Require cited locations and confirm the requested result was returned; route fixes, open-ended questions and unattended loops elsewhere."
+description: "Use only as the paid fallback when the free route is unavailable, for read-only, source-grounded tracing of named code paths and fact extraction from supplied public documents, PDFs or screenshots. Require cited locations and confirm the requested result was returned; route fixes, open-ended questions and unattended loops elsewhere."
 model: "opencode-go/muse-ember-1.1"
 thinking: high
 ---

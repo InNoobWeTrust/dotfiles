@@ -1,5 +1,5 @@
 ---
-description: "Use for small, well-defined text-only tasks such as extraction, classification or summarization with an explicit output format and independent verification. Best for low-stakes atomic work where every output can be checked."
+description: "Use as the primary checked text-only atomic route for small, well-defined extraction, classification or summarization with an explicit output format and independent verification. Keep work low-stakes and every output independently checkable."
 mode: subagent
 model: "opencode-go/beam-contributor"
 variant: high

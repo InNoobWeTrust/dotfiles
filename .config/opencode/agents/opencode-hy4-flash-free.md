@@ -1,5 +1,5 @@
 ---
-description: "Preferred over the Go twin for settled, well-specified routine work: tabular/spreadsheet/document extraction, aggregate and data-quality checks, tool calling, long-context recall, subagent fan-out, everyday office tasks, frontend generation, computer use, and small single-file edits with immediate checks. Require the backing query for tabular results, verify outputs and hidden-pattern claims independently, and keep hard multi-file coding, ambiguous diagnosis, multi-app coordination, specialized professional workflows and long agent sessions on a stronger route."
+description: "Preferred over the paid twin for settled high-volume routine execution: extraction, spreadsheet and tabular work, tool calling, long-context recall, subagent fan-out, everyday office tasks, frontend generation, computer use and small bounded single-file edits with immediate checks. Hard multi-file implementation, architecture or contract decomposition, skeptical review, specialized professional workflows and long agent sessions go to dedicated implementation or review routes; verify outputs and hidden-pattern claims independently."
 mode: subagent
 model: "opencode/hy4-flash-free"
 variant: high

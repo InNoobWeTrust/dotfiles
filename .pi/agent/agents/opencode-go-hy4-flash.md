@@ -1,5 +1,5 @@
 ---
-description: "Use for high-volume routine execution on settled, well-specified work: document, spreadsheet and data extraction, tool calling, long-context recall, subagent fan-out, everyday office tasks, frontend generation, computer use (web navigation, form filling, file organization), and small bounded single-file edits with immediate verification checks. Keep hard multi-file coding, ambiguous diagnosis, multi-app coordination, specialized professional workflows and long agent sessions on a stronger route; keep thinking on and verify outputs."
+description: "Use as the paid fallback when the free twin is unavailable for settled high-volume routine execution: extraction, spreadsheet and tabular work, tool calling, long-context recall, subagent fan-out, everyday office tasks, frontend generation, computer use and small bounded single-file edits with immediate checks. Hard multi-file implementation, architecture or contract decomposition, skeptical review, specialized professional workflows and long agent sessions go to dedicated implementation or review routes; keep thinking on and verify outputs."
 model: "opencode-go/hy4-flash"
 thinking: high
 ---
